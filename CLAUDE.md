@@ -24,7 +24,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 | 9 | Bilder komprimieren | Automatisch WebP (Qualität 82/86), Titelbild in 3 Größen, Galerie 4:5 auf 640 px. Warnung ab 200 KB, Test mit Grenze. |
 | 10 | Ladezeit | Gemessen (Handy, „Slow 4G“, CPU 4× langsamer): erste Anzeige 0,5 s, größtes Element 2,2 s, keine Layout-Sprünge, 8 Anfragen, 423 KB. Test hält Budget (≤ 12 Anfragen, ≤ 500 KB, CLS < 0,1). `.htaccess` komprimiert und speichert Bilder/Schriften zwischen, die Seite selbst nicht. Alles inline, keine externen Skripte. |
 | 11 | Farbkontrast | Skript prüft die Farbpalette (`farben`) und das Titelbild hinter der Überschrift (Näherung, Warnung unter 3,5:1). Die Vorlage dunkelt das Foto von unten **und von links** ab (gemessen: schlechtester Fall 3,3:1, vorher 2,5:1). Test misst echte Pixel bei 1280/1440/1920 px und Handy; axe-core prüft den Rest. |
-| 12 | Handy-tauglich | Test bei 320/360/390/768 px: kein seitliches Scrollen, Tippflächen ≥ 44 px. Feste Anruf-Leiste unten. |
+| 12 | Handy-tauglich | Test bei 320/360/390/768 px: kein seitliches Scrollen, Tippflächen ≥ 44 px. Feste Anruf-Leiste unten. Seite nie seitlich verschiebbar (`overflow-x: clip`), Reiter brechen um statt zu wischen, Galerie zieht die Seite nicht mit. Demo: kleine Kontakt-Pille unten rechts (über der Anruf-Leiste), Hinweis-Fenster ganz unten, Kontakt-Blatt ohne Fokus-Rahmen (`tests/handy.test.js`). |
 | 13 | Eigene 404-Seite | `404.html` im Stil der Seite, funktioniert auch unter tiefen Adressen (`<base>` mit `webadresse`); `.htaccess` nutzt sie; Test liefert sie mit Status 404 aus. |
 | 14 | Kaputte Links beheben | Das Bau-Skript bricht ab, wenn ein interner Link, Anker, Bild oder eine Schrift fehlt. Test ruft zusätzlich jeden Link im Browser ab. Externe Adressen werden nicht geprüft. |
 | 15 | Formular-Prüfung | Nur das Kontakt-Fenster der Demo/Vorschau hat ein Formular (fertige Seiten haben keins, nur Telefon/E-Mail): Pflichtfelder, gültige E-Mail oder Telefonnummer, Längenlimit. `bearbeiten.html` prüft alle Eingaben vor dem Speichern. |
@@ -38,6 +38,7 @@ S=/pfad/zu/einem/ordner/mit/axe   # einmalig: npm install axe-core --prefix $S
 NODE_PATH="$(npm root -g):$S/node_modules" node tests/qualitaet.test.js     # die 18 Punkte
 node tests/tuerschild.test.js     # Öffnungszeiten, Feiertage, Zeitzonen
 node tests/verhalten.test.js      # Start oben, Reiter, Scroll-Sperre, Kontakt-Fenster
+node tests/handy.test.js          # Handy: Kontakt-Pille, Hinweis unten, Kontakt-Blatt, kein seitliches Verschieben
 node tests/bearbeiten.test.js     # Bearbeiten-Werkzeug wie ein Kunde
 ```
 - Ohne axe-core überspringt `qualitaet.test.js` nur die Barrierefreiheits-Prüfung und sagt es.

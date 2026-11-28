@@ -52,7 +52,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; background: var(--bg); }
+  html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; } /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
   body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.01em; }
   h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
@@ -224,10 +224,11 @@
   /* Hinweis-Pille „Beispiel-Website von Polywerk“ + Kontakt-Fenster: nur in Demo und Vorschau, nicht auf fertigen Kunden-Seiten */
   .demo { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(42,29,21,.16); }
   .demo-label { font-size: .85rem; font-weight: 600; color: var(--sage); }
-  .demo .demo-label { font-size: .92rem; font-weight: 500; color: var(--text); }
-  .demo-cta { padding: 11px 20px; font-size: .92rem; }
+  .demo .demo-label { font-size: .92rem; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .demo-cta { padding: 11px 20px; font-size: .92rem; white-space: nowrap; }
   .demo-cta .short { display: none; }
   .demo-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+  .demo-x:focus-visible { border-radius: 50%; outline-offset: 0; }  /* Tastatur: runder Rahmen statt Quadrat */
   .demo-x:hover { background: var(--soft); color: var(--text); }
   .demo .demo-x { position: static; flex: none; }
   /*[/PILLE]*/
@@ -236,20 +237,22 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); animation: toastIn .35s var(--ease) both; }
   /* wird sauber von klein auf Normalgröße größer, ohne Nachfedern */
   @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 0) scale(.86); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+  body.toast-an .demo { opacity: 0; pointer-events: none; }
   /*[/DEMO]*/
   /*[PILLE]*/
   /* Kontakt-Formular (öffnet sich über „Kontakt aufnehmen“) */
-  .contact { margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--text); box-shadow: 0 30px 80px rgba(42,29,21,.3); }
+  .contact { margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--text); box-shadow: 0 30px 80px rgba(42,29,21,.3); }
   /* Kontakt-Fenster offen: Seite dahinter lässt sich nicht scrollen (scrollbar-gutter: kein Ruckeln durch die verschwindende Leiste) */
   html.lock, html.lock body { overflow: hidden; }
   html.lock { scrollbar-gutter: stable; }
   .contact { overscroll-behavior: contain; }
   .contact::backdrop { background: rgba(42,29,21,.5); }
   .c-inner { position: relative; padding: 32px; }
+  .c-inner:focus { outline: none; }  /* hier landet der Fokus beim Öffnen, sonst springt er aufs Kreuz und zeigt dessen Rahmen */
   .contact h2 { font-size: 2.3rem; margin: 8px 0 8px; }
   .c-form label { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: .92rem; font-weight: 500; }
   .c-form label small { font-weight: 400; color: var(--muted); }
-  .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text); resize: vertical; }
+  .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text); resize: none; }
   .c-form input:focus, .c-form textarea:focus { outline: 2px solid var(--text); outline-offset: 0; border-color: var(--text); }
   .c-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
   .c-err { margin-top: 14px; font-size: .92rem; font-weight: 500; color: #a3261b; }
@@ -287,25 +290,28 @@
     .col p a + br { display: none; }
     .foot-links a { padding: 11px 0; }
     /*[PILLE]*/
-    /* auf Handy/Tablet als schmale Leiste ganz oben */
-    .demo { position: relative; right: auto; bottom: auto; width: auto; display: flex; align-items: center; gap: 12px; padding: 10px 52px 10px 20px; background: var(--text); color: var(--bg); border: 0; border-radius: 0; box-shadow: none; }
-    .demo .demo-label { color: var(--bg); font-size: .85rem; }
-    .demo-cta, .demo-cta:hover { width: auto; margin-left: auto; padding: 0; background: none; color: var(--bg); font-size: .85rem; font-weight: 600; text-decoration: underline; }
-    .demo-cta .long { display: none; }
-    .demo-cta .short { display: inline; }
-    .demo .demo-x { position: absolute; top: 50%; right: 8px; margin-top: -18px; color: var(--bg); }
-    .demo .demo-x:hover { background: rgba(246,241,233,.15); color: var(--bg); }
+    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (bleibt beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
+    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px 6px 6px 8px; gap: 6px; transition: bottom .3s var(--ease), opacity .2s; }
+    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); }
     /*[/PILLE]*/
     /*[DEMO]*/
-    .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+    /* Hinweis sitzt genau dort, wo sonst die Pille ist (die Pille blendet sich dafür kurz aus): ganz unten, nie mitten im Bild */
+    .toast { bottom: calc(12px + env(safe-area-inset-bottom)); }
+    body.bar .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     /*[/DEMO]*/
     /*[PILLE]*/
-    /* Kontakt-Formular kommt auf dem Handy von unten */
-    .contact { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; }
-    .c-inner { padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
+    /* Kontakt-Formular kommt auf dem Handy von unten, als sauberes Blatt mit Abstand zum oberen Rand */
+    .contact { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+    .c-inner { padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
+    .contact h2 { font-size: 2rem; }
+    .contact .demo-x { width: 44px; height: 44px; top: 8px; right: 8px; }
     /*[/PILLE]*/
   }
   @media (max-width: 760px) {
+    html { overscroll-behavior-x: none; }
+    /*[PILLE]*/
+    .demo .demo-label { display: none; }  /* Handy: nur der Knopf, die Pille bleibt klein */
+    /*[/PILLE]*/
     section { padding: 88px 0; }
     .head { margin-bottom: 36px; }
     .hero-content { padding: 0 24px 36px; }
@@ -316,8 +322,8 @@
     .dishes { grid-template-columns: 1fr; }
     .dishes li span { font-size: 1.3rem; }
     /* Reiter und Bilder nebeneinander zum Wischen */
-    .tabs { margin: 0 -24px 32px; padding: 0 24px; }
-    .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
+    .tabs { margin: 0 0 32px; padding: 0; flex-wrap: wrap; overflow: visible; }
+    .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
     .gallery figure { scroll-snap-align: start; }
     .gallery figure:nth-child(2) { margin-top: 0; }
   }
@@ -436,7 +442,7 @@
 <!--[PILLE]-->
 <!-- Kontakt-Formular: schickt die Nachricht über FormSubmit an polywerk.business@gmail.com – funktioniert ohne E-Mail-Programm -->
 <dialog class="contact" aria-labelledby="c-title">
-  <div class="c-inner">
+  <div class="c-inner" tabindex="-1">
     <button class="demo-x" type="button" data-close aria-label="Schließen">×</button>
     <form class="c-form" novalidate>
       <p class="demo-label">Polywerk</p>
@@ -633,6 +639,7 @@
         e.preventDefault();
         err.hidden = true;
         dlg.showModal();
+        dlg.querySelector('.c-inner').focus({ preventScroll: true });
         opened = Date.now();
         document.documentElement.classList.add('lock');
       });
@@ -686,8 +693,9 @@
         toast.textContent = hints[i][1];
         toast.classList.remove('show'); void toast.offsetWidth; // bei jedem Klick die Animation neu starten
         toast.classList.add('show');
+        document.body.classList.add('toast-an');
         clearTimeout(timer);
-        timer = setTimeout(function () { toast.classList.remove('show'); }, 3500);
+        timer = setTimeout(function () { toast.classList.remove('show'); document.body.classList.remove('toast-an'); }, 3500);
         return;
       }
     });
