@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
+<meta name="description" content="Werkzeug zum Ändern von Öffnungszeiten, Speisekarte, Events und Feiertagen dieser Website.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Website bearbeiten</title>
 <!--
   Bearbeitungs-Werkzeug für die Café-Website (von Polywerk).
@@ -119,7 +123,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header class="top">
     <p class="eyebrow">Website bearbeiten</p>
     <h1 id="cafe">Ihre Website</h1>
@@ -208,9 +212,9 @@
 
     <p class="foot">Werkzeug von Polywerk. Ihre Daten bleiben auf Ihrem Computer; die Website ändert sich erst, wenn Sie die neue Datei hochladen.</p>
   </div>
-</div>
+</main>
 
-<div class="bar" id="bar" hidden>
+<div class="bar" id="bar" role="region" aria-label="Speichern und Vorschau" hidden>
   <div class="wrap">
     <p class="state" id="state" aria-live="polite">Noch keine Änderungen</p>
     <button class="btn ghost" type="button" id="preview">Vorschau</button>

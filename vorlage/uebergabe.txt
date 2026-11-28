@@ -14,7 +14,11 @@ Sie läuft auf jedem gewöhnlichen Webspace.
   index.html          die Startseite (muss ganz oben im Hauptordner liegen)
   impressum.html      Impressum
   datenschutz.html    Datenschutzerklärung
+  404.html            Ihre eigene Fehlerseite, falls jemand eine falsche Adresse eintippt
   bearbeiten.html     Ihr Werkzeug, um die Website selbst zu ändern (siehe unten)
+  .htaccess           Server-Einstellungen: HTTPS, Fehlerseite, schnelleres Laden (siehe unten)
+  robots.txt, sitemap.xml   Hinweise für Google (sitemap.xml nur, wenn die Adresse Ihrer Website bekannt war)
+  favicon.ico, favicon.svg, apple-touch-icon.png   das kleine Symbol im Browser-Tab und auf dem Handy-Startbildschirm
   bilder/             alle Fotos
   fonts/              die Schriften (liegen bewusst auf Ihrem eigenen Server)
 
@@ -34,13 +38,27 @@ Paket aus Domain und Webspace; das gibt es meist schon für wenige Euro im Monat
 
 Dann:
 
-  1. Die Zip-Datei entpacken und ALLE Dateien und Ordner in den Hauptordner des Webspace
+  1. HTTPS einschalten (wichtig, bitte VOR dem Hochladen): Im Kundenbereich Ihres Anbieters für die
+     Domain ein SSL-Zertifikat aktivieren (heißt auch "HTTPS", "SSL" oder "Let's Encrypt", meist
+     kostenlos und mit einem Klick). Prüfen Sie, dass Ihre Adresse mit https:// im Browser öffnet.
+     Die Datei .htaccess leitet danach alle Besucher automatisch auf https:// um. Ohne aktives
+     Zertifikat wäre die Website sonst nicht erreichbar.
+  2. Die Zip-Datei entpacken und ALLE Dateien und Ordner in den Hauptordner des Webspace
      hochladen. Der Hauptordner heißt je nach Anbieter "public_html", "htdocs", "www" oder "html".
      WICHTIG: index.html muss direkt dort liegen, nicht in einem Unterordner.
-  2. Hochladen geht über den Dateimanager im Kundenbereich des Anbieters oder per FTP.
+     Dateien, die mit einem Punkt beginnen (.htaccess), sind versteckt: Schalten Sie im Dateimanager
+     "Versteckte Dateien anzeigen" ein, sonst fehlt sie nach dem Hochladen.
+  3. Hochladen geht über den Dateimanager im Kundenbereich des Anbieters oder per FTP.
      Der Support des Anbieters hilft dabei gern.
-  3. Die Domain im Kundenbereich auf diesen Webspace zeigen lassen (meist schon voreingestellt).
-  4. Die Adresse im Browser öffnen und auf dem Handy testen.
+  4. Die Domain im Kundenbereich auf diesen Webspace zeigen lassen (meist schon voreingestellt).
+  5. Die Adresse im Browser öffnen und auf dem Handy testen. Tippen Sie auch einmal eine falsche
+     Adresse ein (z. B. ihre-adresse.de/gibtesnicht): Es sollte Ihre eigene Fehlerseite erscheinen.
+
+Die .htaccess funktioniert auf Apache-Webspace, das nutzen fast alle gängigen Anbieter. Läuft Ihr
+Webspace auf einem anderen Server (z. B. nginx), wird die Datei einfach ignoriert. Bitten Sie dann
+den Support, die Weiterleitung auf HTTPS und die Fehlerseite 404.html einzurichten.
+Liegt Ihre Website nicht im Hauptordner der Domain, sondern in einem Unterordner, stimmt der Pfad
+zur Fehlerseite nur, wenn die Adresse beim Erstellen der Website bekannt war. Fragen Sie im Zweifel nach.
 
 Liegt auf dem Webspace noch eine alte Website, sichern Sie diese vorher; gleichnamige Dateien
 werden beim Hochladen ersetzt.

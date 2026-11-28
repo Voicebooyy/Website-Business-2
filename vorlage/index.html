@@ -8,11 +8,11 @@
 <meta name="theme-color" content="{{farbe_bg}}">
 {{robots_meta}}<meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{name}}">
 <meta property="og:title" content="{{seitentitel}}">
 <meta property="og:description" content="{{og_beschreibung}}">
-{{og_bild_meta}}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='{{favicon_dunkel}}'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='{{favicon_hell}}' text-anchor='middle'%3E{{favicon_buchstabe}}%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="{{fonts}}instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+{{canonical_meta}}{{og_bild_meta}}<meta name="twitter:card" content="summary_large_image">
+{{favicon_links}}{{statistik_tag}}<link rel="preload" href="{{fonts}}instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{fonts}}instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Daten für Google (Name, Adresse, Telefon). Die Öffnungszeiten trägt das Script unten aus der Tabelle ein -->
 <script type="application/ld+json" id="ld">
@@ -109,10 +109,10 @@
   /* Startbereich: Foto, drei Wörter, zwei Knöpfe – und das Türschild */
   .hero { position: relative; display: flex; align-items: flex-end; min-height: max(560px, min(88vh, 860px)); overflow: hidden; border-bottom-left-radius: 32px; background: #6b4f3c; color: var(--bg); }
   .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: heroIn 1.8s var(--ease) both; }
-  /* Verlauf von unten: Schrift bleibt auf jedem Foto lesbar */
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,20,13,.84) 0%, rgba(30,20,13,.58) 34%, rgba(30,20,13,.18) 64%, rgba(30,20,13,0) 86%); }
+  /* Verläufe von unten und von links: Schrift bleibt auf jedem Foto lesbar (Kontrast mind. 3:1, vom Bau-Skript geprüft: pruefe_titelbild_kontrast) */
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(30,20,13,.38) 0%, rgba(30,20,13,0) 62%), linear-gradient(to top, rgba(30,20,13,.84) 0%, rgba(30,20,13,.58) 34%, rgba(30,20,13,.18) 64%, rgba(30,20,13,0) 86%); }
   .hero-content { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; }
-  .hero h1 { font-size: clamp(3.8rem, 9.5vw, 9rem); line-height: .9; letter-spacing: -.02em; }
+  .hero h1 { font-size: clamp(3.8rem, 9.5vw, 9rem); line-height: .9; letter-spacing: -.02em; text-shadow: 0 1px 24px rgba(30,20,13,.35); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
   @keyframes heroIn { from { transform: scale(1.06); } }
 
@@ -360,7 +360,7 @@
       <li{{bewertungen_nav}}><a href="#bewertungen">Bewertungen</a></li>
       <li><a href="#besuch">Besuch</a></li>
     </ul>
-    <a class="btn rail-cta" href="{{maps_url}}" target="_blank" rel="noopener">Route planen</a>
+    <a class="btn rail-cta" href="{{cta_href}}"{{cta_attr}}>{{cta_text}}</a>
   </nav>
 </header>
 
@@ -375,8 +375,8 @@
   <div class="hero-content">
     <h1>{{hero_h1}}</h1>
     <div class="actions">
-      <a class="btn cream" href="#karte">Speisekarte</a>
-      <a class="btn ghost" href="{{maps_url}}" target="_blank" rel="noopener">Route planen</a>
+      <a class="btn cream" href="{{cta_href}}"{{cta_attr}}>{{cta_text}}</a>
+      <a class="btn ghost" href="#karte">Speisekarte</a>
     </div>
   </div>
 </header>
@@ -442,10 +442,10 @@
       <p class="demo-label">Polywerk</p>
       <h2 id="c-title">Ihre eigene Website</h2>
       <p class="muted">Hinterlassen Sie uns Ihre Kontaktdaten, wir melden uns persönlich bei Ihnen.</p>
-      <label>Ihr Name<input name="name" autocomplete="name" required></label>
-      <label>Ihr Café<input name="cafe" autocomplete="organization" required></label>
-      <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" required></label>
-      <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" placeholder="z. B. Was soll auf Ihre Website?"></textarea></label>
+      <label>Ihr Name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Ihr Café<input name="cafe" autocomplete="organization" maxlength="100" required></label>
+      <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" maxlength="120" required></label>
+      <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" maxlength="1500" placeholder="z. B. Was soll auf Ihre Website?"></textarea></label>
       <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="c-err" role="alert" hidden></p>
       <button class="btn c-send" type="submit">Absenden</button>
@@ -626,13 +626,14 @@
 
     // „Kontakt aufnehmen“ öffnet das Formular; Absenden schickt es über FormSubmit an Polywerk
     var dlg = document.querySelector('.contact'), form = dlg.querySelector('.c-form'), thanks = dlg.querySelector('.c-done');
-    var err = dlg.querySelector('.c-err'), send = dlg.querySelector('.c-send'), field = function (n) { return form.elements.namedItem(n); };
+    var opened = 0, err = dlg.querySelector('.c-err'), send = dlg.querySelector('.c-send'), field = function (n) { return form.elements.namedItem(n); };
     function fail(text) { err.textContent = text; err.hidden = false; }
     if (typeof dlg.showModal === 'function') {
       demo.querySelector('.demo-cta').addEventListener('click', function (e) {
         e.preventDefault();
         err.hidden = true;
         dlg.showModal();
+        opened = Date.now();
         document.documentElement.classList.add('lock');
       });
     }
@@ -640,15 +641,20 @@
     dlg.addEventListener('close', function () { document.documentElement.classList.remove('lock'); if (!thanks.hidden) { form.reset(); form.hidden = false; thanks.hidden = true; } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // Spam-Schutz: (1) das versteckte Feld füllt nur ein Bot aus → so tun, als wäre es angekommen, aber nichts senden;
+      // (2) Menschen brauchen mehr als 3 Sekunden zum Ausfüllen, Bots senden sofort.
+      if (field('_honey').value) { form.hidden = true; thanks.hidden = false; return; }
+      if (opened && Date.now() - opened < 3000) { fail('Das ging sehr schnell. Bitte prüfen Sie Ihre Angaben und senden Sie dann noch einmal ab.'); return; }
       var name = field('name').value.trim(), firma = field('cafe').value.trim(), kontakt = field('kontakt').value.trim();
       var empty = [field('name'), field('cafe'), field('kontakt')].filter(function (f) { return !f.value.trim(); })[0];
       if (empty) { fail('Bitte füllen Sie Name, Café und Telefon oder E-Mail aus.'); empty.focus(); return; }
-      if (!/@/.test(kontakt) && kontakt.replace(/\D/g, '').length < 6) { fail('Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an.'); field('kontakt').focus(); return; }
+      var ungueltig = /@/.test(kontakt) ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt) : kontakt.replace(/\D/g, '').length < 6;
+      if (ungueltig) { fail('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.'); field('kontakt').focus(); return; }
       err.hidden = true; send.disabled = true; send.textContent = 'Wird gesendet …';
       var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
       fetch('https://formsubmit.co/ajax/polywerk.business@gmail.com', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop.signal,
-        body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim(), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
+        body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim().slice(0, 1500), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (String(res.success) !== 'true') throw new Error(res.message || '');
         form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus();

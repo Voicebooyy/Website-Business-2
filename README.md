@@ -9,7 +9,7 @@ Die Demo (`index.html` im Hauptordner) wird mit demselben Skript aus der Vorlage
 
 | Was | Wofür |
 |---|---|
-| `vorlage/` | Die Vorlage (`index.html`, `impressum.html`, `datenschutz.html`, `uebergabe.txt`) und das Bearbeitungs-Werkzeug `bearbeiten.html`. **Nur hier ändern**, nie die erzeugten Seiten. |
+| `vorlage/` | Die Vorlage (`index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `uebergabe.txt`) und das Bearbeitungs-Werkzeug `bearbeiten.html`. **Nur hier ändern**, nie die erzeugten Seiten. |
 | `neue-kundenseite.py` | Das Skript, das aus Vorlage + Kundendatei die Seite baut. |
 | `kunden-beispiel.json` | Die Daten des Muster-Cafés (daraus entsteht die Demo). |
 | `kunden-vorlage.json` | Leere Kundendatei zum Kopieren. |
@@ -61,6 +61,8 @@ Titelbild: möglichst hell, ab 1600 px Breite, unten links ruhig (dort steht die
 | `webadresse` | Endgültige Adresse der Seite, nötig für die Bildvorschau beim Teilen. |
 | `farben` | Optional: eigene Farben (`bg`, `paper`, `soft`, `text`, `muted`, `line`, `akzent`, `akzent_hell`). Das Skript prüft die Lesbarkeit. |
 | `events` | **Optional.** Termine mit `titel`, `datum` (`JJJJ-MM-TT`) oder `wochentag` (0 = So … 6 = Sa, wiederkehrend), `zeit`, `text`, `schild`. Sortiert wird automatisch: Termine mit Datum zuerst, dann die wöchentlichen. Vergangene Termine verschwinden von selbst; ohne kommende Termine ist der Bereich samt Menüpunkt unsichtbar (er bleibt leer in der Datei, damit der Kunde später mit `bearbeiten.html` Termine eintragen kann). |
+| `hauptknopf`, `hauptknopf_text` | Der eine klare Handlungsaufruf im Startbereich und Menü: `route` (Standard, „Route planen“) oder `anrufen` („Jetzt anrufen“). `hauptknopf_text` ändert die Beschriftung. |
+| `statistik` | **Optional, standardmäßig aus.** `{"script": "https://…", "attribute": {"data-domain": "…"}}` für einen cookiefreien Zähl-Dienst (GoatCounter, Plausible). Das Skript warnt dann wegen Datenschutzerklärung. |
 | `polywerk_hinweis` | `true` = „Website von Polywerk“ im Fußbereich. |
 
 Das Skript bricht bei fehlenden Pflichtfeldern mit einer verständlichen Meldung ab und **warnt**, wenn noch Beispielwerte (`Muster`, `[…]`, `.example` …) in der Datei stehen.
@@ -68,6 +70,14 @@ Das Skript bricht bei fehlenden Pflichtfeldern mit einer verständlichen Meldung
 ## Übergabe an den Kunden
 
 `--modus fertig` erzeugt `ausgabe/<name>/` und `ausgabe/<name>.zip` (Dateien direkt im Zip-Stamm) mit einer `LIESMICH-UEBERGABE.txt`, die jeder Webspace-Support ohne Rückfrage umsetzen kann. Danach hat der Kunde alles, und es gibt nichts weiter zu betreiben.
+
+Im Zip liegen: `index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `bearbeiten.html`, `.htaccess` (HTTPS, Fehlerseite, schnelleres Laden, Sicherheits-Header), `robots.txt`, `sitemap.xml` (nur mit `webadresse`), Icons (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`), `bilder/`, `fonts/` und die Anleitung.
+
+**Wichtig:** Der Kunde muss **vor** dem Hochladen HTTPS (SSL-Zertifikat) bei seinem Anbieter aktivieren, sonst ist die Seite durch die Weiterleitung in der `.htaccess` nicht erreichbar. Das steht in der Anleitung.
+
+## Qualitäts-Regeln (die 18 Punkte)
+
+Für jede Website gelten feste Qualitäts-Regeln (Sicherheit, HTTPS, Datenschutz, Suchmaschinen, Barrierefreiheit, Geschwindigkeit, Handy, Fehlerseite, Formulare, ein klarer Handlungsaufruf). Alles dazu mit Prüfweg und den bewussten Entscheidungen (z. B. warum kein Cookie-Banner nötig ist, solange die Seite keine Cookies nutzt) steht in `CLAUDE.md`.
 
 ## Änderungen nach der Übergabe: `bearbeiten.html`
 
@@ -85,4 +95,4 @@ Nicht im Werkzeug: Fotos, „Über uns“, Adresse, Telefon, Farben. Das bleibt 
 
 ## Test
 
-`node tests/tuerschild.test.js` prüft Türschild, Urlaubshinweis und Events (Mittagspause, nach Mitternacht, Feiertage, drei Zeitzonen). `node tests/verhalten.test.js` prüft Start oben beim Neuladen, Reiter-Start, das Gleiten der Galerie und die Scroll-Sperre hinter dem Kontakt-Fenster. `node tests/bearbeiten.test.js` prüft das Bearbeitungs-Werkzeug wie ein Kunde (laden, ändern, speichern, Ergebnis auf der Website, Fehlerprüfung, lokal ohne Webspace, fertige Kundenseite). Braucht Playwright. Das Skript selbst hat einen eingebauten Selbsttest, der bei jedem Bauen läuft.
+`node tests/tuerschild.test.js` prüft Türschild, Urlaubshinweis und Events (Mittagspause, nach Mitternacht, Feiertage, drei Zeitzonen). `node tests/verhalten.test.js` prüft Start oben beim Neuladen, Reiter-Start, das Gleiten der Galerie und die Scroll-Sperre hinter dem Kontakt-Fenster. `node tests/bearbeiten.test.js` prüft das Bearbeitungs-Werkzeug wie ein Kunde (laden, ändern, speichern, Ergebnis auf der Website, Fehlerprüfung, lokal ohne Webspace, fertige Kundenseite). `node tests/qualitaet.test.js` prüft die 18 Qualitäts-Punkte (Geheimnisse, Cookies, Meta-Tags, Vorschaubild, Icons, sitemap/robots, Alt-Texte, Ladegewicht, Kontrast, Handy, 404, Links, Formular, Spam-Schutz, Statistik, Handlungsaufruf, Barrierefreiheit mit axe-core). Braucht Playwright; für axe zusätzlich `npm install axe-core` und `NODE_PATH` (siehe `CLAUDE.md`). Das Skript selbst hat einen eingebauten Selbsttest, der bei jedem Bauen läuft.

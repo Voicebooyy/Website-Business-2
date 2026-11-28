@@ -183,6 +183,7 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   await p.click('#other');
   chk('„Andere Datei öffnen“ zeigt die Auswahl', await p.isVisible('#open'));
   await p.setInputFiles('#file', path.join(ROOT, 'impressum.html'));
+  await p.waitForSelector('#open-err:not([hidden])');   // die Datei wird asynchron gelesen
   chk('falsche Datei wird erkannt', /keine Website-Datei/.test(await p.textContent('#open-err')));
   chk('lokal ohne Fehler', !errs.length, errs.join(' | '));
   await ctx.close();

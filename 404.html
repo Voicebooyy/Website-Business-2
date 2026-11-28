@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="https://voicebooyy.github.io/Website-Business-2/">
+<title>Seite nicht gefunden – Muster-Café</title>
+<meta name="description" content="Diese Seite gibt es nicht. Hier geht es zurück zur Startseite von Muster-Café.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  /* Eigene Fehlerseite: erscheint, wenn jemand eine Adresse eintippt, die es nicht gibt. Steht ohne die Hauptseite auf eigenen Beinen. */
+  @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-display: swap; }
+  :root { --bg: #f6f1e9; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: flex; flex-direction: column; font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+  .brand { display: inline-block; padding: 28px 24px; font-family: "Instrument Serif", Georgia, serif; font-size: 1.45rem; line-height: 1.05; text-decoration: none; }
+  main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 8vh 24px 96px; }
+  .eyebrow { color: var(--muted); font-size: .95rem; font-weight: 600; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(3rem, 11vw, 6.5rem); line-height: .95; letter-spacing: -.01em; margin: 12px 0 24px; }
+  p + p { margin-top: 14px; }
+  .lead { max-width: 520px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 12px 28px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; }
+  .btn:hover { opacity: .88; }
+  .small { margin-top: 28px; color: var(--muted); font-size: .95rem; }
+  .small a { display: inline-block; padding: 8px 0; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Muster-Café</a></header>
+<main>
+  <p class="eyebrow">Fehler 404</p>
+  <h1>Diese Seite gibt es nicht.</h1>
+  <p class="lead">Die Adresse stimmt nicht oder die Seite wurde verschoben. Auf der Startseite findest du alles: Speisekarte, Öffnungszeiten und den Weg zu uns.</p>
+  <a class="btn" href="index.html">Zur Startseite</a>
+  <p class="small">Oder ruf uns an: <a href="tel:+4912345678">0123 / 45678</a></p>
+</main>
+</body>
+</html>
