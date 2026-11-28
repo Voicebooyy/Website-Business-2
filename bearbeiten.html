@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Website bearbeiten</title>
+<!--
+  Bearbeitungs-Werkzeug für die Café-Website (von Polywerk).
+  Liest index.html, zeigt Öffnungszeiten, Feiertage, Speisekarte, Events und Bewertungen als Formular
+  und speichert eine neue index.html. Es schickt nichts ins Internet und ändert nichts auf dem Webspace:
+  Erst wenn der Kunde die neue Datei selbst hochlädt, ändert sich die Website.
+-->
+<style>
+  :root {
+    --bg: #f6f1e9; --card: #fffdf9; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; --edge: #bfb2a2;
+    --ok: #3d5a37; --ok-soft: #e3eadb; --bad: #a3361f; --bad-soft: #fbe8e3; --warn: #6e4b00; --warn-soft: #fbefd5;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); scroll-padding: 16px 0 110px; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); padding-bottom: 120px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; margin: 4px 0 10px; }
+  h2 { font-size: 1.3rem; line-height: 1.25; }
+  .eyebrow { color: var(--muted); font-size: .9rem; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .top { padding: 32px 0 4px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); }
+  .steps b { color: var(--text); }
+  .source { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+  .linkbtn { font: inherit; color: var(--text); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .toc a { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .92rem; font-weight: 600; }
+  .toc a:hover { border-color: var(--text); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 20px; }
+  .card > .sub { color: var(--muted); margin: 4px 0 16px; font-size: .95rem; max-width: 700px; }
+  .item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 12px; }
+  .grid { display: grid; gap: 12px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g-dish { grid-template-columns: 2fr 1fr 1.2fr; }
+  .wide { grid-column: 1 / -1; }
+  .head-row { display: flex; gap: 10px; align-items: flex-end; }
+  .head-row > .f, .head-row > .kind { flex: 1; }
+  .tools { display: flex; gap: 6px; flex: none; }
+  .f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .f > span { font-size: .9rem; font-weight: 600; }
+  .f > small { font-size: .85rem; color: var(--muted); }
+  input, select, textarea { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--edge); border-radius: 10px; padding: 9px 12px; width: 100%; min-height: 44px; }
+  textarea { resize: vertical; line-height: 1.45; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .is-bad, .days.is-bad span { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
+  .btn { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 20px; min-height: 44px; background: var(--text); color: #fff; cursor: pointer; }
+  .btn:hover { background: #4a3a2f; }
+  .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+  .btn.ghost:hover { background: var(--bg); }
+  .btn.small { padding: 7px 16px; min-height: 42px; font-size: .95rem; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .add { margin-top: 14px; }
+  .icon { font: inherit; font-size: 1rem; line-height: 1; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; }
+  .icon:hover:not([disabled]) { border-color: var(--text); }
+  .icon[disabled] { opacity: .35; cursor: default; }
+  .icon.del { color: var(--bad); }
+  .days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .day { position: relative; }
+  .day input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .day span { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 44px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--edge); background: #fff; color: var(--muted); font-weight: 600; }
+  .day input:checked + span { background: var(--text); border-color: var(--text); color: #fff; }
+  .day input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+  .shows { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+  .shows b { color: var(--text); }
+  .box { border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
+  .box.ok { background: var(--ok-soft); color: var(--ok); }
+  .box.warn { background: var(--warn-soft); color: var(--warn); }
+  .box.bad { background: var(--bad-soft); color: var(--bad); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .95rem; }
+  .chip .icon { width: 36px; height: 36px; border-radius: 999px; }
+  .chip.past { color: var(--muted); }
+  .kind { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 10px; }
+  .kind label, .check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+  .kind input, .check input { width: 20px; height: 20px; min-height: 0; accent-color: var(--text); }
+  .check { margin-top: 12px; font-weight: 400; }
+  .dish { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .problems { border: 2px solid var(--bad); }
+  .problems ul { margin: 10px 0 0 20px; }
+  .problems li + li { margin-top: 4px; }
+  .problems button { font: inherit; color: var(--bad); background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+  .drop { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; padding: 36px 16px; border: 2px dashed var(--edge); border-radius: var(--radius); text-align: center; background: #fff; cursor: pointer; }
+  .drop.over, .drop:focus-within { border-color: var(--text); background: var(--bg); }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(255, 253, 249, .97); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(42, 29, 21, .08); }
+  .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .bar .state { flex: 1; min-width: 150px; font-size: .92rem; color: var(--muted); }
+  .bar .state.dirty { color: var(--warn); font-weight: 600; }
+  .foot { margin-top: 28px; font-size: .85rem; color: var(--muted); }
+  dialog { margin: auto; border: 0; border-radius: 20px; padding: 0; color: var(--text); background: var(--card); box-shadow: 0 30px 80px rgba(42, 29, 21, .35); }
+  dialog::backdrop { background: rgba(42, 29, 21, .55); }
+  .done { width: min(580px, calc(100vw - 24px)); padding: 28px; }
+  .done ol { margin: 14px 0 0 20px; }
+  .done li + li { margin-top: 8px; }
+  .done .btn { margin-top: 20px; }
+  .pv { width: calc(100vw - 24px); height: calc(100vh - 24px); max-width: 1280px; max-height: none; overflow: hidden; }
+  .pv[open] { display: flex; flex-direction: column; }
+  .pv-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+  .pv-bar p { flex: 1; font-size: .95rem; }
+  .pv iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  @media (max-width: 680px) {
+    .card { padding: 18px 14px; }
+    .g2, .g-dish, .dish { grid-template-columns: 1fr; }
+    .head-row { flex-wrap: wrap; }
+    .dish .tools { justify-content: flex-end; }
+    .bar .wrap { gap: 6px 10px; padding-top: 8px; }
+    .bar .state { flex-basis: 100%; font-size: .85rem; }
+    .bar .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Website bearbeiten</p>
+    <h1 id="cafe">Ihre Website</h1>
+    <p class="steps"><span><b>1.</b> Unten ändern</span><span><b>2.</b> Speichern</span><span><b>3.</b> Die neue Datei index.html hochladen</span></p>
+    <p class="source" id="source" hidden><span id="source-text"></span> <button class="linkbtn" type="button" id="other">Andere Datei öffnen</button></p>
+  </header>
+
+  <p class="muted" id="loading">Einen Moment, die Website wird geladen …</p>
+
+  <section class="card" id="open" hidden>
+    <h2>Website-Datei öffnen</h2>
+    <p class="sub">Wählen Sie die Datei <b>index.html</b> aus dem Ordner Ihrer Website (aus der Zip-Datei von Polywerk). Es wird nichts hochgeladen, alles bleibt auf Ihrem Computer.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".html,.htm,text/html">
+      <span class="btn">index.html auswählen</span>
+      <span class="muted">oder die Datei hierher ziehen</span>
+    </label>
+    <p class="box bad" id="open-err" role="alert" hidden></p>
+  </section>
+
+  <div id="editor" hidden>
+    <nav class="toc" aria-label="Bereiche">
+      <a href="#sec-hours">Öffnungszeiten</a><a href="#sec-closed">Feiertage &amp; Urlaub</a><a href="#sec-menu">Speisekarte</a><a href="#sec-events">Events</a><a href="#sec-reviews">Bewertungen</a>
+    </nav>
+
+    <section class="card problems" id="problems" tabindex="-1" hidden>
+      <h2>Bitte noch kurz korrigieren</h2>
+      <ul></ul>
+    </section>
+
+    <section class="card" id="sec-hours">
+      <h2>Öffnungszeiten</h2>
+      <p class="sub">Pro Zeile die Tage antippen und die Zeiten eintragen, z. B. <b>8:00 – 18:00</b>. Mit Mittagspause: <b>8:00 – 12:00, 14:00 – 18:00</b>. Geschlossen: <b>Ruhetag</b>. Das Schild „Geöffnet / Geschlossen“ oben auf der Website richtet sich automatisch danach.</p>
+      <div id="hours-list"></div>
+      <div id="hours-check"></div>
+      <button class="btn ghost small add" type="button" id="hours-add" data-k="hours-add">+ Zeile hinzufügen</button>
+    </section>
+
+    <section class="card" id="sec-closed">
+      <h2>Feiertage &amp; Urlaub</h2>
+      <p class="sub">An diesen Tagen zeigt das Schild auf der Website „Geschlossen“. Vergangene Tage werden beim Speichern von selbst entfernt.</p>
+      <div class="grid g2">
+        <label class="f"><span>Geschlossen am / von</span><input type="date" id="cl-from"></label>
+        <label class="f"><span>bis (bei nur einem Tag leer lassen)</span><input type="date" id="cl-to"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="cl-note" checked> Dazu einen Hinweis auf der Website anzeigen</label>
+      <div><button class="btn ghost small add" type="button" id="cl-add">Geschlossene Tage hinzufügen</button></div>
+      <p class="box bad" id="cl-err" role="alert" hidden></p>
+      <div class="chips" id="closed-list"></div>
+      <div class="item">
+        <div class="grid g2">
+          <label class="f wide"><span>Hinweis auf der Website (optional)</span><textarea id="notice-text" data-k="notice-text" rows="2" placeholder="z. B. Vom 24. bis 26. Dezember haben wir geschlossen."></textarea><small>Steht unter den Öffnungszeiten. Leer lassen = kein Hinweis.</small></label>
+          <label class="f"><span>Hinweis anzeigen bis einschließlich</span><input type="date" id="notice-until" data-k="notice-until"><small>Danach verschwindet er von selbst.</small></label>
+        </div>
+        <p class="box warn" id="notice-old" hidden>Dieser Hinweis ist abgelaufen und wird auf der Website nicht mehr angezeigt.</p>
+      </div>
+    </section>
+
+    <section class="card" id="sec-menu">
+      <h2>Speisekarte</h2>
+      <p class="sub">Jede Kategorie ist ein Reiter auf der Website. Preise einfach als Zahl eintippen, z. B. <b>4,5</b>, daraus wird „4,50 €“. Mit ↑ ↓ ändern Sie die Reihenfolge.</p>
+      <div id="menu-list"></div>
+      <button class="btn ghost small add" type="button" id="menu-add" data-k="menu-add">+ Kategorie hinzufügen</button>
+      <datalist id="schilder"><option value="Beliebt"><option value="Neu"><option value="Vegan"><option value="Vegetarisch"><option value="Hausgemacht"><option value="Saisonal"></datalist>
+    </section>
+
+    <section class="card" id="sec-events">
+      <h2>Events</h2>
+      <p class="sub">Einmalige Termine verschwinden nach ihrem Datum von selbst. Gibt es keinen kommenden Termin, ist der Bereich auf der Website unsichtbar. Die Reihenfolge ergibt sich automatisch: zuerst nach Datum, dann die wöchentlichen.</p>
+      <div id="events-list"></div>
+      <button class="btn ghost small add" type="button" id="ev-add" data-k="ev-add">+ Event hinzufügen</button>
+    </section>
+
+    <section class="card" id="sec-reviews">
+      <h2>Bewertungen</h2>
+      <p class="sub">Bitte nur echte Bewertungen aus Ihrem Google-Profil eintragen, wörtlich übernommen. Ohne Bewertungen ist der Bereich auf der Website unsichtbar.</p>
+      <div class="grid g2" id="rv-head">
+        <label class="f"><span>Durchschnitt (wie bei Google)</span><input id="rv-avg" data-k="rv-avg" inputmode="decimal" placeholder="z. B. 4,8"></label>
+        <label class="f"><span>Anzahl der Bewertungen</span><input id="rv-count" data-k="rv-count" inputmode="numeric" placeholder="z. B. 214"></label>
+        <label class="f wide"><span>Link zu Ihrem Google-Profil (optional)</span><input id="rv-link" data-k="rv-link" type="url" placeholder="https://maps.app.goo.gl/…"><small>Für den Link „Alle Bewertungen auf Google“: in Google Maps bei Ihrem Café auf „Teilen“ tippen und den Link kopieren.</small></label>
+      </div>
+      <div id="reviews-list"></div>
+      <button class="btn ghost small add" type="button" id="rv-add" data-k="rv-add">+ Bewertung hinzufügen</button>
+      <p class="muted" id="rv-max" hidden>Höchstens 3 Bewertungen, mehr passen nicht schön auf die Seite.</p>
+    </section>
+
+    <p class="foot">Werkzeug von Polywerk. Ihre Daten bleiben auf Ihrem Computer; die Website ändert sich erst, wenn Sie die neue Datei hochladen.</p>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <p class="state" id="state" aria-live="polite">Noch keine Änderungen</p>
+    <button class="btn ghost" type="button" id="preview">Vorschau</button>
+    <button class="btn" type="button" id="save">Speichern</button>
+  </div>
+</div>
+
+<dialog class="done" id="done" aria-labelledby="done-title">
+  <h2 id="done-title">Gespeichert. Jetzt nur noch hochladen</h2>
+  <p class="muted" id="done-where"></p>
+  <ol>
+    <li>Melden Sie sich im Kundenbereich Ihres Webspace-Anbieters an und öffnen Sie dort die Dateiverwaltung (heißt z. B. „Dateimanager“, „Webspace Explorer“ oder „FTP“).</li>
+    <li>Laden Sie die neue Datei <b>index.html</b> in den Hauptordner hoch, also dorthin, wo die bisherige index.html liegt, und bestätigen Sie „Ersetzen“.</li>
+    <li>Öffnen Sie Ihre Website und laden Sie die Seite neu (am Computer <b>Strg + F5</b>, am Mac <b>Cmd + Shift + R</b>). Fertig.</li>
+  </ol>
+  <p class="muted" style="margin-top: 14px">Hilfe beim Hochladen gibt der Support Ihres Anbieters.</p>
+  <button class="btn" type="button" data-close>Alles klar</button>
+</dialog>
+
+<dialog class="pv" id="pv" aria-label="Vorschau">
+  <div class="pv-bar"><p><b>Vorschau</b>: so sieht Ihre Website nach dem Hochladen aus.</p><button class="btn small" type="button" data-close>Schließen</button></div>
+  <iframe id="pv-frame" title="Vorschau der Website"></iframe>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];   // 0 = So … 6 = Sa
+  var MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  var MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var REIHE = [1, 2, 3, 4, 5, 6, 0];   // Anzeige Mo … So
+  var src = '', doc = null, M = null, dirty = false;
+
+  // ===================================================================== kleine Helfer
+  function $(s) { return document.querySelector(s); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function heute() { return isoOf(new Date()); }
+  function dateOf(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+  }
+  function plusTage(s, n) { var d = dateOf(s); d.setDate(d.getDate() + n); return isoOf(d); }
+  function kurzDatum(s) { var d = dateOf(s); return WT[d.getDay()].slice(0, 2) + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function langDatum(s) { var d = dateOf(s); return d.getDate() + '. ' + MONAT[d.getMonth()]; }
+  function zahl(s) { var v = parseFloat(clean(s).replace(',', '.')); return isNaN(v) ? null : v; }
+  function tausender(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function slug(s) {
+    s = clean(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[éè]/g, 'e').replace(/à/g, 'a');
+    return s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'teil';
+  }
+
+  // „8-18“, „8.00 bis 18 Uhr“ → „8:00 – 18:00“; mehrere Blöcke mit Komma; Text ohne Uhrzeit (z. B. „Ruhetag“) bleibt
+  function normZeiten(s) {
+    s = clean(s);
+    if (!s) return { ok: false, value: s, msg: 'bitte Zeiten eintragen (z. B. 8:00 – 18:00) oder „Ruhetag“.' };
+    var t = s.replace(/\s*uhr\b/gi, ''), re = /(\d{1,2})(?:[:.](\d{2}))?\s*(?:-|–|—|bis)\s*(\d{1,2})(?:[:.](\d{2}))?/g, teile = [], m;
+    while ((m = re.exec(t))) {
+      var h1 = +m[1], m1 = +(m[2] || 0), h2 = +m[3], m2 = +(m[4] || 0);
+      if (h1 > 24 || h2 > 24 || m1 > 59 || m2 > 59 || (h1 === 24 && m1) || (h2 === 24 && m2) || (h1 === h2 && m1 === m2))
+        return { ok: false, value: s, msg: 'die Uhrzeit „' + m[0] + '“ gibt es so nicht.' };
+      teile.push(h1 + ':' + pad(m1) + ' – ' + h2 + ':' + pad(m2));
+    }
+    if (teile.length) return { ok: true, value: teile.join(', ') };
+    if (/\d/.test(s)) return { ok: false, value: s, msg: 'Uhrzeit nicht erkannt, bitte so schreiben: 8:00 – 18:00' };
+    return { ok: true, value: s };
+  }
+  // „4,5“ → „4,50 €“; alles andere (z. B. „ab 3 €“) bleibt wie getippt
+  function normPreis(s) {
+    var v = clean(s), m = /^(\d{1,4})(?:[.,](\d{1,2}))?\s*(?:€|eur|euro)?$/i.exec(v);
+    return m ? m[1] + ',' + (m[2] || '').padEnd(2, '0') + ' €' : v;
+  }
+  function normSchnitt(s) { var v = zahl(s); return v == null ? clean(s) : v.toFixed(1).replace('.', ','); }
+  // Event-Uhrzeit: „18-21 Uhr“ → „18:00 – 21:00“; „ab 19 Uhr“ → „ab 19“ (das „Uhr“ setzt die Website dahinter)
+  function normEventZeit(s) {
+    var v = clean(s).replace(/\s*uhr$/i, ''), r = normZeiten(v);
+    return r.ok && /\d:\d\d – /.test(r.value) ? r.value : v;
+  }
+  // [6, 0] → „Sa & So“, [2, 3, 4, 5] → „Di – Fr“, [1, 3] → „Mo, Mi“
+  function tageText(tage) {
+    var idx = [], teile = [];
+    REIHE.forEach(function (d, i) { if (tage.indexOf(d) >= 0) idx.push(i); });
+    for (var i = 0; i < idx.length;) {
+      var j = i;
+      while (j + 1 < idx.length && idx[j + 1] === idx[j] + 1) j++;
+      var a = WT[REIHE[idx[i]]].slice(0, 2), b = WT[REIHE[idx[j]]].slice(0, 2);
+      teile.push(j === i ? a : j === i + 1 ? a + ' & ' + b : a + ' – ' + b);
+      i = j + 1;
+    }
+    return teile.join(', ');
+  }
+  function ersterTag(z) { return z.days.length ? Math.min.apply(null, z.days.map(function (d) { return REIHE.indexOf(d); })) : 99; }
+  function eventSchluessel(e) { return e.kind === 'once' ? '0|' + e.date : '1|' + ((+e.weekday + 6) % 7); }
+  function sortiertZeilen() { return M.hours.slice().sort(function (a, b) { return ersterTag(a) - ersterTag(b); }); }
+  function sortiertEvents() {
+    return M.events.slice().sort(function (a, b) { var x = eventSchluessel(a), y = eventSchluessel(b); return x < y ? -1 : x > y ? 1 : 0; });
+  }
+
+  // ===================================================================== index.html lesen
+  function text(el) { return el ? clean(el.textContent) : ''; }
+  function kind(el, tag) { return el ? [].filter.call(el.children, function (c) { return c.tagName === tag; })[0] || null : null; }
+  function ohne(el, weg) { return el ? clean([].filter.call(el.childNodes, function (c) { return c !== weg; }).map(function (c) { return c.textContent; }).join('')) : ''; }
+
+  function lesen(d) {
+    var tab = d.querySelector('table.hours'), n = d.querySelector('p.notice'), ev = d.getElementById('events'), rv = d.getElementById('bewertungen');
+    var zu = (tab.getAttribute('data-closed') || '').split(/\s+/).filter(function (x, i, l) { return dateOf(x) && l.indexOf(x) === i; }).sort();
+    return {
+      name: text(d.querySelector('.brand')) || text(d.querySelector('title')),
+      hours: [].map.call(tab.rows, function (tr) {
+        return { label: text(tr.cells[0]), days: (tr.getAttribute('data-days') || '').split(/\s+/).filter(Boolean).map(Number), times: text(tr.cells[1]) };
+      }),
+      closed: zu,
+      notice: { text: text(n), until: n ? n.getAttribute('data-until') || '' : '' },
+      menu: [].map.call(d.querySelectorAll('#karte .tabs [role="tab"]'), function (b) {
+        var p = d.getElementById(b.getAttribute('aria-controls'));
+        return {
+          id: b.id.replace(/^t-/, ''), title: text(b), zusatz: text(p && p.querySelector('.panel-title small')),
+          dishes: p ? [].map.call(p.querySelectorAll('.dishes > li'), function (li) {
+            var span = kind(li, 'SPAN'), schild = span && span.querySelector('.tag');
+            return { name: ohne(span, schild), price: text(kind(li, 'B')), tag: text(schild), desc: text(kind(li, 'SMALL')) };
+          }) : []
+        };
+      }),
+      hasEvents: !!(ev && ev.querySelector('ul.events')),
+      events: ev ? [].map.call(ev.querySelectorAll('ul.events > li'), eventLesen) : [],
+      hasReviews: !!(rv && rv.querySelector('.wrap')),
+      reviews: bewertungenLesen(rv)
+    };
+  }
+  function eventLesen(li) {
+    var datum = li.getAttribute('data-date') || '', zeit = li.getAttribute('data-time'), wt = li.getAttribute('data-weekday');
+    if (zeit == null) { var m = /,\s*(.+?)\s*Uhr$/.exec(text(li.querySelector('.ev-when'))); zeit = m ? m[1] : ''; }
+    if (!datum && wt == null) wt = String(WT.map(function (w) { return w.slice(0, 2); }).indexOf(text(li.querySelector('.ev-date b'))));
+    return { kind: datum ? 'once' : 'weekly', date: datum, weekday: datum ? '' : wt, time: zeit, title: text(li.querySelector('h3')), text: text(li.querySelector('.ev-text')), tag: text(li.querySelector('.tag')) };
+  }
+  function bewertungenLesen(rv) {
+    var r = { avg: '', count: '', link: '', entries: [] };
+    if (!rv) return r;
+    r.avg = text(rv.querySelector('.rating-num'));
+    var c = /(\d[\d.]*)/.exec(text(rv.querySelector('.rating p')));
+    r.count = c ? c[1].replace(/\./g, '') : '';
+    var a = rv.querySelector('a.reviews-more');
+    r.link = a ? a.getAttribute('href') || '' : '';
+    r.entries = [].map.call(rv.querySelectorAll('.reviews figure'), function (f) {
+      var st = f.querySelector('.stars'), cap = f.querySelector('figcaption'), wann = cap && cap.querySelector('span');
+      return {
+        name: ohne(cap, wann), stars: String(parseInt(st && st.getAttribute('aria-label'), 10) || 5), when: text(wann),
+        text: text(f.querySelector('blockquote')).replace(/^[„"“]\s*/, '').replace(/\s*[“”"]$/, '')
+      };
+    });
+    return r;
+  }
+
+  // ===================================================================== Änderungen in index.html schreiben
+  function neu(tag, attrs, kinder) {
+    var e = doc.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] != null && attrs[k] !== '') e.setAttribute(k, attrs[k]); });
+    (kinder || []).forEach(function (c) { if (c != null && c !== '') e.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c); });
+    return e;
+  }
+  function ws(s) { return doc.createTextNode(s); }
+  function menuePunkt(href, versteckt) { var a = doc.querySelector('.rail a[href="' + href + '"]'); if (a) a.parentNode.hidden = versteckt; }
+  function sterne(wert, beschriftung) {   // halbe Werte runden auf (4,5 → 5), genau wie das Bau-Skript
+    var n = Math.max(0, Math.min(5, Math.floor(wert + 0.5)));
+    return neu('div', { 'class': 'stars', role: 'img', 'aria-label': beschriftung + ' von 5 Sternen' }, ['★'.repeat(n), neu('span', { 'class': 'off' }, ['★'.repeat(5 - n)])]);
+  }
+  function eventLi(e) {
+    var zeit = normEventZeit(e.time), z = zeit ? ', ' + zeit + ' Uhr' : '', attrs, kopf, wann;
+    if (e.kind === 'once') {
+      var dt = dateOf(e.date);
+      attrs = { 'data-date': e.date, 'data-time': zeit };
+      kopf = neu('time', { 'class': 'ev-date', datetime: e.date }, [neu('b', null, [pad(dt.getDate())]), neu('span', null, [MON[dt.getMonth()]])]);
+      wann = WT[dt.getDay()] + z;
+    } else {
+      var w = +e.weekday;
+      attrs = { 'data-weekday': String(w), 'data-time': zeit };
+      kopf = neu('span', { 'class': 'ev-date' }, [neu('b', null, [WT[w].slice(0, 2)]), neu('span', null, ['jeden'])]);
+      wann = 'Jeden ' + WT[w] + z;
+    }
+    var kinder = [ws('\n      '), kopf, ws('\n      '), neu('div', null, [neu('h3', null, [clean(e.title)]), neu('p', { 'class': 'ev-when' }, [wann]), clean(e.text) ? neu('p', { 'class': 'ev-text' }, [clean(e.text)]) : null])];
+    if (clean(e.tag)) kinder.push(ws('\n      '), neu('i', { 'class': 'tag' }, [clean(e.tag)]));
+    kinder.push(ws('\n    '));
+    return neu('li', attrs, kinder);
+  }
+
+  function anwenden() {
+    // Öffnungszeiten + Schließtage
+    var tab = doc.querySelector('table.hours'), tb = tab.tBodies[0] || tab.appendChild(doc.createElement('tbody'));
+    tb.textContent = '';
+    sortiertZeilen().forEach(function (z, i) {
+      if (i) tb.appendChild(ws('\n        '));
+      tb.appendChild(neu('tr', { 'data-days': z.days.join(' ') }, [neu('td', null, [z.label || tageText(z.days)]), neu('td', null, [normZeiten(z.times).value])]));
+    });
+    tb.appendChild(ws('\n      '));
+    tab.setAttribute('data-closed', M.closed.filter(function (x) { return x >= heute(); }).join(' '));
+
+    // Hinweis unter den Öffnungszeiten
+    var n = doc.querySelector('p.notice'), nt = clean(M.notice.text);
+    if (nt) {
+      if (!n) { n = neu('p', { 'class': 'notice' }); tab.parentNode.insertBefore(n, tab.nextSibling); tab.parentNode.insertBefore(ws('\n      '), n); }
+      n.textContent = nt;
+      if (dateOf(M.notice.until)) n.setAttribute('data-until', M.notice.until); else n.removeAttribute('data-until');
+      n.removeAttribute('hidden');
+    } else if (n) n.parentNode.removeChild(n);
+
+    // Speisekarte: Reiter + Bereiche komplett neu (IDs bestehender Kategorien bleiben gleich)
+    var karte = doc.getElementById('karte'), tabs = karte.querySelector('.tabs'), panels = karte.querySelector('.panels');
+    if (!panels) {
+      panels = neu('div', { 'class': 'panels' });
+      [].slice.call(karte.querySelectorAll('.panel')).forEach(function (p) { p.parentNode.removeChild(p); });
+      tabs.parentNode.insertBefore(panels, tabs.nextSibling);
+    }
+    tabs.textContent = ''; panels.textContent = '';
+    var vergeben = {}, eigene = M.menu.map(function (k) { if (k.id && !vergeben[k.id]) { vergeben[k.id] = true; return true; } return false; });
+    M.menu.forEach(function (k, i) {
+      if (!eigene[i]) { var basis = slug(k.title), id = basis, nr = 2; while (vergeben[id]) id = basis + '-' + nr++; vergeben[id] = true; k.id = id; }
+      tabs.appendChild(ws('\n    '));
+      tabs.appendChild(neu('button', { type: 'button', role: 'tab', id: 't-' + k.id, 'aria-controls': 'p-' + k.id }, [clean(k.title)]));
+      var ul = neu('ul', { 'class': 'dishes' });
+      k.dishes.forEach(function (g) {
+        ul.appendChild(ws('\n      '));
+        ul.appendChild(neu('li', null, [
+          neu('span', null, [clean(g.name), clean(g.tag) ? neu('i', { 'class': 'tag' }, [clean(g.tag)]) : null]),
+          neu('b', null, [normPreis(g.price)]),
+          clean(g.desc) ? neu('small', null, [clean(g.desc)]) : null]));
+      });
+      ul.appendChild(ws('\n    '));
+      panels.appendChild(ws('\n  '));
+      panels.appendChild(neu('div', { 'class': 'panel', id: 'p-' + k.id, role: 'tabpanel', 'aria-labelledby': 't-' + k.id }, [
+        ws('\n    '), neu('h3', { 'class': 'panel-title' }, [clean(k.title), clean(k.zusatz) ? ' ' : null, clean(k.zusatz) ? neu('small', null, [clean(k.zusatz)]) : null]),
+        ws('\n    '), ul, ws('\n  ')]));
+    });
+    tabs.appendChild(ws('\n  ')); panels.appendChild(ws('\n  '));
+
+    // Events
+    var ev = doc.getElementById('events'), evUl = ev && ev.querySelector('ul.events');
+    if (evUl) {
+      var liste = sortiertEvents().filter(function (e) { return e.kind === 'once' ? !!dateOf(e.date) : /^[0-6]$/.test(e.weekday); });   // halbfertige nur in der Vorschau weglassen; Speichern prüft vorher
+      evUl.textContent = '';
+      liste.forEach(function (e) { evUl.appendChild(ws('\n    ')); evUl.appendChild(eventLi(e)); });
+      evUl.appendChild(ws('\n  '));
+      ev.hidden = !liste.length; menuePunkt('#events', !liste.length);
+    }
+
+    // Bewertungen
+    var rv = doc.getElementById('bewertungen'), wrap = rv && rv.querySelector('.wrap');
+    if (wrap) {
+      var titel = text(wrap.querySelector('h2')) || 'Das sagen unsere Gäste', E = M.reviews.entries, teile = [neu('h2', { 'class': 'head' }, [titel])];
+      if (E.length) {
+        var note = normSchnitt(M.reviews.avg), anzahl = +clean(M.reviews.count).replace(/\./g, '') || 0;
+        teile.push(neu('div', { 'class': 'rating' }, [neu('span', { 'class': 'rating-num' }, [note]),
+          neu('div', null, [sterne(zahl(note), note), neu('p', null, [tausender(anzahl) + (anzahl === 1 ? ' Bewertung' : ' Bewertungen') + ' auf Google'])])]));
+        var karten = neu('div', { 'class': 'reviews' });
+        E.forEach(function (e) {
+          karten.appendChild(ws('\n    '));
+          karten.appendChild(neu('figure', null, [ws('\n      '), sterne(+e.stars, e.stars), ws('\n      '), neu('blockquote', null, ['„' + clean(e.text) + '“']),
+            ws('\n      '), neu('figcaption', null, [clean(e.name), clean(e.when) ? ' ' : null, clean(e.when) ? neu('span', null, [clean(e.when)]) : null]), ws('\n    ')]));
+        });
+        karten.appendChild(ws('\n  '));
+        teile.push(karten);
+        if (clean(M.reviews.link)) teile.push(neu('a', { 'class': 'reviews-more', href: clean(M.reviews.link), target: '_blank', rel: 'noopener' }, ['Alle Bewertungen auf Google →']));
+      }
+      wrap.textContent = '';
+      teile.forEach(function (t) { wrap.appendChild(ws('\n  ')); wrap.appendChild(t); });
+      wrap.appendChild(ws('\n'));
+      rv.hidden = !E.length; menuePunkt('#bewertungen', !E.length);
+    }
+  }
+  function alsHtml() {
+    anwenden();
+    var i = src.search(/<html[\s>]/i);
+    return (i > 0 ? src.slice(0, i) : '<!doctype html>\n') + doc.documentElement.outerHTML + '\n';
+  }
+
+  // ===================================================================== Formular
+  function h(tag, props, kinder) {
+    var e = document.createElement(tag);
+    if (props && props.type) e.type = props.type;
+    Object.keys(props || {}).forEach(function (k) {
+      var v = props[k];
+      if (v == null || v === false || k === 'type') return;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'class') e.className = v;
+      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
+      else if (k === 'value' || k === 'checked' || k === 'disabled') e[k] = v;
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    (kinder || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function geaendert() { if (!dirty) { dirty = true; zustand(); } }
+  function zustand() { var s = $('#state'); s.textContent = dirty ? 'Ungespeicherte Änderungen' : 'Alles gespeichert'; s.classList.toggle('dirty', dirty); }
+  function feld(label, props, setzen, hinweis, klasse) {
+    var p = {}, norm = props.norm, art = props.multiline ? 'textarea' : 'input';
+    Object.keys(props).forEach(function (k) { if (k !== 'norm' && k !== 'multiline') p[k] = props[k]; });
+    var el = h(art, p);
+    el.addEventListener('input', function () { el.classList.remove('is-bad'); setzen(el.value); geaendert(); });
+    if (norm) el.addEventListener('change', function () { var v = norm(el.value); if (v !== el.value) { el.value = v; setzen(v); } });
+    return h('label', { 'class': 'f' + (klasse ? ' ' + klasse : '') }, [h('span', { text: label }), el, hinweis ? h('small', { text: hinweis }) : null]);
+  }
+  function knopf(beschriftung, aktion, klasse, ariaLabel, aus, schluessel) {
+    return h('button', { type: 'button', 'class': klasse, text: beschriftung, 'aria-label': ariaLabel, title: ariaLabel, disabled: !!aus, 'data-k': schluessel, onclick: aktion });
+  }
+  function fokus(k) {
+    var e = document.querySelector('[data-k="' + k + '"]');
+    if (!e) return;
+    var ziel = /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.tagName) ? e : e.querySelector('input, select, textarea, button');
+    e.scrollIntoView({ block: 'center' });
+    (ziel || e).focus({ preventScroll: true });
+  }
+  // ↑ ↓ ✕ für Listen; behält den Fokus beim verschobenen Eintrag (Tastatur-Bedienung)
+  function werkzeuge(liste, i, neuZeichnen, was, opt) {
+    var k = opt.key(i), letzte = liste.length - 1, kinder = [];
+    function nach(j, richtung) {
+      var t = liste[i]; liste[i] = liste[j]; liste[j] = t; geaendert(); neuZeichnen();
+      var b = document.querySelector('[data-k="' + opt.key(j) + '.' + richtung + '"]');
+      if (!b || b.disabled) b = document.querySelector('[data-k="' + opt.key(j) + '.' + (richtung === 'hoch' ? 'runter' : 'hoch') + '"]');
+      if (b && !b.disabled) b.focus();
+    }
+    if (opt.bewegen) kinder.push(
+      knopf('↑', function () { nach(i - 1, 'hoch'); }, 'icon', was + ' nach oben', i === 0, k + '.hoch'),
+      knopf('↓', function () { nach(i + 1, 'runter'); }, 'icon', was + ' nach unten', i === letzte, k + '.runter'));
+    kinder.push(knopf('✕', function () {
+      var frage = opt.frage && opt.frage();
+      if (frage && !window.confirm(frage)) return;
+      liste.splice(i, 1); geaendert(); neuZeichnen();
+      fokus(liste.length ? opt.key(Math.min(i, liste.length - 1)) + '.loeschen' : opt.leer);
+    }, 'icon del', was + ' löschen', false, k + '.loeschen'));
+    return h('div', { 'class': 'tools' }, kinder);
+  }
+
+  function zeichneZeiten() {
+    var box = $('#hours-list');
+    box.textContent = '';
+    M.hours.forEach(function (z, i) {
+      var k = 'hours.' + i, anzeige = h('p', { 'class': 'shows' });
+      function zeigen() {
+        var t = normZeiten(z.times);
+        anzeige.textContent = 'Auf der Website: ';
+        anzeige.appendChild(h('b', { text: (z.label || tageText(z.days) || '(keine Tage gewählt)') + ' · ' + (t.ok ? t.value : '?') }));
+      }
+      var tage = h('div', { 'class': 'days', role: 'group', 'aria-label': 'Tage', 'data-k': k + '.days' }, REIHE.map(function (d) {
+        var cb = h('input', { type: 'checkbox', checked: z.days.indexOf(d) >= 0, 'aria-label': WT[d] });
+        cb.addEventListener('change', function () {
+          z.days = REIHE.filter(function (x) { return x === d ? cb.checked : z.days.indexOf(x) >= 0; });
+          z.label = tageText(z.days);
+          tage.classList.remove('is-bad'); geaendert(); zeigen(); pruefeTage();
+        });
+        return h('label', { 'class': 'day' }, [cb, h('span', { text: WT[d].slice(0, 2), 'aria-hidden': 'true' })]);
+      }));
+      var zeit = feld('Zeiten', { value: z.times, 'data-k': k + '.times', placeholder: '8:00 – 18:00 oder Ruhetag',
+        norm: function (v) { var t = normZeiten(v); return t.ok ? t.value : v; } }, function (v) { z.times = v; zeigen(); });
+      box.appendChild(h('div', { 'class': 'item' }, [
+        h('div', { 'class': 'head-row' }, [h('div', { 'class': 'f' }, [h('span', { text: 'Tage' }), tage]),
+          werkzeuge(M.hours, i, zeichneZeiten, 'Zeile', { key: function (j) { return 'hours.' + j; }, leer: 'hours-add', frage: function () { return null; } })]),
+        h('div', { 'class': 'grid', style: 'margin-top: 12px' }, [zeit]),
+        anzeige]));
+      zeigen();
+    });
+    pruefeTage();
+  }
+  function namen(tage) { return tage.map(function (d) { return WT[d]; }).join(', ').replace(/, ([^,]*)$/, ' und $1'); }
+  function pruefeTage() {
+    var zahlTage = {}, box = $('#hours-check');
+    M.hours.forEach(function (z) { z.days.forEach(function (d) { zahlTage[d] = (zahlTage[d] || 0) + 1; }); });
+    var doppelt = REIHE.filter(function (d) { return zahlTage[d] > 1; }), fehlt = REIHE.filter(function (d) { return !zahlTage[d]; });
+    box.textContent = '';
+    if (doppelt.length) box.appendChild(h('p', { 'class': 'box bad', text: namen(doppelt) + (doppelt.length > 1 ? ' stehen' : ' steht') + ' in mehreren Zeilen. Bitte jeden Tag nur in einer Zeile antippen.' }));
+    if (fehlt.length) box.appendChild(h('p', { 'class': 'box warn', text: namen(fehlt) + ': nicht eingetragen, gilt als geschlossen. Tipp: eine Zeile mit „Ruhetag“ anlegen, dann steht es auch so auf der Website.' }));
+    if (!doppelt.length && !fehlt.length) box.appendChild(h('p', { 'class': 'box ok', text: 'Jeder Wochentag ist genau einmal eingetragen.' }));
+  }
+
+  function zeichneGeschlossen() {
+    var box = $('#closed-list'), gruppen = [];
+    box.textContent = '';
+    M.closed.slice().sort().forEach(function (x) {
+      var g = gruppen[gruppen.length - 1];
+      if (g && plusTage(g.bis, 1) === x) { g.bis = x; g.tage.push(x); } else gruppen.push({ von: x, bis: x, tage: [x] });
+    });
+    if (!gruppen.length) box.appendChild(h('p', { 'class': 'muted', text: 'Keine geschlossenen Tage eingetragen.' }));
+    gruppen.forEach(function (g) {
+      var vorbei = g.bis < heute(), wann = g.von === g.bis ? kurzDatum(g.von) : kurzDatum(g.von) + ' bis ' + kurzDatum(g.bis);
+      box.appendChild(h('span', { 'class': 'chip' + (vorbei ? ' past' : '') }, [wann + (vorbei ? ' (vorbei)' : ''),
+        knopf('✕', function () {
+          M.closed = M.closed.filter(function (x) { return g.tage.indexOf(x) < 0; });
+          geaendert(); zeichneGeschlossen(); $('#cl-from').focus();
+        }, 'icon del', 'Entfernen: ' + wann)]));
+    });
+    $('#notice-text').value = M.notice.text;
+    $('#notice-until').value = M.notice.until;
+    hinweisStatus();
+  }
+  function hinweisStatus() { $('#notice-old').hidden = !(clean(M.notice.text) && dateOf(M.notice.until) && M.notice.until < heute()); }
+  function zeitraumHinzu() {
+    var von = $('#cl-from').value, bis = $('#cl-to').value || von, fehler = $('#cl-err');
+    fehler.hidden = true;
+    if (!dateOf(von) || !dateOf(bis)) { fehler.textContent = 'Bitte zuerst ein Datum wählen.'; fehler.hidden = false; $('#cl-from').focus(); return; }
+    if (bis < von) { var t = von; von = bis; bis = t; }
+    var tage = [];
+    for (var x = von; x <= bis && tage.length <= 366; x = plusTage(x, 1)) tage.push(x);
+    if (tage.length > 366) { fehler.textContent = 'Der Zeitraum ist länger als ein Jahr. Bitte das Datum prüfen.'; fehler.hidden = false; return; }
+    tage.forEach(function (d) { if (M.closed.indexOf(d) < 0) M.closed.push(d); });
+    M.closed.sort();
+    if ($('#cl-note').checked) {
+      var gleich = von.slice(0, 7) === bis.slice(0, 7);
+      M.notice.text = von === bis ? 'Am ' + langDatum(von) + ' haben wir geschlossen.'
+        : 'Vom ' + (gleich ? dateOf(von).getDate() + '.' : langDatum(von)) + ' bis ' + langDatum(bis) + ' haben wir geschlossen.';
+      M.notice.until = bis;
+    }
+    $('#cl-from').value = ''; $('#cl-to').value = '';
+    geaendert(); zeichneGeschlossen();
+  }
+
+  function zeichneKarte() {
+    var box = $('#menu-list');
+    box.textContent = '';
+    M.menu.forEach(function (k, ki) {
+      var basis = 'menu.' + ki, item = h('div', { 'class': 'item' }, [h('div', { 'class': 'head-row' }, [
+        feld('Kategorie (Reiter auf der Website)', { value: k.title, 'data-k': basis + '.title', placeholder: 'z. B. Frühstück' }, function (v) { k.title = v; }),
+        werkzeuge(M.menu, ki, zeichneKarte, 'Kategorie', { bewegen: true, key: function (j) { return 'menu.' + j; }, leer: 'menu-add',
+          frage: function () { return k.dishes.length ? 'Kategorie „' + (clean(k.title) || 'ohne Namen') + '“ mit allen Gerichten löschen?' : null; } })])]);
+      k.dishes.forEach(function (g, gi) {
+        var gk = basis + '.' + gi;
+        item.appendChild(h('div', { 'class': 'dish' }, [
+          h('div', { 'class': 'grid g-dish' }, [
+            feld('Gericht', { value: g.name, 'data-k': gk + '.name', placeholder: 'z. B. Käsekuchen' }, function (v) { g.name = v; }),
+            feld('Preis', { value: g.price, 'data-k': gk + '.price', placeholder: '4,50 €', inputmode: 'decimal', norm: normPreis }, function (v) { g.price = v; }),
+            feld('Schild (optional)', { value: g.tag, list: 'schilder', placeholder: 'z. B. Vegan' }, function (v) { g.tag = v; }),
+            feld('Beschreibung (optional)', { value: g.desc, placeholder: 'z. B. nach Omas Rezept' }, function (v) { g.desc = v; }, null, 'wide')]),
+          werkzeuge(k.dishes, gi, zeichneKarte, 'Gericht', { bewegen: true, key: function (j) { return basis + '.' + j; }, leer: basis + '.add' })]));
+      });
+      item.appendChild(knopf('+ Gericht hinzufügen', function () {
+        k.dishes.push({ name: '', price: '', tag: '', desc: '' }); geaendert(); zeichneKarte(); fokus(basis + '.' + (k.dishes.length - 1) + '.name');
+      }, 'btn ghost small add', null, false, basis + '.add'));
+      box.appendChild(item);
+    });
+  }
+
+  function zeichneEvents() {
+    var box = $('#events-list');
+    box.textContent = '';
+    $('#ev-add').hidden = !M.hasEvents;
+    if (!M.hasEvents) { box.appendChild(h('p', { 'class': 'box warn', text: 'Diese Website-Datei hat keinen Events-Bereich. Bitte bei Polywerk melden.' })); return; }
+    if (!M.events.length) box.appendChild(h('p', { 'class': 'muted', text: 'Zurzeit keine Events eingetragen.' }));
+    M.events.forEach(function (e, i) {
+      var k = 'events.' + i, gruppe = 'ev-art-' + i;
+      var datum = feld('Datum', { type: 'date', value: e.date, 'data-k': k + '.date' }, function (v) { e.date = v; vorbeiZeigen(); });
+      var auswahl = h('select', { 'data-k': k + '.weekday' }, REIHE.map(function (d) { return h('option', { value: String(d), text: WT[d] }); }));
+      auswahl.value = /^[0-6]$/.test(e.weekday) ? e.weekday : '1';
+      auswahl.addEventListener('change', function () { e.weekday = auswahl.value; auswahl.classList.remove('is-bad'); geaendert(); });
+      var wochentag = h('label', { 'class': 'f' }, [h('span', { text: 'Wochentag' }), auswahl]);
+      var vorbei = h('p', { 'class': 'box warn', text: 'Dieser Termin ist vorbei und wird auf der Website nicht mehr angezeigt. Sie können ihn löschen.' });
+      function art() { datum.hidden = e.kind !== 'once'; wochentag.hidden = e.kind !== 'weekly'; }
+      function vorbeiZeigen() { vorbei.hidden = !(e.kind === 'once' && dateOf(e.date) && e.date < heute()); }
+      var radios = h('div', { 'class': 'kind', role: 'radiogroup', 'aria-label': 'Art des Events' }, [['once', 'Einmalig'], ['weekly', 'Jede Woche']].map(function (o) {
+        var r = h('input', { type: 'radio', name: gruppe, value: o[0], checked: e.kind === o[0] });
+        r.addEventListener('change', function () {
+          if (!r.checked) return;
+          e.kind = o[0];
+          if (e.kind === 'weekly' && !/^[0-6]$/.test(e.weekday)) { e.weekday = dateOf(e.date) ? String(dateOf(e.date).getDay()) : '1'; auswahl.value = e.weekday; }
+          geaendert(); art(); vorbeiZeigen();
+        });
+        return h('label', null, [r, o[1]]);
+      }));
+      box.appendChild(h('div', { 'class': 'item' }, [
+        h('div', { 'class': 'head-row' }, [radios, werkzeuge(M.events, i, zeichneEvents, 'Event', { key: function (j) { return 'events.' + j; }, leer: 'ev-add',
+          frage: function () { return 'Event „' + (clean(e.title) || 'ohne Titel') + '“ löschen?'; } })]),
+        h('div', { 'class': 'grid g2' }, [datum, wochentag,
+          feld('Uhrzeit (optional)', { value: e.time, placeholder: 'z. B. 18:30 – 21:00', norm: normEventZeit }, function (v) { e.time = v; }),
+          feld('Titel', { value: e.title, 'data-k': k + '.title', placeholder: 'z. B. Live-Musik' }, function (v) { e.title = v; }, null, 'wide'),
+          feld('Beschreibung (optional)', { value: e.text, multiline: true, rows: 2, placeholder: 'Ein, zwei Sätze zum Event' }, function (v) { e.text = v; }, null, 'wide'),
+          feld('Schild (optional)', { value: e.tag, placeholder: 'z. B. Eintritt frei' }, function (v) { e.tag = v; })]),
+        vorbei]));
+      art(); vorbeiZeigen();
+    });
+  }
+
+  function zeichneBewertungen() {
+    var box = $('#reviews-list'), R = M.reviews;
+    box.textContent = '';
+    $('#rv-head').hidden = $('#rv-add').hidden = !M.hasReviews;
+    $('#rv-max').hidden = true;
+    if (!M.hasReviews) { box.appendChild(h('p', { 'class': 'box warn', text: 'Diese Website-Datei hat keinen Bewertungs-Bereich. Bitte bei Polywerk melden.' })); return; }
+    $('#rv-avg').value = R.avg; $('#rv-count').value = R.count; $('#rv-link').value = R.link;
+    if (!R.entries.length) box.appendChild(h('p', { 'class': 'muted', text: 'Keine Bewertungen eingetragen, der Bereich ist auf der Website unsichtbar.' }));
+    R.entries.forEach(function (e, i) {
+      var k = 'reviews.' + i;
+      var st = h('select', { 'data-k': k + '.stars' }, [5, 4, 3, 2, 1].map(function (n) { return h('option', { value: String(n), text: n + (n === 1 ? ' Stern' : ' Sterne') }); }));
+      st.value = /^[1-5]$/.test(e.stars) ? e.stars : '5';
+      e.stars = st.value;
+      st.addEventListener('change', function () { e.stars = st.value; geaendert(); });
+      box.appendChild(h('div', { 'class': 'item' }, [
+        h('div', { 'class': 'head-row' }, [feld('Name (wie bei Google)', { value: e.name, 'data-k': k + '.name', placeholder: 'z. B. Lena M.' }, function (v) { e.name = v; }),
+          werkzeuge(R.entries, i, zeichneBewertungen, 'Bewertung', { bewegen: true, key: function (j) { return 'reviews.' + j; }, leer: 'rv-add' })]),
+        h('div', { 'class': 'grid g2', style: 'margin-top: 12px' }, [
+          h('label', { 'class': 'f' }, [h('span', { text: 'Sterne' }), st]),
+          feld('Wann (optional)', { value: e.when, placeholder: 'z. B. Oktober 2026' }, function (v) { e.when = v; }, 'Besser Monat und Jahr als „vor 2 Wochen“, das stimmt sonst bald nicht mehr.'),
+          feld('Text der Bewertung', { value: e.text, multiline: true, rows: 3, 'data-k': k + '.text' }, function (v) { e.text = v; }, null, 'wide')])]));
+    });
+    $('#rv-add').disabled = R.entries.length >= 3;
+    $('#rv-max').hidden = R.entries.length < 3;
+  }
+
+  function allesZeichnen() {
+    $('#cafe').textContent = M.name || 'Ihre Website';
+    document.title = 'Website bearbeiten' + (M.name ? ' – ' + M.name : '');
+    zeichneZeiten(); zeichneGeschlossen(); zeichneKarte(); zeichneEvents(); zeichneBewertungen();
+  }
+
+  // ===================================================================== prüfen, speichern, Vorschau
+  function pruefen() {
+    var P = [], gesehen = {};
+    function f(k, msg) { P.push({ k: k, msg: msg }); }
+    if (!M.hours.length) f('hours-add', 'Öffnungszeiten: bitte mindestens eine Zeile eintragen.');
+    M.hours.forEach(function (z, i) {
+      var nr = 'Öffnungszeiten, Zeile ' + (i + 1) + ': ', t = normZeiten(z.times);
+      if (!z.days.length) f('hours.' + i + '.days', nr + 'bitte mindestens einen Tag antippen.');
+      if (!t.ok) f('hours.' + i + '.times', nr + t.msg);
+      z.days.forEach(function (d) {
+        if (gesehen[d] !== undefined && gesehen[d] !== i) f('hours.' + i + '.days', 'Öffnungszeiten: ' + WT[d] + ' steht in mehreren Zeilen.');
+        gesehen[d] = i;
+      });
+    });
+    if (clean(M.notice.text) && M.notice.until && !dateOf(M.notice.until)) f('notice-until', 'Hinweis: das Datum „anzeigen bis“ ist ungültig.');
+    if (!M.menu.length) f('menu-add', 'Speisekarte: bitte mindestens eine Kategorie anlegen.');
+    M.menu.forEach(function (k, ki) {
+      var nm = clean(k.title) || 'Kategorie ' + (ki + 1);
+      if (!clean(k.title)) f('menu.' + ki + '.title', 'Speisekarte: Kategorie ' + (ki + 1) + ' braucht einen Namen.');
+      if (!k.dishes.length) f('menu.' + ki + '.title', 'Speisekarte: „' + nm + '“ hat noch kein Gericht.');
+      k.dishes.forEach(function (g, gi) { if (!clean(g.name)) f('menu.' + ki + '.' + gi + '.name', 'Speisekarte, „' + nm + '“: ein Gericht hat keinen Namen.'); });
+    });
+    M.events.forEach(function (e, i) {
+      var nm = 'Events, „' + (clean(e.title) || 'Event ' + (i + 1)) + '“: ';
+      if (!clean(e.title)) f('events.' + i + '.title', 'Events: Event ' + (i + 1) + ' braucht einen Titel.');
+      if (e.kind === 'once' && !dateOf(e.date)) f('events.' + i + '.date', nm + 'bitte ein Datum wählen.');
+      if (e.kind === 'weekly' && !/^[0-6]$/.test(e.weekday)) f('events.' + i + '.weekday', nm + 'bitte einen Wochentag wählen.');
+    });
+    var R = M.reviews;
+    if (R.entries.length) {
+      var s = zahl(R.avg), n = clean(R.count).replace(/\./g, '');
+      if (s == null || s < 1 || s > 5) f('rv-avg', 'Bewertungen: Durchschnitt zwischen 1 und 5 eintragen, z. B. 4,8.');
+      if (!/^\d+$/.test(n) || +n < 1) f('rv-count', 'Bewertungen: bitte die Anzahl eintragen, z. B. 214.');
+      if (clean(R.link) && !/^https:\/\/\S+$/.test(clean(R.link))) f('rv-link', 'Bewertungen: der Link muss mit https:// beginnen.');
+      R.entries.forEach(function (e, i) {
+        if (!clean(e.name)) f('reviews.' + i + '.name', 'Bewertungen: Bewertung ' + (i + 1) + ' braucht einen Namen.');
+        if (!clean(e.text)) f('reviews.' + i + '.text', 'Bewertungen: Bewertung ' + (i + 1) + ' braucht einen Text.');
+      });
+    }
+    return P;
+  }
+  function zeigeProbleme(P) {
+    [].forEach.call(document.querySelectorAll('.is-bad'), function (e) { e.classList.remove('is-bad'); });
+    var box = $('#problems'), ul = box.querySelector('ul');
+    ul.textContent = '';
+    P.forEach(function (p) {
+      var e = document.querySelector('[data-k="' + p.k + '"]');
+      if (e) e.classList.add('is-bad');
+      ul.appendChild(h('li', null, [h('button', { type: 'button', text: p.msg, onclick: function () { fokus(p.k); } })]));
+    });
+    box.hidden = !P.length;
+  }
+  function sortiereModell() {
+    M.hours.sort(function (a, b) { return ersterTag(a) - ersterTag(b); });
+    M.events = sortiertEvents();
+    M.closed = M.closed.filter(function (x) { return x >= heute(); });
+  }
+  function herunterladen(inhalt) {
+    var url = URL.createObjectURL(new Blob([inhalt], { type: 'text/html;charset=utf-8' })), a = document.createElement('a');
+    a.href = url; a.download = 'index.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  async function speichern() {
+    var P = pruefen();
+    zeigeProbleme(P);
+    if (P.length) { $('#problems').scrollIntoView({ block: 'start' }); $('#problems').focus({ preventScroll: true }); return; }
+    var inhalt = alsHtml(), wie = 'download';
+    if (window.showSaveFilePicker) {   // Chrome/Edge: „Speichern unter“, damit die Datei sicher „index.html“ heißt
+      try {
+        var datei = await window.showSaveFilePicker({ suggestedName: 'index.html', types: [{ description: 'Website-Datei', accept: { 'text/html': ['.html'] } }] });
+        var w = await datei.createWritable();
+        await w.write(new Blob([inhalt], { type: 'text/html' }));
+        await w.close();
+        wie = 'gespeichert';
+      } catch (x) { if (x && x.name === 'AbortError') return; }
+    }
+    if (wie === 'download') herunterladen(inhalt);
+    dirty = false; zustand();
+    sortiereModell(); allesZeichnen();
+    $('#done-where').textContent = wie === 'gespeichert' ? 'Die Datei „index.html“ ist gespeichert.'
+      : 'Die Datei „index.html“ liegt in Ihrem Download-Ordner. Heißt sie dort „index (1).html“ oder ähnlich, benennen Sie sie vor dem Hochladen in „index.html“ um.';
+    $('#done').showModal();
+  }
+  function vorschau() {
+    var f = $('#pv-frame');
+    f.onload = function () {
+      try {   // Links in der Vorschau: Sprungmarken scrollen, alles andere bleibt in der Vorschau aus
+        f.contentDocument.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a) return;
+          e.preventDefault();
+          var ziel = a.getAttribute('href');
+          if (ziel.charAt(0) === '#' && ziel.length > 1) { var t = f.contentDocument.getElementById(ziel.slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+        }, true);
+      } catch (x) { /* Vorschau funktioniert trotzdem, nur ohne abgefangene Links */ }
+    };
+    f.srcdoc = alsHtml();
+    $('#pv').showModal();
+  }
+
+  // ===================================================================== laden
+  function zeigeOeffnen(meldung) {
+    $('#loading').hidden = true; $('#open').hidden = false; $('#editor').hidden = true; $('#bar').hidden = true; $('#source').hidden = true;
+    var e = $('#open-err'); e.textContent = meldung || ''; e.hidden = !meldung;
+  }
+  function laden(inhalt, herkunft) {
+    var d = new DOMParser().parseFromString(inhalt, 'text/html');
+    if (!d.querySelector('table.hours') || !d.querySelector('#karte .tabs')) {
+      zeigeOeffnen('Das ist keine Website-Datei von Polywerk. Bitte die Datei „index.html“ aus dem Ordner Ihrer Website wählen.');
+      return;
+    }
+    src = inhalt; doc = d; M = lesen(d); dirty = false;
+    $('#loading').hidden = true; $('#open').hidden = true; $('#editor').hidden = false; $('#bar').hidden = false;
+    $('#source-text').textContent = herkunft; $('#source').hidden = false;
+    zeigeProbleme([]); allesZeichnen(); zustand();
+    $('#state').textContent = 'Noch keine Änderungen';
+  }
+  function dateiLesen(datei) {
+    datei.text().then(function (t) { laden(t, 'Geöffnet: „' + datei.name + '“ von Ihrem Computer.'); },
+      function () { zeigeOeffnen('Die Datei konnte nicht gelesen werden.'); });
+  }
+
+  // ===================================================================== Bedienelemente verbinden
+  function binde(sel, setzen, norm) {
+    var e = $(sel);
+    ['input', 'change'].forEach(function (t) { e.addEventListener(t, function () { e.classList.remove('is-bad'); setzen(e.value); geaendert(); }); });
+    if (norm) e.addEventListener('change', function () { var v = norm(e.value); if (v !== e.value) { e.value = v; setzen(v); } });
+  }
+  binde('#notice-text', function (v) { M.notice.text = v; hinweisStatus(); });
+  binde('#notice-until', function (v) { M.notice.until = v; hinweisStatus(); });
+  binde('#rv-avg', function (v) { M.reviews.avg = v; }, normSchnitt);
+  binde('#rv-count', function (v) { M.reviews.count = v; });
+  binde('#rv-link', function (v) { M.reviews.link = v; });
+  $('#cl-add').addEventListener('click', zeitraumHinzu);
+  $('#hours-add').addEventListener('click', function () {
+    M.hours.push({ label: '', days: [], times: '' }); geaendert(); zeichneZeiten(); fokus('hours.' + (M.hours.length - 1) + '.days');
+  });
+  $('#menu-add').addEventListener('click', function () {
+    M.menu.push({ id: '', title: '', zusatz: '', dishes: [{ name: '', price: '', tag: '', desc: '' }] }); geaendert(); zeichneKarte(); fokus('menu.' + (M.menu.length - 1) + '.title');
+  });
+  $('#ev-add').addEventListener('click', function () {
+    M.events.push({ kind: 'once', date: '', weekday: '', time: '', title: '', text: '', tag: '' }); geaendert(); zeichneEvents(); fokus('events.' + (M.events.length - 1) + '.date');
+  });
+  $('#rv-add').addEventListener('click', function () {
+    if (M.reviews.entries.length >= 3) return;
+    M.reviews.entries.push({ name: '', stars: '5', text: '', when: '' }); geaendert(); zeichneBewertungen(); fokus('reviews.' + (M.reviews.entries.length - 1) + '.name');
+  });
+  $('#save').addEventListener('click', speichern);
+  $('#preview').addEventListener('click', vorschau);
+  $('#other').addEventListener('click', function () {
+    if (dirty && !window.confirm('Ihre Änderungen sind noch nicht gespeichert und gehen verloren. Trotzdem eine andere Datei öffnen?')) return;
+    dirty = false; zeigeOeffnen();
+  });
+  $('#file').addEventListener('change', function () { var d = this.files && this.files[0]; if (d) dateiLesen(d); this.value = ''; });
+  var drop = $('#drop');
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function () { drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); var d = e.dataTransfer.files[0]; if (d) dateiLesen(d); });
+  ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); }); });   // Datei daneben fallen lassen öffnet sie nicht im Browser
+  [].forEach.call(document.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+  $('#pv').addEventListener('close', function () { $('#pv-frame').removeAttribute('srcdoc'); });
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  // Auf dem Webspace (www.…/bearbeiten.html) die aktuelle index.html direkt laden; lokal per Doppelklick geht das nicht → Datei wählen
+  if (/^https?:$/.test(location.protocol)) {
+    fetch('index.html?stand=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then(function (t) { laden(t, 'Geladen: Ihre aktuelle Website (online).'); })
+      .catch(function () { zeigeOeffnen(); });
+  } else zeigeOeffnen();
+})();
+</script>
+</body>
+</html>

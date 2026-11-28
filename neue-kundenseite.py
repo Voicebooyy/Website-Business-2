@@ -76,7 +76,7 @@ def kontrast(f1, f2):
 def filtere(text, behalte):
     """Entfernt die Blöcke <!--[NAME]-->…<!--[/NAME]--> (bzw. /*[NAME]*/…) für Marker, die NICHT in `behalte` sind;
     bei behaltenen Markern werden nur die Markierungszeilen entfernt."""
-    for name in ("PILLE", "DEMO", "EVENTS", "BEWERTUNGEN"):
+    for name in ("PILLE", "DEMO"):
         block = re.compile(
             r"^[ \t]*(?:<!--|/\*)\[%s\](?:-->|\*/)[ \t]*\n(.*?)^[ \t]*(?:<!--|/\*)\[/%s\](?:-->|\*/)[ \t]*\n" % (name, name),
             re.S | re.M)
@@ -266,50 +266,73 @@ WOCHENTAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freita
 MONATE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
 
 
+def ohne_uhr(zeit):
+    """„18:30 – 21:00 Uhr“ → „18:30 – 21:00“ (das „Uhr“ setzt die Seite selbst dahinter)."""
+    return re.sub(r"\s*Uhr\s*$", "", str(zeit or "").strip())
+
+
+def sortiere_events(eintraege):
+    """Termine mit Datum zuerst (nach Datum), danach die wöchentlichen (Mo … So). bearbeiten.html sortiert genauso."""
+    return sorted(eintraege, key=lambda e: (0, e["datum"], 0) if e.get("datum") else (1, "", (e["wochentag"] + 6) % 7))
+
+
 def baue_events(c):
-    """Optionaler Events-Bereich. Ohne Eintrag `events` in der Kundendatei gibt es ihn (samt Menüpunkt, Gestaltung, Skript) nicht."""
-    ev = c.get("events")
-    if not ev:
-        return ""
+    """Events-Bereich. Ohne Termine ist er unsichtbar (hidden), bleibt aber in der Datei,
+    damit der Kunde später mit bearbeiten.html Termine eintragen kann."""
+    ev = c.get("events") or {}
+    eintraege = sortiere_events(ev.get("eintraege") or [])
     liste = ""
-    for e in ev["eintraege"]:
-        zeit = f", {t(e['zeit'])} Uhr" if e.get("zeit") else ""
+    for e in eintraege:
+        zeit_roh = ohne_uhr(e.get("zeit"))
+        zeit = f", {t(zeit_roh)} Uhr" if zeit_roh else ""
+        dz = f' data-time="{a(zeit_roh)}"' if zeit_roh else ""
         schild = f'\n      <i class="tag">{t(e["schild"])}</i>' if e.get("schild") else ""
         text = f'<p class="ev-text">{t(e["text"])}</p>' if e.get("text") else ""
         if e.get("datum"):
             d = date.fromisoformat(e["datum"])
             wochentag = WOCHENTAGE[(d.weekday() + 1) % 7]
-            kopf = f'    <li data-date="{e["datum"]}">\n      <time class="ev-date" datetime="{e["datum"]}"><b>{d.day:02d}</b><span>{MONATE[d.month - 1]}</span></time>'
+            kopf = f'    <li data-date="{e["datum"]}"{dz}>\n      <time class="ev-date" datetime="{e["datum"]}"><b>{d.day:02d}</b><span>{MONATE[d.month - 1]}</span></time>'
             wann = f"{wochentag}{zeit}"
         else:
             wochentag = WOCHENTAGE[e["wochentag"]]
-            kopf = f'    <li>\n      <span class="ev-date"><b>{wochentag[:2]}</b><span>jeden</span></span>'
+            kopf = f'    <li data-weekday="{e["wochentag"]}"{dz}>\n      <span class="ev-date"><b>{wochentag[:2]}</b><span>jeden</span></span>'
             wann = f"Jeden {wochentag}{zeit}"
         liste += f'{kopf}\n      <div><h3>{t(e["titel"])}</h3><p class="ev-when">{wann}</p>{text}</div>{schild}\n    </li>\n'
-    return (f'<section id="events"><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Das ist bei uns los"))}</h2>\n'
+    versteckt = "" if eintraege else " hidden"
+    return (f'<section id="events"{versteckt}><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Das ist bei uns los"))}</h2>\n'
             f'  <ul class="events">\n{liste}  </ul>\n</div></section>\n')
 
 
+def sterne_html(wert, beschriftung):
+    """Sternreihe; halbe Werte runden auf (4,5 → 5), genau wie bearbeiten.html."""
+    n = max(0, min(5, int(float(wert) + 0.5)))
+    return (f'<div class="stars" role="img" aria-label="{beschriftung} von 5 Sternen">' + "★" * n
+            + '<span class="off">' + "★" * (5 - n) + "</span></div>")
+
+
 def baue_bewertungen(c):
-    """Optionaler Bewertungs-Bereich (Durchschnitt + bis zu 3 Karten). Ohne Eintrag `bewertungen` entfällt er samt Menüpunkt.
+    """Bewertungs-Bereich (Durchschnitt + bis zu 3 Karten). Ohne Bewertungen ist er unsichtbar (hidden), bleibt aber
+    in der Datei, damit der Kunde ihn später mit bearbeiten.html füllen kann.
     Bei echten Cafés nur Bewertungen eintragen, die wörtlich im Google-Profil stehen."""
-    b = c.get("bewertungen")
-    if not b:
-        return ""
-    def sterne(n):
-        n = int(round(float(n)))
-        return f'<div class="stars" role="img" aria-label="{n} von 5 Sternen">' + "★" * n + '<span class="off">' + "★" * (5 - n) + "</span></div>"
+    b = c.get("bewertungen") or {}
+    eintraege = b.get("eintraege") or []
+    titel = t(b.get("titel", "Das sagen unsere Gäste"))
+    if not eintraege:
+        return f'<section id="bewertungen" hidden><div class="wrap">\n  <h2 class="head">{titel}</h2>\n</div></section>\n'
+    note = f'{float(b["durchschnitt"]):.1f}'.replace(".", ",")
+    anzahl = int(b["anzahl"])
+    anzahl_text = f"{anzahl:,}".replace(",", ".") + (" Bewertung" if anzahl == 1 else " Bewertungen") + " auf Google"
     karten = ""
-    for e in b["eintraege"]:
-        wann = f"<span>{t(e['wann'])}</span>" if e.get("wann") else ""
-        karten += (f'    <figure>\n      {sterne(e["sterne"])}\n      <blockquote>„{t(e["text"])}“</blockquote>\n'
-                   f'      <figcaption>{t(e["name"])} {wann}</figcaption>\n    </figure>\n')
-    note = str(b["durchschnitt"]).replace(".", ",")
+    for e in eintraege:
+        n = int(float(e["sterne"]) + 0.5)
+        wann = f" <span>{t(e['wann'])}</span>" if e.get("wann") else ""
+        karten += (f'    <figure>\n      {sterne_html(n, n)}\n      <blockquote>„{t(e["text"])}“</blockquote>\n'
+                   f'      <figcaption>{t(e["name"])}{wann}</figcaption>\n    </figure>\n')
     link = (f'  <a class="reviews-more" href="{a(c["bewertungslink_profil"])}" target="_blank" rel="noopener">Alle Bewertungen auf Google →</a>\n'
             if c.get("bewertungslink_profil") else "")
-    return (f'<section id="bewertungen"><div class="wrap">\n  <h2 class="head">{t(b.get("titel", "Das sagen unsere Gäste"))}</h2>\n'
-            f'  <div class="rating"><span class="rating-num">{t(note)}</span><div>{sterne(float(b["durchschnitt"]))}'
-            f'<p>{t(str(b["anzahl"]))} Bewertungen auf Google</p></div></div>\n'
+    return (f'<section id="bewertungen"><div class="wrap">\n  <h2 class="head">{titel}</h2>\n'
+            f'  <div class="rating"><span class="rating-num">{note}</span><div>{sterne_html(b["durchschnitt"], note)}'
+            f'<p>{anzahl_text}</p></div></div>\n'
             f'  <div class="reviews">\n{karten}  </div>\n{link}</div></section>\n')
 
 
@@ -352,8 +375,14 @@ def pruefe_daten(c, modus):
         for e in b["eintraege"]:
             if not all(e.get(k) for k in ("name", "text", "sterne")) or not 1 <= float(e["sterne"]) <= 5:
                 raise SystemExit("Jede Bewertung braucht name, text und sterne (1 bis 5).")
-        if not b.get("durchschnitt") or not b.get("anzahl"):
-            raise SystemExit("bewertungen: durchschnitt und anzahl fehlen.")
+        try:
+            ok = 1 <= float(b["durchschnitt"]) <= 5 and int(b["anzahl"]) >= 1
+        except (KeyError, TypeError, ValueError):
+            ok = False
+        if not ok:
+            raise SystemExit("bewertungen: durchschnitt (1 bis 5, z. B. 4.8) und anzahl (ganze Zahl, z. B. 214) angeben.")
+        if c.get("bewertungslink_profil") and not str(c["bewertungslink_profil"]).startswith("https://"):
+            raise SystemExit("bewertungslink_profil muss mit https:// beginnen.")
     if len(c["hero_woerter"]) > 4:
         raise SystemExit("hero_woerter: höchstens 4 Wörter – der erste Eindruck soll kurz bleiben.")
 
@@ -399,7 +428,7 @@ def durchlaufe(obj, pfad=""):
 
 # ---------------------------------------------------------------- Bauen
 def baue(c, modus, json_ordner, ausgabe):
-    behalte = {"demo": {"PILLE", "DEMO"}, "vorschau": {"PILLE"}, "fertig": set()}[modus] | ({"EVENTS"} if c.get("events") else set()) | ({"BEWERTUNGEN"} if c.get("bewertungen") else set())
+    behalte = {"demo": {"PILLE", "DEMO"}, "vorschau": {"PILLE"}, "fertig": set()}[modus]
     meldungen = []
     info = verarbeite_fotos(c, json_ordner, ausgabe / "bilder" if modus != "demo" else HIER / "bilder", meldungen)
 
@@ -452,6 +481,8 @@ def baue(c, modus, json_ordner, ausgabe):
         "galerie_sektion": baue_galerie(c, info), "events_sektion": baue_events(c), "bewertungen_sektion": baue_bewertungen(c), "ueber_aussage": t(c["ueber_uns"]["aussage"]), "ueber_text": t(c["ueber_uns"]["text"]),
         "oeffnungszeilen": baue_oeffnungszeiten(c), "schliesstage": " ".join(c.get("schliesstage", [])),
         "hinweis_block": hinweis_html, "bewertung_block": bewertung_html,
+        "events_nav": "" if (c.get("events") or {}).get("eintraege") else " hidden",
+        "bewertungen_nav": "" if (c.get("bewertungen") or {}).get("eintraege") else " hidden",
         "kontakt_text": t(c.get("kontakt_text", "Fragen, Feiern oder Kuchen vorbestellen? Ruf kurz an oder schreib uns.")),
         "polywerk_link": ('<a href="mailto:polywerk.business@gmail.com">Website von Polywerk</a>' if c.get("polywerk_hinweis", True) else ""),
         "ust_block": ust, "hoster_satz": hoster_satz,
@@ -460,6 +491,7 @@ def baue(c, modus, json_ordner, ausgabe):
     for seite in SEITEN:
         quelle = (VORLAGE / seite).read_text(encoding="utf-8")
         (ausgabe / seite).write_text(fuelle(filtere(quelle, behalte), werte), encoding="utf-8")
+    shutil.copy2(VORLAGE / "bearbeiten.html", ausgabe / "bearbeiten.html")  # Werkzeug, mit dem der Kunde selbst ändert
     if modus != "demo" and not (ausgabe / "fonts").exists() and modus == "fertig":
         shutil.copytree(HIER / "fonts", ausgabe / "fonts")
     return meldungen
@@ -467,7 +499,10 @@ def baue(c, modus, json_ordner, ausgabe):
 
 def schreibe_uebergabe(c, ausgabe):
     text = (VORLAGE / "uebergabe.txt").read_text(encoding="utf-8")
-    (ausgabe / "LIESMICH-UEBERGABE.txt").write_text(text.replace("{{name}}", c["name"]), encoding="utf-8")
+    web = c.get("webadresse", "")
+    link = (web if web.endswith("/") else web + "/") + "bearbeiten.html" if web else "Ihre Adresse mit /bearbeiten.html dahinter, z. B. www.ihr-cafe.de/bearbeiten.html"
+    text = text.replace("{{name}}", c["name"]).replace("{{bearbeiten_link}}", link)
+    (ausgabe / "LIESMICH-UEBERGABE.txt").write_text(text, encoding="utf-8")
     zip_pfad = ausgabe.parent / f"{ausgabe.name}.zip"
     with zipfile.ZipFile(zip_pfad, "w", zipfile.ZIP_DEFLATED) as z:  # Dateien liegen direkt im Zip-Stamm (kein Extra-Ordner)
         for datei in sorted(ausgabe.rglob("*")):
@@ -483,12 +518,17 @@ def selbsttest():
     gefiltert = filtere("a\n<!--[DEMO]-->\nb\n<!--[/DEMO]-->\n/*[PILLE]*/\nc\n/*[/PILLE]*/\nd\n", {"PILLE"})
     assert gefiltert == "a\nc\nd\n", repr(gefiltert)
     assert fuelle("x {{a}} y", {"a": "1"}) == "x 1 y"
-    assert filtere("a\n<!--[EVENTS]-->\nb\n<!--[/EVENTS]-->\nc\n", set()) == "a\nc\n"
     ev = baue_events({"events": {"eintraege": [{"datum": "2026-12-06", "zeit": "10:00 – 14:00", "titel": "X"}, {"wochentag": 4, "titel": "Y"}]}})
     rv = baue_bewertungen({"bewertungen": {"durchschnitt": 4.8, "anzahl": 214, "eintraege": [{"name": "A. B.", "sterne": 4, "text": "Gut"}]}})
-    assert "4,8" in rv and "214 Bewertungen" in rv and "„Gut“" in rv and 'aria-label="4 von 5 Sternen"' in rv
-    assert filtere("a\n<!--[BEWERTUNGEN]-->\nb\n<!--[/BEWERTUNGEN]-->\nc\n", set()) == "a\nc\n"
+    assert "4,8" in rv and "214 Bewertungen" in rv and "„Gut“" in rv and 'aria-label="4 von 5 Sternen"' in rv and 'aria-label="4,8 von 5 Sternen"' in rv
+    assert 'id="bewertungen" hidden' in baue_bewertungen({}) and 'id="events" hidden' in baue_events({})
+    assert "1 Bewertung auf Google" in baue_bewertungen({"bewertungen": {"durchschnitt": 5, "anzahl": 1, "eintraege": [{"name": "A", "sterne": 5, "text": "B"}]}})
+    assert '★★★★★<span class="off"></span>' in sterne_html(4.5, "x") and '★★★★<span class="off">★</span>' in sterne_html(4.4, "x")
+    assert ohne_uhr("18:30 – 21:00 Uhr") == "18:30 – 21:00" and ohne_uhr(None) == ""
+    s_ev = sortiere_events([{"wochentag": 0}, {"datum": "2026-12-31"}, {"wochentag": 1}, {"datum": "2026-12-06"}])
+    assert [e.get("datum") or e["wochentag"] for e in s_ev] == ["2026-12-06", "2026-12-31", 1, 0]
     assert "Sonntag, 10:00 – 14:00 Uhr" in ev and "Jeden Donnerstag" in ev and "<b>06</b><span>Dez</span>" in ev and "<b>Do</b>" in ev
+    assert 'data-date="2026-12-06" data-time="10:00 – 14:00"' in ev and 'data-weekday="4"' in ev and 'id="events">' in ev
 
 
 def main():

@@ -185,7 +185,7 @@
   .notice { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 12px 12px 0; font-size: .95rem; }
   @media (min-width: 1000px) and (max-width: 1299px) { .visit { grid-template-columns: 1fr 1fr; gap: 48px; } .visit .col:first-child { grid-row: span 2; } }
 
-  /* Bewertungen: große Note links, drei Karten darunter (Bereich ist optional) */
+  /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar) */
   #bewertungen { padding-top: 0; }
   .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
   .rating-num { font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: .9; }
@@ -200,7 +200,7 @@
   .reviews-more { display: inline-block; margin-top: 28px; padding: 10px 0; font-weight: 600; }
   @media (max-width: 999px) { .reviews { grid-template-columns: 1fr; } }
 
-  /* Events: Datum links, Titel in der Mitte, Hinweis rechts – als Liste mit feinen Linien (Bereich ist optional) */
+  /* Events: Datum links, Titel in der Mitte, Hinweis rechts – als Liste mit feinen Linien (ohne Termine unsichtbar) */
   #events { padding-top: 0; }
   .events { border-top: 1px solid var(--text); }
   .events li { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
@@ -444,24 +444,24 @@
 <section id="events"><div class="wrap">
   <h2 class="head">Das ist bei uns los</h2>
   <ul class="events">
-    <li data-date="2026-12-06">
+    <li data-date="2026-12-06" data-time="10:00 – 14:00">
       <time class="ev-date" datetime="2026-12-06"><b>06</b><span>Dez</span></time>
       <div><h3>Adventsbrunch</h3><p class="ev-when">Sonntag, 10:00 – 14:00 Uhr</p><p class="ev-text">Buffet mit selbst gebackenem Stollen, Rührei und Kaffee ohne Ende. Bitte bis zum 4. Dezember anmelden.</p></div>
       <i class="tag">Anmeldung nötig</i>
     </li>
-    <li>
-      <span class="ev-date"><b>Do</b><span>jeden</span></span>
-      <div><h3>Live-Musik am Donnerstag</h3><p class="ev-when">Jeden Donnerstag, 18:30 – 21:00 Uhr</p><p class="ev-text">Akustik-Abend mit Musikerinnen und Musikern aus der Umgebung, dazu Wein und Käseplatte.</p></div>
-      <i class="tag">Eintritt frei</i>
-    </li>
-    <li data-date="2026-12-13">
+    <li data-date="2026-12-13" data-time="14:00 – 17:00">
       <time class="ev-date" datetime="2026-12-13"><b>13</b><span>Dez</span></time>
       <div><h3>Backkurs: Zimtschnecken und Mürbeteig</h3><p class="ev-when">Sonntag, 14:00 – 17:00 Uhr</p><p class="ev-text">Anna zeigt ihre Rezepte, Zutaten und Schürze sind inklusive.</p></div>
       <i class="tag">12 Plätze</i>
     </li>
-    <li data-date="2026-12-31">
+    <li data-date="2026-12-31" data-time="9:00 – 13:00">
       <time class="ev-date" datetime="2026-12-31"><b>31</b><span>Dez</span></time>
       <div><h3>Silvester-Frühstück</h3><p class="ev-when">Donnerstag, 9:00 – 13:00 Uhr</p><p class="ev-text">Ein letztes Frühstück im alten Jahr, mit einem Glas Sekt zum Anstoßen.</p></div>
+    </li>
+    <li data-weekday="4" data-time="18:30 – 21:00">
+      <span class="ev-date"><b>Do</b><span>jeden</span></span>
+      <div><h3>Live-Musik am Donnerstag</h3><p class="ev-when">Jeden Donnerstag, 18:30 – 21:00 Uhr</p><p class="ev-text">Akustik-Abend mit Musikerinnen und Musikern aus der Umgebung, dazu Wein und Käseplatte.</p></div>
+      <i class="tag">Eintritt frei</i>
     </li>
   </ul>
 </div></section>
@@ -475,22 +475,22 @@
 </div></section>
 <section id="bewertungen"><div class="wrap">
   <h2 class="head">Das sagen unsere Gäste</h2>
-  <div class="rating"><span class="rating-num">4,8</span><div><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★<span class="off"></span></div><p>214 Bewertungen auf Google</p></div></div>
+  <div class="rating"><span class="rating-num">4,8</span><div><div class="stars" role="img" aria-label="4,8 von 5 Sternen">★★★★★<span class="off"></span></div><p>214 Bewertungen auf Google</p></div></div>
   <div class="reviews">
     <figure>
       <div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★<span class="off"></span></div>
       <blockquote>„Bester Käsekuchen weit und breit! Wir kommen jedes Wochenende zum Frühstück und werden immer total herzlich empfangen.“</blockquote>
-      <figcaption>Lena M. <span>vor 2 Wochen</span></figcaption>
+      <figcaption>Lena M. <span>November 2026</span></figcaption>
     </figure>
     <figure>
       <div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★<span class="off"></span></div>
       <blockquote>„Gemütlich, hell und der Cappuccino ist richtig gut. Das große Frühstück reicht locker bis zum Nachmittag.“</blockquote>
-      <figcaption>Thomas K. <span>vor 1 Monat</span></figcaption>
+      <figcaption>Thomas K. <span>Oktober 2026</span></figcaption>
     </figure>
     <figure>
       <div class="stars" role="img" aria-label="4 von 5 Sternen">★★★★<span class="off">★</span></div>
       <blockquote>„Sehr leckere Kuchen und netter Service. Am Sonntag wird es voll, also lieber vorher anrufen und reservieren.“</blockquote>
-      <figcaption>Sabine W. <span>vor 1 Monat</span></figcaption>
+      <figcaption>Sabine W. <span>Oktober 2026</span></figcaption>
     </figure>
   </div>
   <a class="reviews-more" href="https://www.google.com/maps/search/?api=1&amp;query=Muster-Caf%C3%A9+Musterstadt" target="_blank" rel="noopener">Alle Bewertungen auf Google →</a>
@@ -668,7 +668,7 @@
       });
     });
     var now = berlinNow();
-    select(document.getElementById('t-fruehstueck'));
+    select(document.getElementById('t-fruehstueck') || tabs[0]);
   })();
 
   // Seitenmenü: Handy-Aufklappmenü, Scroll-Linie, Markierung des sichtbaren Abschnitts

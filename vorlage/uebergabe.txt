@@ -1,5 +1,5 @@
-WEBSITE FÜR {{name}} – ANLEITUNG ZUM VERÖFFENTLICHEN
-====================================================
+WEBSITE FÜR {{name}} – ANLEITUNG
+================================
 
 Diese Anleitung ist so geschrieben, dass sie jeder Webspace-Support oder jede IT-Person
 ohne Rückfrage umsetzen kann. Sie können sie einfach weiterleiten.
@@ -14,12 +14,15 @@ Sie läuft auf jedem gewöhnlichen Webspace.
   index.html          die Startseite (muss ganz oben im Hauptordner liegen)
   impressum.html      Impressum
   datenschutz.html    Datenschutzerklärung
+  bearbeiten.html     Ihr Werkzeug, um die Website selbst zu ändern (siehe unten)
   bilder/             alle Fotos
   fonts/              die Schriften (liegen bewusst auf Ihrem eigenen Server)
 
+Bewahren Sie diese Zip-Datei gut auf. Sie ist Ihre Sicherung.
 
-SO KOMMT DIE WEBSITE INS INTERNET
----------------------------------
+
+SO KOMMT DIE WEBSITE INS INTERNET (einmalig)
+--------------------------------------------
 Eine Website braucht zwei Dinge, die Sie bei einem Anbieter Ihrer Wahl mieten:
 
   1. Webspace ("Hosting"):  ein Platz im Internet, auf dem die Dateien liegen.
@@ -31,22 +34,47 @@ Paket aus Domain und Webspace; das gibt es meist schon für wenige Euro im Monat
 
 Dann:
 
-  1. Alle Dateien aus diesem Ordner in den Hauptordner des Webspace hochladen.
-     Der Hauptordner heißt je nach Anbieter "public_html", "htdocs", "www" oder "html".
+  1. Die Zip-Datei entpacken und ALLE Dateien und Ordner in den Hauptordner des Webspace
+     hochladen. Der Hauptordner heißt je nach Anbieter "public_html", "htdocs", "www" oder "html".
      WICHTIG: index.html muss direkt dort liegen, nicht in einem Unterordner.
   2. Hochladen geht über den Dateimanager im Kundenbereich des Anbieters oder per FTP.
      Der Support des Anbieters hilft dabei gern.
   3. Die Domain im Kundenbereich auf diesen Webspace zeigen lassen (meist schon voreingestellt).
   4. Die Adresse im Browser öffnen und auf dem Handy testen.
 
+Liegt auf dem Webspace noch eine alte Website, sichern Sie diese vorher; gleichnamige Dateien
+werden beim Hochladen ersetzt.
 
-ÄNDERUNGEN SPÄTER
------------------
-Öffnungszeiten, Preise und Texte stehen lesbar in der Datei index.html. Wer sich mit
-Webseiten auskennt, ändert das in wenigen Minuten mit einem normalen Texteditor.
-Die Öffnungszeiten stehen nur an EINER Stelle (Tabelle unter "So findest du uns"); die Anzeige
-"Geöffnet / Geschlossen" oben auf der Seite richtet sich automatisch danach.
-Schließtage (Feiertage, Urlaub) stehen im Tabellen-Kopf bei data-closed (Format JJJJ-MM-TT).
+
+SO ÄNDERN SIE ÖFFNUNGSZEITEN, SPEISEKARTE, EVENTS UND FEIERTAGE
+---------------------------------------------------------------
+Dafür brauchen Sie keine Vorkenntnisse. Am besten am Computer, nicht am Handy.
+
+  1. Im Browser öffnen:  {{bearbeiten_link}}
+  2. Ändern, was Sie möchten. Mit "Vorschau" sehen Sie vorher, wie es aussieht.
+  3. Auf "Speichern" klicken. Sie erhalten eine neue Datei index.html.
+  4. Diese index.html im Kundenbereich Ihres Anbieters in den Hauptordner hochladen und die
+     alte ersetzen (wie beim ersten Hochladen, nur diese eine Datei).
+  5. Website im Browser neu laden (Strg + F5). Fertig.
+
+Ist die Website noch nicht online, geht es auch ohne Internet: bearbeiten.html aus diesem Ordner
+doppelklicken und auf Nachfrage die index.html aus demselben Ordner auswählen.
+
+Damit ändern Sie:
+  - Öffnungszeiten, auch mit Mittagspause. Das Schild "Geöffnet / Geschlossen" passt sich an.
+  - Feiertage und Urlaub, auf Wunsch mit Hinweis; der verschwindet danach von selbst.
+  - Speisekarte: Gerichte, Preise, Schilder wie "Vegan", Kategorien und deren Reihenfolge.
+  - Events: einmalige Termine verschwinden nach ihrem Datum von selbst.
+  - Bewertungen: bitte nur echte Bewertungen aus Ihrem Google-Profil, wörtlich übernommen.
+
+bearbeiten.html liegt mit auf Ihrem Webspace. Das ist ungefährlich: Das Werkzeug kann nichts an
+Ihrer Website verändern. Erst wenn Sie selbst eine neue index.html hochladen, ändert sich etwas.
+
+Etwas schiefgegangen? Laden Sie die index.html aus dieser Zip-Datei (oder Ihre zuletzt
+gespeicherte) wieder hoch, dann ist alles wie vorher.
+
+Fotos, Texte wie "Über uns", Adresse oder Telefonnummer ändert das Werkzeug nicht. Das kann jede
+Person mit Web-Kenntnissen direkt in den Dateien ändern (die Telefonnummer auch im Impressum).
 
 
 HINWEIS ZU IMPRESSUM UND DATENSCHUTZ
