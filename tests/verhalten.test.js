@@ -29,6 +29,9 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await p.mouse.wheel(0, 800); await p.waitForTimeout(400);
     chk(n + ': nach Schließen wieder scrollbar', await p.evaluate(() => scrollY) > 0);
+    await p.evaluate(() => document.querySelector('.reviews-more').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const seiten = c.pages().length; await p.click('.reviews-more'); await p.waitForTimeout(400);
+    chk(n + ': „Alle Bewertungen“ zeigt in der Demo nur den Hinweis', c.pages().length === seiten && /Google Maps/.test(await p.textContent('.toast')));
     chk(n + ': keine Fehler', !errs.length, errs.join());
     await c.close();
   }
