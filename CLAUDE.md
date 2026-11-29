@@ -55,4 +55,4 @@ node tests/bearbeiten.test.js     # Bearbeiten-Werkzeug wie ein Kunde
 ## Bewusst offen / nicht geprüft
 - Safari und echtes iPhone (getestet wurde in Chromium), Scroll-Sperre per Finger-Wischen.
 - Die Live-Adresse der Demo (GitHub Pages) kann in dieser Umgebung nicht abgerufen werden.
-- Rechtliches (Impressum, Datenschutz, Werbe-E-Mails) prüft der Inhaber selbst bzw. lässt es prüfen.
+- Rechtliches wird nicht mehr erwähnt oder abgefragt (Anweisung des Inhabers). E-Mails enden nur mit „Nicolas H.“.
