@@ -22,6 +22,7 @@ import re
 import secrets
 import shutil
 import sys
+import unicodedata
 import zipfile
 from datetime import date
 from html.parser import HTMLParser
@@ -44,6 +45,7 @@ def slug(text):
     text = text.lower()
     for alt, neu in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("é", "e"), ("è", "e"), ("à", "a")):
         text = text.replace(alt, neu)
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()  # restliche Akzente (ê, ô, ñ …) einfach weglassen
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-") or "cafe"
 
 
@@ -789,7 +791,7 @@ def schreibe_uebergabe(c, ausgabe):
 
 
 def selbsttest():
-    assert slug("Café & Bistro Größe!") == "cafe-bistro-groesse"
+    assert slug("Café & Bistro Größe!") == "cafe-bistro-groesse" and slug("Crêperie zum dicken Engel") == "creperie-zum-dicken-engel"
     assert tel_link("03327 / 123 456") == "+493327123456"
     assert kontrast("#000000", "#ffffff") > 20 and kontrast("#777777", "#777777") == 1
     gefiltert = filtere("a\n<!--[DEMO]-->\nb\n<!--[/DEMO]-->\n/*[PILLE]*/\nc\n/*[/PILLE]*/\nd\n", {"PILLE"})
