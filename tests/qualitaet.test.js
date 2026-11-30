@@ -184,6 +184,14 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     chk('Spam-Schutz: sofort abgeschicktes Formular (unter 3 s) wird abgewiesen', gesendet.length === 0 && /schnell/.test(await p.textContent('.c-err')));
     await p.waitForTimeout(3200); await p.fill('[name=nachricht]', '  Bitte melden.  '); await p.click('.c-send'); await p.waitForTimeout(500);
     chk('Formular: gültige Anfrage nach 3 s wird gesendet, Danke-Meldung', gesendet.length === 1 && /Bitte melden\./.test(gesendet[0]) && !/Spam GmbH/.test(gesendet[0]) && await p.isVisible('.c-done'), String(gesendet));
+    // Formular-Dienst fällt aus (Serverfehler): Eingaben bleiben stehen, Mail-Ausweg mit allen Angaben wird angeboten
+    await ctx.unroute('https://formsubmit.co/**'); await ctx.route('https://formsubmit.co/**', r => r.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"Server Error"}' }));
+    await p.keyboard.press('Escape'); await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]');
+    await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', '0176 123456'); await p.fill('[name=nachricht]', 'Hallo');
+    await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForSelector('.c-err a', { timeout: 5000 });
+    const href = decodeURIComponent(await p.getAttribute('.c-err a', 'href'));
+    chk('Formular-Dienst fällt aus: Hinweis mit fertiger E-Mail, Eingaben bleiben erhalten', /nicht geklappt/.test(await p.textContent('.c-err')) && href.startsWith('mailto:polywerk.business@gmail.com')
+      && href.includes('Name: Anna') && href.includes('Café: Café Test') && href.includes('0176 123456') && href.includes('Hallo') && (await p.inputValue('[name=cafe]')) === 'Café Test' && !(await p.isVisible('.c-done')), href);
     await ctx.close();
 
     // ================================================================ G. Statistik (optional, aus)

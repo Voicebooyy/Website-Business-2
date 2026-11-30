@@ -258,6 +258,7 @@
   .c-form input:focus, .c-form textarea:focus { outline: 2px solid var(--text); outline-offset: 0; border-color: var(--text); }
   .c-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
   .c-err { margin-top: 14px; font-size: .92rem; font-weight: 500; color: #a3261b; }
+  .c-err a { display: inline-block; padding: 8px 0; color: inherit; font-weight: 600; }
   .c-send { width: 100%; margin-top: 20px; }
   .c-send:disabled { opacity: .6; cursor: default; }
   .c-legal { margin-top: 12px; font-size: .78rem; color: var(--muted); }
@@ -668,8 +669,13 @@
         if (String(res.success) !== 'true') throw new Error(res.message || '');
         form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus();
       }).catch(function (x) {
-        fail(/activat/i.test(x.message) ? 'Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach polywerk.business@gmail.com bestätigen.'
-          : 'Das hat leider nicht geklappt. Schreiben Sie bitte direkt an polywerk.business@gmail.com.');
+        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach polywerk.business@gmail.com bestätigen.'); return; }
+        // Der Formular-Dienst hakt (Fehler, zu langsam, Werbeblocker): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
+        fail('Das hat leider nicht geklappt. ');
+        var mail = document.createElement('a');
+        mail.href = 'mailto:polywerk.business@gmail.com?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
+        mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
+        err.appendChild(mail);
       }).finally(function () { clearTimeout(timer); send.disabled = false; send.textContent = 'Absenden'; });
     });
 
