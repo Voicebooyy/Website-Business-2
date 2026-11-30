@@ -192,6 +192,15 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     const href = decodeURIComponent(await p.getAttribute('.c-err a', 'href'));
     chk('Formular-Dienst fällt aus: Hinweis mit fertiger E-Mail, Eingaben bleiben erhalten', /nicht geklappt/.test(await p.textContent('.c-err')) && href.startsWith('mailto:polywerk.business@gmail.com')
       && href.includes('Name: Anna') && href.includes('Café: Café Test') && href.includes('0176 123456') && href.includes('Hallo') && (await p.inputValue('[name=cafe]')) === 'Café Test' && !(await p.isVisible('.c-done')), href);
+    // Dienst antwortet erst nach 17 s (so langsam ist FormSubmit manchmal; früher gab das Fenster nach 15 s auf): trotzdem Danke-Meldung
+    await ctx.unroute('https://formsubmit.co/**');
+    await ctx.route('https://formsubmit.co/**', async r => { await new Promise(x => setTimeout(x, 17000)); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+    await p.keyboard.press('Escape'); await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]');
+    await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', 'anna@test.de');
+    await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForTimeout(5000);
+    chk('Langsamer Formular-Dienst: Knopf sagt „das kann etwas dauern“', /etwas dauern/.test(await p.textContent('.c-send')));
+    await p.waitForSelector('.c-done:not([hidden])', { timeout: 20000 }).catch(() => {});
+    chk('Langsamer Formular-Dienst (Antwort nach 17 s): Danke-Meldung statt Fehler', await p.isVisible('.c-done') && !(await p.isVisible('.c-err')));
     await ctx.close();
 
     // ================================================================ G. Statistik (optional, aus)
