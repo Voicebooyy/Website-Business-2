@@ -87,6 +87,8 @@ Jede Seite (Demo, Vorschau, fertig) bekommt das Werkzeug `bearbeiten.html` mit. 
 2. Ändern, mit „Vorschau“ ansehen, „Speichern“: es entsteht eine neue `index.html`.
 3. Diese eine Datei auf den Webspace hochladen (alte ersetzen).
 
+Bedienung am Computer und am Handy: Die Bereichs-Leiste oben läuft mit, die Kategorien der Speisekarte sind zugeklappt (antippen klappt auf), mehrzeilige Felder wachsen mit dem Text, Fehler in der roten Liste springen per Klick ins Feld (auch in zugeklappte Kategorien).
+
 Das Werkzeug schickt nichts ins Internet und kann nichts auf dem Webspace verändern. Es prüft die Eingaben (z. B. „8-18“ wird zu „8:00 – 18:00“, „4,5“ zu „4,50 €“) und speichert nur, wenn alles stimmt. Ausprobieren an der Demo: https://voicebooyy.github.io/Website-Business-2/bearbeiten.html
 
 Nicht im Werkzeug: Fotos, „Über uns“, Adresse, Telefon, Farben. Das bleibt Handarbeit (bzw. ein Auftrag für Polywerk).

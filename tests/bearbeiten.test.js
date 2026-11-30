@@ -61,6 +61,8 @@ async function editor(b, url, opts = {}) {
 }
 const tab = (p, sel) => p.press(sel, 'Tab');
 const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
+// Speisekarte: Kategorien sind zugeklappt; wie ein Kunde alle antippen
+const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s => s.forEach(x => x.click()));
 
 (async () => {
   const srv = await server(), URL = `http://127.0.0.1:${srv.address().port}`, b = await chromium.launch();
@@ -73,6 +75,10 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   chk('Café-Name erkannt', (await p.textContent('#cafe')) === 'Muster-Café');
   chk('alles erkannt (3 Zeiten, 5 Kategorien, 4 Events, 3 Bewertungen)',
     [await anzahl(p, '#hours-list > .item'), await anzahl(p, '#menu-list > .item'), await anzahl(p, '#events-list > .item'), await anzahl(p, '#reviews-list > .item')].join() === '3,5,4,3');
+  chk('Speisekarte: Kategorien zugeklappt mit Name und Anzahl', await p.$$eval('#menu-list > details', d => d.every(x => !x.open))
+    && (await p.textContent('#menu-list > .item:first-child summary')) === 'Frühstück6 Gerichte', await p.textContent('#menu-list > .item:first-child summary'));
+  chk('Bereichs-Leiste läuft beim Scrollen oben mit', await p.evaluate(() => { scrollTo(0, 3000); return Math.round(document.querySelector('.toc').getBoundingClientRect().top) === 0; }));
+  await p.evaluate(() => scrollTo(0, 0));
   chk('Feiertage erkannt', /24\.12\.2026 bis Sa, 26\.12\.2026/.test(await p.textContent('#closed-list')), await p.textContent('#closed-list'));
   let out = await speichernUndLesen(p);
   const diff = await gleich(p, orig, out);
@@ -86,6 +92,7 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   await p.fill('#cl-from', '2027-01-02'); await p.fill('#cl-to', '2027-01-04'); await p.click('#cl-add');
   chk('Urlaub erzeugt Hinweis', (await p.inputValue('#notice-text')) === 'Vom 2. bis 4. Januar haben wir geschlossen.' && (await p.inputValue('#notice-until')) === '2027-01-04',
     await p.inputValue('#notice-text'));
+  await alleAuf(p);
   await p.fill('[data-k="menu.0.0.price"]', '13'); await tab(p, '[data-k="menu.0.0.price"]');
   chk('Preis „13“ → „13,00 €“', (await p.inputValue('[data-k="menu.0.0.price"]')) === '13,00 €');
   await p.click('[data-k="menu.2.add"]');
@@ -98,6 +105,8 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   await p.fill('[data-k="menu.4.title"]', 'Brunch');
   await p.fill('[data-k="menu.4.0.name"]', 'Brunch-Teller'); await p.fill('[data-k="menu.4.0.price"]', '18,5'); await tab(p, '[data-k="menu.4.0.price"]');
   await p.click('[data-k="menu.4.hoch"]');                              // Brunch vor Heißgetränke
+  chk('Kategorie-Name oben passt sich beim Tippen an, bleibt beim Verschieben offen', (await p.textContent('#menu-list > .item:nth-child(4) .kat-name')) === 'Brunch'
+    && await p.$eval('#menu-list > .item:nth-child(4)', d => d.open));
   chk('Kategorie verschoben, Fokus bleibt am Knopf', (await p.inputValue('[data-k="menu.3.title"]')) === 'Brunch'
     && await p.evaluate(() => document.activeElement.dataset.k) === 'menu.3.hoch');
   await p.click('[data-k="events.2.loeschen"]');                        // Silvester-Frühstück löschen
@@ -113,6 +122,9 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   await p.fill('[data-k="events.4.title"]', 'Stricktreff');
   await p.fill('#rv-count', '230');
   await p.fill('[data-k="reviews.0.text"]', 'Neuer Text mit „Zitat“ & <b>nicht fett</b>');
+  await p.fill('#events-list > .item:nth-child(1) textarea', 'Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5');
+  chk('Textfeld wächst mit, nichts abgeschnitten', await p.$eval('#events-list > .item:nth-child(1) textarea', t => t.scrollHeight <= t.clientHeight + 1 && t.clientHeight > 100));
+  await p.fill('#events-list > .item:nth-child(1) textarea', 'Buffet mit selbst gebackenem Stollen, Rührei und Kaffee ohne Ende. Bitte bis zum 4. Dezember anmelden.');
   await p.click('[data-k="reviews.2.loeschen"]');
   chk('Status zeigt ungespeicherte Änderungen', /Ungespeicherte/.test(await p.textContent('#state')));
   out = await speichernUndLesen(p);
@@ -153,6 +165,7 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
   ({ p, ctx, errs } = await editor(b, `${URL}/bearbeiten.html`));
   await p.waitForSelector('#editor:not([hidden])');
   await p.fill('[data-k="hours.0.times"]', '9 Uhr');
+  await alleAuf(p);
   await p.fill('[data-k="menu.0.1.name"]', '');
   let geladen = false; p.on('download', () => { geladen = true; });
   await p.click('#save'); await p.waitForTimeout(600);
@@ -160,6 +173,10 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
     await p.textContent('#problems'));
   await p.click('#problems li:first-child button');
   chk('Klick auf Fehler springt ins Feld', await p.evaluate(() => document.activeElement.dataset.k) === 'hours.0.times');
+  await p.click('#menu-list > .item:first-child summary');   // Kategorie zuklappen, der Fehler steckt jetzt darin
+  await p.click('#problems li:nth-child(2) button');
+  chk('Klick auf Fehler klappt die Kategorie auf und springt ins Feld', await p.evaluate(() => document.activeElement.dataset.k) === 'menu.0.1.name'
+    && await p.$eval('#menu-list > .item:first-child', d => d.open));
   await p.fill('[data-k="hours.0.times"]', 'Ruhetag'); await p.fill('[data-k="menu.0.1.name"]', 'Avocado-Brot');
   out = await speichernUndLesen(p);
   chk('nach dem Korrigieren wird gespeichert', !(await p.isVisible('#problems')) && (await gleich(p, orig, out)) === '');
@@ -193,6 +210,7 @@ const anzahl = (p, sel) => p.$$eval(sel, a => a.length);
     window.showSaveFilePicker = async o => { window.__name = o.suggestedName; return { createWritable: async () => ({ write: async blob => { window.__inhalt = await blob.text(); }, close: async () => {} }) }; };
   } }));
   await p.waitForSelector('#editor:not([hidden])');
+  await alleAuf(p);
   await p.fill('[data-k="menu.0.1.price"]', '11'); await tab(p, '[data-k="menu.0.1.price"]');
   await p.click('#save'); await p.waitForSelector('#done[open]');
   chk('„Speichern unter“: Datei index.html mit Änderung geschrieben', await p.evaluate(() => window.__name === 'index.html' && window.__inhalt.includes('<b>11,00 €</b>'))

@@ -11,17 +11,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-display: swap; }
+  /* gleiche Farben und Schriften wie die Startseite */
+  :root { --bg: #f6f1e9; --paper: #fbf7f1; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: #151515; background: #fff; -webkit-font-smoothing: antialiased; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
   main { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
   a { color: inherit; text-underline-offset: 4px; }
-  a:focus-visible { outline: 2px solid #151515; outline-offset: 3px; border-radius: 4px; }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
   .back { display: inline-block; margin-bottom: 56px; font-weight: 500; text-decoration: none; }
   .back:hover { text-decoration: underline; }
-  h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1; margin-bottom: 24px; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.8rem, 8vw, 4.5rem); font-weight: 400; letter-spacing: -.01em; line-height: 1; margin-bottom: 24px; }
   h2 { font-size: 1.15rem; font-weight: 600; margin: 40px 0 8px; }
   p + p { margin-top: 12px; }
-  .note { background: #f4f3f0; border-radius: 12px; padding: 14px 18px; color: #6a6a6a; font-size: .92rem; }
+  .note { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; color: var(--muted); font-size: .92rem; }
 </style>
 </head>
 <body>

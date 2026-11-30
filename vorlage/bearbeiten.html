@@ -24,7 +24,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { background: var(--bg); scroll-padding: 16px 0 110px; }
+  html { background: var(--bg); scroll-padding: 76px 0 110px; }  /* oben Platz für die mitlaufende Bereichs-Leiste, unten für die Speichern-Leiste */
   body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); padding-bottom: 120px; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
   h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; margin: 4px 0 10px; }
@@ -36,8 +36,10 @@
   .steps b { color: var(--text); }
   .source { margin-top: 10px; font-size: .92rem; color: var(--muted); }
   .linkbtn { font: inherit; color: var(--text); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .toc a { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .92rem; font-weight: 600; }
+  /* Bereichs-Leiste läuft beim Scrollen oben mit (Hintergrund über die volle Breite, ohne die Seite zu verbreitern) */
+  .toc { position: sticky; top: 0; z-index: 9; display: flex; gap: 8px; margin-top: 8px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .92rem; font-weight: 600; }
   .toc a:hover { border-color: var(--text); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 20px; }
   .card > .sub { color: var(--muted); margin: 4px 0 16px; font-size: .95rem; max-width: 700px; }
@@ -47,13 +49,14 @@
   .g-dish { grid-template-columns: 2fr 1fr 1.2fr; }
   .wide { grid-column: 1 / -1; }
   .head-row { display: flex; gap: 10px; align-items: flex-end; }
-  .head-row > .f, .head-row > .kind { flex: 1; }
+  .head-row { flex-wrap: wrap; justify-content: flex-end; }
+  .head-row > .f, .head-row > .kind { flex: 1 1 220px; }  /* zu schmal? dann rutschen die Knöpfe in die nächste Zeile statt das Feld zu quetschen */
   .tools { display: flex; gap: 6px; flex: none; }
   .f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .f > span { font-size: .9rem; font-weight: 600; }
   .f > small { font-size: .85rem; color: var(--muted); }
   input, select, textarea { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--edge); border-radius: 10px; padding: 9px 12px; width: 100%; min-height: 44px; }
-  textarea { resize: vertical; line-height: 1.45; }
+  textarea { resize: none; overflow-y: hidden; line-height: 1.45; }  /* wächst beim Tippen mit (Script: wachsen) */
   input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .is-bad, .days.is-bad span { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
   .btn { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 20px; min-height: 44px; background: var(--text); color: #fff; cursor: pointer; }
@@ -87,6 +90,17 @@
   .kind label, .check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
   .kind input, .check input { width: 20px; height: 20px; min-height: 0; accent-color: var(--text); }
   .check { margin-top: 12px; font-weight: 400; }
+  /* Speisekarte: jede Kategorie klappt auf und zu, zugeklappt nur Name und Anzahl */
+  .kat { padding: 0; }
+  .kat > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 16px; border-radius: 11px; cursor: pointer; list-style: none; }
+  .kat > summary::-webkit-details-marker { display: none; }
+  .kat > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); transition: transform .2s; }
+  .kat[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .kat > summary:hover { background: var(--bg); }
+  .kat[open] > summary { border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--line); }
+  .kat-name { font-weight: 600; font-size: 1.05rem; }
+  .kat-n { color: var(--muted); font-size: .92rem; }
+  .kat-body { padding: 14px; }
   .dish { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .problems { border: 2px solid var(--bad); }
   .problems ul { margin: 10px 0 0 20px; }
@@ -113,8 +127,10 @@
   .pv iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   @media (max-width: 680px) {
     .card { padding: 18px 14px; }
-    .g2, .g-dish, .dish { grid-template-columns: 1fr; }
-    .head-row { flex-wrap: wrap; }
+    .g2, .dish { grid-template-columns: 1fr; }
+    .g-dish { grid-template-columns: 1fr 1fr; }   /* Preis und Schild nebeneinander, der Name darüber */
+    .g-dish > .f:first-child { grid-column: 1 / -1; }
+    .toc { margin-inline: -16px; padding-inline: 16px; }
     .dish .tools { justify-content: flex-end; }
     .bar .wrap { gap: 6px 10px; padding-top: 8px; }
     .bar .state { flex-basis: 100%; font-size: .85rem; }
@@ -184,7 +200,7 @@
 
     <section class="card" id="sec-menu">
       <h2>Speisekarte</h2>
-      <p class="sub">Jede Kategorie ist ein Reiter auf der Website. Preise einfach als Zahl eintippen, z. B. <b>4,5</b>, daraus wird „4,50 €“. Mit ↑ ↓ ändern Sie die Reihenfolge.</p>
+      <p class="sub">Jede Kategorie ist ein Reiter auf der Website. <b>Zum Ändern die Kategorie antippen</b>, dann klappt sie auf. Preise einfach als Zahl eintippen, z. B. <b>4,5</b>, daraus wird „4,50 €“. Mit ↑ ↓ ändern Sie die Reihenfolge.</p>
       <div id="menu-list"></div>
       <button class="btn ghost small add" type="button" id="menu-add" data-k="menu-add">+ Kategorie hinzufügen</button>
       <datalist id="schilder"><option value="Beliebt"><option value="Neu"><option value="Vegan"><option value="Vegetarisch"><option value="Hausgemacht"><option value="Saisonal"></datalist>
@@ -508,6 +524,9 @@
     (kinder || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return e;
   }
+  // Mehrzeilige Felder wachsen mit dem Text, statt ihn abzuschneiden
+  function wachsen(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+  function alleWachsen() { [].forEach.call(document.querySelectorAll('textarea'), wachsen); }
   function geaendert() { if (!dirty) { dirty = true; zustand(); } }
   function zustand() { var s = $('#state'); s.textContent = dirty ? 'Ungespeicherte Änderungen' : 'Alles gespeichert'; s.classList.toggle('dirty', dirty); }
   function feld(label, props, setzen, hinweis, klasse) {
@@ -524,6 +543,8 @@
   function fokus(k) {
     var e = document.querySelector('[data-k="' + k + '"]');
     if (!e) return;
+    var zu = e.closest('details');
+    if (zu) zu.open = true;   // Feld in einer zugeklappten Kategorie: erst aufklappen
     var ziel = /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.tagName) ? e : e.querySelector('input, select, textarea, button');
     e.scrollIntoView({ block: 'center' });
     (ziel || e).focus({ preventScroll: true });
@@ -608,7 +629,7 @@
     });
     $('#notice-text').value = M.notice.text;
     $('#notice-until').value = M.notice.until;
-    hinweisStatus();
+    hinweisStatus(); alleWachsen();
   }
   function hinweisStatus() { $('#notice-old').hidden = !(clean(M.notice.text) && dateOf(M.notice.until) && M.notice.until < heute()); }
   function zeitraumHinzu() {
@@ -635,13 +656,15 @@
     var box = $('#menu-list');
     box.textContent = '';
     M.menu.forEach(function (k, ki) {
-      var basis = 'menu.' + ki, item = h('div', { 'class': 'item' }, [h('div', { 'class': 'head-row' }, [
-        feld('Kategorie (Reiter auf der Website)', { value: k.title, 'data-k': basis + '.title', placeholder: 'z. B. Frühstück' }, function (v) { k.title = v; }),
+      var basis = 'menu.' + ki, name = h('span', { 'class': 'kat-name' }), zahlG = h('span', { 'class': 'kat-n' });
+      function kopf() { name.textContent = clean(k.title) || 'Neue Kategorie'; zahlG.textContent = k.dishes.length + (k.dishes.length === 1 ? ' Gericht' : ' Gerichte'); }
+      var inhalt = h('div', { 'class': 'kat-body' }, [h('div', { 'class': 'head-row' }, [
+        feld('Kategorie (Reiter auf der Website)', { value: k.title, 'data-k': basis + '.title', placeholder: 'z. B. Frühstück' }, function (v) { k.title = v; kopf(); }),
         werkzeuge(M.menu, ki, zeichneKarte, 'Kategorie', { bewegen: true, key: function (j) { return 'menu.' + j; }, leer: 'menu-add',
           frage: function () { return k.dishes.length ? 'Kategorie „' + (clean(k.title) || 'ohne Namen') + '“ mit allen Gerichten löschen?' : null; } })])]);
       k.dishes.forEach(function (g, gi) {
         var gk = basis + '.' + gi;
-        item.appendChild(h('div', { 'class': 'dish' }, [
+        inhalt.appendChild(h('div', { 'class': 'dish' }, [
           h('div', { 'class': 'grid g-dish' }, [
             feld('Gericht', { value: g.name, 'data-k': gk + '.name', placeholder: 'z. B. Käsekuchen' }, function (v) { g.name = v; }),
             feld('Preis', { value: g.price, 'data-k': gk + '.price', placeholder: '4,50 €', inputmode: 'decimal', norm: normPreis }, function (v) { g.price = v; }),
@@ -649,10 +672,15 @@
             feld('Beschreibung (optional)', { value: g.desc, placeholder: 'z. B. nach Omas Rezept' }, function (v) { g.desc = v; }, null, 'wide')]),
           werkzeuge(k.dishes, gi, zeichneKarte, 'Gericht', { bewegen: true, key: function (j) { return basis + '.' + j; }, leer: basis + '.add' })]));
       });
-      item.appendChild(knopf('+ Gericht hinzufügen', function () {
+      inhalt.appendChild(knopf('+ Gericht hinzufügen', function () {
         k.dishes.push({ name: '', price: '', tag: '', desc: '' }); geaendert(); zeichneKarte(); fokus(basis + '.' + (k.dishes.length - 1) + '.name');
       }, 'btn ghost small add', null, false, basis + '.add'));
-      box.appendChild(item);
+      // zugeklappt startet jede Kategorie; ob sie offen ist, merkt sich die Kategorie selbst (bleibt beim Verschieben/Neuzeichnen)
+      var kat = h('details', { 'class': 'item kat' }, [h('summary', null, [name, zahlG]), inhalt]);
+      kat.open = !!k.offen;
+      kat.addEventListener('toggle', function () { k.offen = kat.open; });
+      kopf();
+      box.appendChild(kat);
     });
   }
 
@@ -693,6 +721,7 @@
         vorbei]));
       art(); vorbeiZeigen();
     });
+    alleWachsen();
   }
 
   function zeichneBewertungen() {
@@ -719,12 +748,13 @@
     });
     $('#rv-add').disabled = R.entries.length >= 3;
     $('#rv-max').hidden = R.entries.length < 3;
+    alleWachsen();
   }
 
   function allesZeichnen() {
     $('#cafe').textContent = M.name || 'Ihre Website';
     document.title = 'Website bearbeiten' + (M.name ? ' – ' + M.name : '');
-    zeichneZeiten(); zeichneGeschlossen(); zeichneKarte(); zeichneEvents(); zeichneBewertungen();
+    zeichneZeiten(); zeichneGeschlossen(); zeichneKarte(); zeichneEvents(); zeichneBewertungen(); alleWachsen();
   }
 
   // ===================================================================== prüfen, speichern, Vorschau
@@ -774,7 +804,7 @@
     ul.textContent = '';
     P.forEach(function (p) {
       var e = document.querySelector('[data-k="' + p.k + '"]');
-      if (e) e.classList.add('is-bad');
+      if (e) { e.classList.add('is-bad'); if (e.closest('details')) e.closest('details').open = true; }
       ul.appendChild(h('li', null, [h('button', { type: 'button', text: p.msg, onclick: function () { fokus(p.k); } })]));
     });
     box.hidden = !P.length;
@@ -866,7 +896,7 @@
     M.hours.push({ label: '', days: [], times: '' }); geaendert(); zeichneZeiten(); fokus('hours.' + (M.hours.length - 1) + '.days');
   });
   $('#menu-add').addEventListener('click', function () {
-    M.menu.push({ id: '', title: '', zusatz: '', dishes: [{ name: '', price: '', tag: '', desc: '' }] }); geaendert(); zeichneKarte(); fokus('menu.' + (M.menu.length - 1) + '.title');
+    M.menu.push({ id: '', title: '', zusatz: '', dishes: [{ name: '', price: '', tag: '', desc: '' }], offen: true }); geaendert(); zeichneKarte(); fokus('menu.' + (M.menu.length - 1) + '.title');
   });
   $('#ev-add').addEventListener('click', function () {
     M.events.push({ kind: 'once', date: '', weekday: '', time: '', title: '', text: '', tag: '' }); geaendert(); zeichneEvents(); fokus('events.' + (M.events.length - 1) + '.date');
@@ -889,6 +919,8 @@
   ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); }); });   // Datei daneben fallen lassen öffnet sie nicht im Browser
   [].forEach.call(document.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
   $('#pv').addEventListener('close', function () { $('#pv-frame').removeAttribute('srcdoc'); });
+  document.addEventListener('input', function (e) { if (e.target.tagName === 'TEXTAREA') wachsen(e.target); });
+  window.addEventListener('resize', alleWachsen);
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   // Auf dem Webspace (www.…/bearbeiten.html) die aktuelle index.html direkt laden; lokal per Doppelklick geht das nicht → Datei wählen

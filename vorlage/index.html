@@ -56,6 +56,8 @@
   body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.01em; }
   h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
+  h1, h2, h3, .wordmark { text-wrap: balance; }  /* Überschriften gleichmäßig umbrechen */
+  p, blockquote { text-wrap: pretty; }          /* kein einzelnes Wort allein in der letzten Zeile */
   a { color: inherit; text-underline-offset: 4px; }
   a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
   img { display: block; max-width: 100%; }
@@ -182,8 +184,8 @@
   .notice { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 12px 12px 0; font-size: .95rem; }
   @media (min-width: 1000px) and (max-width: 1299px) { .visit { grid-template-columns: 1fr 1fr; gap: 48px; } .visit .col:first-child { grid-row: span 2; } }
 
-  /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar) */
-  #bewertungen { padding-top: 0; }
+  /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar).
+     Kommt direkt nach dem farbigen „Über uns“, braucht deshalb den vollen Abstand oben */
   .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
   .rating-num { font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: .9; }
   .rating p { color: var(--muted); font-size: .95rem; }

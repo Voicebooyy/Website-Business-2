@@ -5,11 +5,19 @@ Diese Anleitung ist so geschrieben, dass sie jeder Webspace-Support oder jede IT
 ohne Rückfrage umsetzen kann. Sie können sie einfach weiterleiten.
 
 
+DAS WICHTIGSTE IN KÜRZE
+-----------------------
+  Einmalig:  HTTPS beim Anbieter einschalten, dann ALLE Dateien aus dieser Zip-Datei hochladen.
+  Danach:    Öffnungszeiten, Speisekarte, Events, Feiertage und Bewertungen ändern Sie selbst:
+             {{bearbeiten_link}} öffnen → ändern → "Speichern" → neue index.html hochladen.
+  Sicherung: Diese Zip-Datei gut aufbewahren. Mit ihr ist jederzeit alles wiederherstellbar.
+
+
 WAS SIE BEKOMMEN
 ----------------
 Eine fertige Website aus ganz normalen Dateien (HTML, Bilder, Schriften).
 Sie brauchen dafür KEINE Datenbank, KEIN PHP und KEIN Baukasten-Abo.
-Sie läuft auf jedem gewöhnlichen Webspace.
+Sie läuft auf jedem gewöhnlichen Webspace, am Computer, Tablet und Handy.
 
   index.html          die Startseite (muss ganz oben im Hauptordner liegen)
   impressum.html      Impressum
@@ -21,8 +29,6 @@ Sie läuft auf jedem gewöhnlichen Webspace.
   favicon.ico, favicon.svg, apple-touch-icon.png   das kleine Symbol im Browser-Tab und auf dem Handy-Startbildschirm
   bilder/             alle Fotos
   fonts/              die Schriften (liegen bewusst auf Ihrem eigenen Server)
-
-Bewahren Sie diese Zip-Datei gut auf. Sie ist Ihre Sicherung.
 
 
 SO KOMMT DIE WEBSITE INS INTERNET (einmalig)
@@ -66,38 +72,57 @@ werden beim Hochladen ersetzt.
 
 SO ÄNDERN SIE ÖFFNUNGSZEITEN, SPEISEKARTE, EVENTS UND FEIERTAGE
 ---------------------------------------------------------------
-Dafür brauchen Sie keine Vorkenntnisse. Am besten am Computer, nicht am Handy.
+Dafür brauchen Sie keine Vorkenntnisse. Es geht am Computer und am Handy; am Computer ist das
+Hochladen danach meist einfacher.
 
   1. Im Browser öffnen:  {{bearbeiten_link}}
-  2. Ändern, was Sie möchten. Mit "Vorschau" sehen Sie vorher, wie es aussieht.
-  3. Auf "Speichern" klicken. Sie erhalten eine neue Datei index.html.
-  4. Diese index.html im Kundenbereich Ihres Anbieters in den Hauptordner hochladen und die
+     Ihre aktuelle Website wird automatisch geladen. Oben läuft eine Leiste mit, über die Sie
+     direkt zu Öffnungszeiten, Feiertagen, Speisekarte, Events oder Bewertungen springen.
+  2. Ändern, was Sie möchten:
+       - Öffnungszeiten: Tage antippen, Zeiten eintippen, z. B. "8-18" (wird zu 8:00 – 18:00).
+         Mit Mittagspause: "8-12, 14-18". Geschlossene Tage: "Ruhetag".
+       - Feiertage und Urlaub: Datum wählen, "Geschlossene Tage hinzufügen". Auf Wunsch erscheint
+         ein Hinweis auf der Website; er verschwindet nach dem letzten Tag von selbst.
+       - Speisekarte: die Kategorie antippen (z. B. "Kuchen"), dann klappt sie auf. Preise einfach
+         als Zahl eintippen, z. B. "4,5" (wird zu 4,50 €). Mit ↑ ↓ ändern Sie die Reihenfolge,
+         mit ✕ löschen Sie ein Gericht oder eine ganze Kategorie.
+       - Events: einmalig mit Datum oder jede Woche. Vergangene Termine verschwinden von selbst.
+       - Bewertungen: bitte nur echte Bewertungen aus Ihrem Google-Profil, wörtlich übernommen.
+     Unten steht immer, ob es ungespeicherte Änderungen gibt.
+  3. Mit "Vorschau" sehen Sie vorher, wie die Website aussieht. Es ändert sich dabei noch nichts.
+  4. Auf "Speichern" klicken. Sie erhalten eine neue Datei index.html. Fehlt noch etwas, zeigt
+     das Werkzeug eine rote Liste; ein Klick auf einen Punkt springt direkt zum Feld.
+  5. Diese index.html im Kundenbereich Ihres Anbieters in den Hauptordner hochladen und die
      alte ersetzen (wie beim ersten Hochladen, nur diese eine Datei).
-  5. Website im Browser neu laden (Strg + F5). Fertig.
+  6. Website im Browser neu laden (am Computer Strg + F5, am Mac Cmd + Shift + R). Fertig.
 
 Ist die Website noch nicht online, geht es auch ohne Internet: bearbeiten.html aus diesem Ordner
 doppelklicken und auf Nachfrage die index.html aus demselben Ordner auswählen.
 
-Damit ändern Sie:
-  - Öffnungszeiten, auch mit Mittagspause. Das Schild "Geöffnet / Geschlossen" passt sich an.
-  - Feiertage und Urlaub, auf Wunsch mit Hinweis; der verschwindet danach von selbst.
-  - Speisekarte: Gerichte, Preise, Schilder wie "Vegan", Kategorien und deren Reihenfolge.
-  - Events: einmalige Termine verschwinden nach ihrem Datum von selbst.
-  - Bewertungen: bitte nur echte Bewertungen aus Ihrem Google-Profil, wörtlich übernommen.
+Das Schild "Geöffnet / Geschlossen" oben auf der Website, die Hinweise und die Events richten
+sich jeden Tag von selbst nach Ihren Angaben. Sie müssen dafür nichts tun.
 
 bearbeiten.html liegt mit auf Ihrem Webspace. Das ist ungefährlich: Das Werkzeug kann nichts an
 Ihrer Website verändern. Erst wenn Sie selbst eine neue index.html hochladen, ändert sich etwas.
-
-Etwas schiefgegangen? Laden Sie die index.html aus dieser Zip-Datei (oder Ihre zuletzt
-gespeicherte) wieder hoch, dann ist alles wie vorher.
 
 Fotos, Texte wie "Über uns", Adresse oder Telefonnummer ändert das Werkzeug nicht. Das kann jede
 Person mit Web-Kenntnissen direkt in den Dateien ändern (die Telefonnummer auch im Impressum).
 
 
-HINWEIS ZU IMPRESSUM UND DATENSCHUTZ
-------------------------------------
-Impressum und Datenschutzerklärung sind aus Ihren Angaben erstellte Vorlagen.
-Verantwortlich für die Richtigkeit der Inhalte ist der Betreiber der Website. Bitte lassen Sie
-die Texte einmal prüfen (zum Beispiel mit einem Generator für Impressum und Datenschutz).
-Die Angabe zum Webspace-Anbieter in der Datenschutzerklärung muss zu Ihrem Anbieter passen.
+WENN ETWAS NICHT KLAPPT
+-----------------------
+  Die Änderung ist nach dem Hochladen nicht zu sehen
+      → Seite neu laden mit Strg + F5 (Mac: Cmd + Shift + R), am Handy den Tab schließen und neu
+        öffnen. Prüfen Sie, dass die neue Datei wirklich "index.html" heißt und die alte ersetzt hat.
+  Die gespeicherte Datei heißt "index (1).html" oder ähnlich
+      → Vor dem Hochladen in "index.html" umbenennen.
+  Das Werkzeug fragt nach einer Datei, statt Ihre Website zu laden
+      → Das passiert, wenn es nicht über Ihre Internet-Adresse geöffnet wurde. Wählen Sie die
+        index.html Ihrer Website (aus dieser Zip-Datei oder Ihre zuletzt gespeicherte).
+  Die Website ist nach dem ersten Hochladen nicht erreichbar
+      → Meist ist HTTPS beim Anbieter noch nicht aktiv (siehe oben, Schritt 1). Einschalten,
+        ein paar Minuten warten, dann neu laden.
+  Aus Versehen etwas gelöscht
+      → Solange Sie nicht gespeichert haben, einfach das Werkzeug neu laden: Alles ist wie vorher.
+        Schon hochgeladen? Die index.html aus dieser Zip-Datei (oder Ihre zuletzt gespeicherte)
+        wieder hochladen, dann ist alles wie vorher.
