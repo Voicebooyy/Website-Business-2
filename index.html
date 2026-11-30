@@ -770,23 +770,31 @@
       var ungueltig = /@/.test(kontakt) ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt) : kontakt.replace(/\D/g, '').length < 6;
       if (ungueltig) { fail('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.'); field('kontakt').focus(); return; }
       err.hidden = true; send.disabled = true; send.textContent = 'Wird gesendet …';
-      // Der Formular-Dienst antwortet manchmal erst nach über 30 Sekunden (die Nachricht kommt trotzdem an): deshalb lange warten und es dazusagen
-      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 90000), hinweis = setTimeout(function () { send.textContent = 'Wird gesendet … das kann etwas dauern'; }, 4000);
+      // FormSubmit stellt die Mail sofort zu, antwortet dem Browser aber oft erst nach über einer Minute.
+      // Deshalb: nach 5 Sekunden ohne Fehler gilt die Nachricht als gesendet (Danke-Meldung). Kommt später doch eine Fehlerantwort, wird sie nachgereicht.
+      var gezeigt = false, ruhe = setTimeout(function () { gezeigt = true; form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus(); send.disabled = false; send.textContent = 'Absenden'; }, 5000);
+      function misslungen(x) {
+        clearTimeout(ruhe);
+        if (gezeigt) { gezeigt = false; thanks.hidden = true; form.hidden = false; }
+        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach polywerk.business@gmail.com bestätigen.'); }
+        else {
+          // Der Formular-Dienst hakt (Fehler, Werbeblocker, kein Netz): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
+          fail('Das hat leider nicht geklappt. ');
+          var mail = document.createElement('a');
+          mail.href = 'mailto:polywerk.business@gmail.com?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
+          mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
+          err.appendChild(mail);
+        }
+        send.disabled = false; send.textContent = 'Absenden';
+      }
       fetch('https://formsubmit.co/ajax/polywerk.business@gmail.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop.signal,
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true,
         body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim().slice(0, 1500), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (String(res.success) !== 'true') throw new Error(res.message || '');
-        form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus();
-      }).catch(function (x) {
-        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach polywerk.business@gmail.com bestätigen.'); return; }
-        // Der Formular-Dienst hakt (Fehler, zu langsam, Werbeblocker): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
-        fail(x.name === 'AbortError' ? 'Das dauert ungewöhnlich lange. Ihre Nachricht ist wahrscheinlich trotzdem angekommen. Zur Sicherheit können Sie sie auch per E-Mail senden: ' : 'Das hat leider nicht geklappt. ');
-        var mail = document.createElement('a');
-        mail.href = 'mailto:polywerk.business@gmail.com?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
-        mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
-        err.appendChild(mail);
-      }).finally(function () { clearTimeout(timer); clearTimeout(hinweis); send.disabled = false; send.textContent = 'Absenden'; });
+        clearTimeout(ruhe);
+        if (!gezeigt) { form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus(); send.disabled = false; send.textContent = 'Absenden'; }
+      }).catch(misslungen);
     });
 
   })();

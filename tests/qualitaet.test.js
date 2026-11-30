@@ -192,15 +192,24 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     const href = decodeURIComponent(await p.getAttribute('.c-err a', 'href'));
     chk('Formular-Dienst fällt aus: Hinweis mit fertiger E-Mail, Eingaben bleiben erhalten', /nicht geklappt/.test(await p.textContent('.c-err')) && href.startsWith('mailto:polywerk.business@gmail.com')
       && href.includes('Name: Anna') && href.includes('Café: Café Test') && href.includes('0176 123456') && href.includes('Hallo') && (await p.inputValue('[name=cafe]')) === 'Café Test' && !(await p.isVisible('.c-done')), href);
-    // Dienst antwortet erst nach 17 s (so langsam ist FormSubmit manchmal; früher gab das Fenster nach 15 s auf): trotzdem Danke-Meldung
+    // Dienst antwortet erst nach 40 s (FormSubmit stellt die Mail sofort zu, antwortet aber oft nach über einer Minute): nach 5 s Danke-Meldung
     await ctx.unroute('https://formsubmit.co/**');
-    await ctx.route('https://formsubmit.co/**', async r => { await new Promise(x => setTimeout(x, 17000)); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+    await ctx.route('https://formsubmit.co/**', async r => { await new Promise(x => setTimeout(x, 40000)); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }).catch(() => {}); });
     await p.keyboard.press('Escape'); await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]');
     await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', 'anna@test.de');
-    await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForTimeout(5000);
-    chk('Langsamer Formular-Dienst: Knopf sagt „das kann etwas dauern“', /etwas dauern/.test(await p.textContent('.c-send')));
-    await p.waitForSelector('.c-done:not([hidden])', { timeout: 20000 }).catch(() => {});
-    chk('Langsamer Formular-Dienst (Antwort nach 17 s): Danke-Meldung statt Fehler', await p.isVisible('.c-done') && !(await p.isVisible('.c-err')));
+    await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForTimeout(2000);
+    chk('Langsamer Formular-Dienst: erst „Wird gesendet …“', /Wird gesendet/.test(await p.textContent('.c-send')) && !(await p.isVisible('.c-done')));
+    await p.waitForTimeout(4500);
+    chk('Langsamer Formular-Dienst (Antwort erst nach 40 s): nach 5 s schon Danke-Meldung, kein Fehler', await p.isVisible('.c-done') && !(await p.isVisible('.c-err')));
+    // Der Dienst meldet später doch einen Fehler: Danke-Meldung wird zurückgenommen, Eingaben + E-Mail-Ausweg erscheinen
+    await ctx.unroute('https://formsubmit.co/**');
+    await ctx.route('https://formsubmit.co/**', async r => { await new Promise(x => setTimeout(x, 7000)); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"false","message":"Something went wrong"}' }).catch(() => {}); });
+    await p.keyboard.press('Escape'); await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]');
+    await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', 'anna@test.de');
+    await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForTimeout(5500);
+    chk('Späte Fehlerantwort: erst Danke …', await p.isVisible('.c-done'));
+    await p.waitForSelector('.c-err a', { timeout: 6000 });
+    chk('… dann zurückgenommen: Fehlermeldung mit E-Mail-Ausweg, Eingaben noch da', !(await p.isVisible('.c-done')) && (await p.inputValue('[name=cafe]')) === 'Café Test');
     await ctx.close();
 
     // ================================================================ G. Statistik (optional, aus)
