@@ -349,7 +349,7 @@
 <!--[PILLE]-->
 <aside class="demo" aria-label="Hinweis zu dieser Beispiel-Website">
   <p class="demo-label">Beispiel-Website von Polywerk</p>
-  <a class="btn demo-cta" href="mailto:polywerk.business@gmail.com?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9"><span class="long">Kontakt aufnehmen</span><span class="short">Kontakt</span></a>
+  <a class="btn demo-cta" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9"><span class="long">Kontakt aufnehmen</span><span class="short">Kontakt</span></a>
   <button class="demo-x" type="button" aria-label="Hinweis schließen">×</button>
 </aside>
 <!--[/PILLE]-->
@@ -443,7 +443,7 @@
 </nav>
 
 <!--[PILLE]-->
-<!-- Kontakt-Formular: schickt die Nachricht über FormSubmit an polywerk.business@gmail.com – funktioniert ohne E-Mail-Programm -->
+<!-- Kontakt-Formular: schickt die Nachricht über FormSubmit an nicolas@polywerk-websites.de – funktioniert ohne E-Mail-Programm -->
 <dialog class="contact" aria-labelledby="c-title">
   <div class="c-inner" tabindex="-1">
     <button class="demo-x" type="button" data-close aria-label="Schließen">×</button>
@@ -630,7 +630,7 @@
     var demo = document.querySelector('.demo');
     // Rückfall ohne JS-Formular (sehr alte Browser): fertige E-Mail an Polywerk
     var body = 'Hallo Polywerk-Team,\r\n\r\nmir gefällt die Beispiel-Website. Ich interessiere mich für eine eigene Website für mein Café.\r\n\r\nSie erreichen mich unter: \r\n\r\nViele Grüße\r\n';
-    demo.querySelector('.demo-cta').href = 'mailto:polywerk.business@gmail.com?subject=' + encodeURIComponent('Website für mein Café') + '&body=' + encodeURIComponent(body);
+    demo.querySelector('.demo-cta').href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website für mein Café') + '&body=' + encodeURIComponent(body);
     demo.querySelector('.demo-x').addEventListener('click', function () { demo.hidden = true; });
 
     // „Kontakt aufnehmen“ öffnet das Formular; Absenden schickt es über FormSubmit an Polywerk
@@ -667,18 +667,18 @@
       function misslungen(x) {
         clearTimeout(ruhe);
         if (gezeigt) { gezeigt = false; thanks.hidden = true; form.hidden = false; }
-        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach polywerk.business@gmail.com bestätigen.'); }
+        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach nicolas@polywerk-websites.de bestätigen.'); }
         else {
           // Der Formular-Dienst hakt (Fehler, Werbeblocker, kein Netz): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
           fail('Das hat leider nicht geklappt. ');
           var mail = document.createElement('a');
-          mail.href = 'mailto:polywerk.business@gmail.com?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
+          mail.href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
           mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
           err.appendChild(mail);
         }
         send.disabled = false; send.textContent = 'Absenden';
       }
-      fetch('https://formsubmit.co/ajax/polywerk.business@gmail.com', {
+      fetch('https://formsubmit.co/ajax/nicolas@polywerk-websites.de', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true,
         body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim().slice(0, 1500), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
       }).then(function (r) { return r.json(); }).then(function (res) {

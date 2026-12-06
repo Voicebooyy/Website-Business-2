@@ -88,7 +88,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     for (const dir of [fertig.dir, ROOT]) for (const f of alleDateien(dir)) { if (!/\.(html|js|txt|xml|svg|json|htaccess)$/.test(f) && !f.endsWith('.htaccess')) continue; if (f.includes('node_modules') || f.includes(`${path.sep}tests${path.sep}`) || f.includes(`${path.sep}ausgabe${path.sep}`) && dir === ROOT || f.includes('.git' + path.sep)) continue;
       const t = fs.readFileSync(f, 'utf8'); muster.forEach(m => { if (m.test(t)) funde.push(path.relative(ROOT, f) + ' → ' + m); }); }
     chk('Keine Schlüssel, Passwörter oder Tokens im Seitencode (Demo und fertige Seite)', funde.length === 0, funde.join(' | '));
-    chk('Fertige Seite: kein Kontakt-Formular-Dienst, Polywerk-Adresse nur im Fußzeilen-Link', !/formsubmit/i.test(idx) && (idx.match(/polywerk\.business@gmail\.com/g) || []).length === 1 && !/polywerk\.business/.test(lies(fertig.dir, 'impressum.html') + lies(fertig.dir, 'datenschutz.html')));
+    chk('Fertige Seite: kein Kontakt-Formular-Dienst, Polywerk-Adresse nur im Fußzeilen-Link', !/formsubmit/i.test(idx) && (idx.match(/nicolas@polywerk-websites\.de/g) || []).length === 1 && !/polywerk\.business/.test(lies(fertig.dir, 'impressum.html') + lies(fertig.dir, 'datenschutz.html')));
 
     // ================================================================ D. Browser: Fremdanfragen, Cookies, Ladegewicht, Handy, 404, Links
     const url = kunde.webadresse;
@@ -190,7 +190,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', '0176 123456'); await p.fill('[name=nachricht]', 'Hallo');
     await p.waitForTimeout(3200); await p.click('.c-send'); await p.waitForSelector('.c-err a', { timeout: 5000 });
     const href = decodeURIComponent(await p.getAttribute('.c-err a', 'href'));
-    chk('Formular-Dienst fällt aus: Hinweis mit fertiger E-Mail, Eingaben bleiben erhalten', /nicht geklappt/.test(await p.textContent('.c-err')) && href.startsWith('mailto:polywerk.business@gmail.com')
+    chk('Formular-Dienst fällt aus: Hinweis mit fertiger E-Mail, Eingaben bleiben erhalten', /nicht geklappt/.test(await p.textContent('.c-err')) && href.startsWith('mailto:nicolas@polywerk-websites.de')
       && href.includes('Name: Anna') && href.includes('Café: Café Test') && href.includes('0176 123456') && href.includes('Hallo') && (await p.inputValue('[name=cafe]')) === 'Café Test' && !(await p.isVisible('.c-done')), href);
     // Dienst antwortet erst nach 40 s (FormSubmit stellt die Mail sofort zu, antwortet aber oft nach über einer Minute): nach 5 s Danke-Meldung
     // neuere Routen haben Vorrang: nie ohne Attrappe stehen lassen, sonst ginge eine echte Anfrage an FormSubmit

@@ -19,7 +19,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 | 4 | Meta-Titel und -Beschreibung | Aus der Kundendatei gebaut (`titel_zusatz`, `beschreibung`), das Skript warnt außerhalb 15–65 / 70–165 Zeichen. Auch Impressum, Datenschutz, 404 haben Titel/Beschreibung. |
 | 5 | Vorschaubild beim Teilen | `bilder/vorschau.jpg` (1200×630) plus `og:`-Tags mit Größe, Alt-Text, `og:url`, `twitter:card`. Braucht `webadresse` (sonst Warnung im Bau). |
 | 6 | Favicon | `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png`, automatisch aus Name und Farben der Seite. |
-| 7 | sitemap.xml und robots.txt | Nur fertige Seite (mit `webadresse`). Demo/Vorschau sind per `noindex` gesperrt: Dort wirkt keine robots.txt, weil sie in einem Unterordner von github.io liegen. |
+| 7 | sitemap.xml und robots.txt | Nur fertige Seite (mit `webadresse`). Demo/Vorschau sind per `noindex` gesperrt (Demo auf polywerk-websites.de, Vorschauen unter /vorschau/). |
 | 8 | Alt-Texte | Pflichtfelder `bilder.titelbild.alt` und `galerie[].alt`; das Skript warnt bei leer, Dateiname oder zu knapp. Test + axe prüfen jedes `<img>`. |
 | 9 | Bilder komprimieren | Automatisch WebP (Qualität 82/86), Titelbild in 3 Größen, Galerie 4:5 auf 640 px. Warnung ab 200 KB, Test mit Grenze. |
 | 10 | Ladezeit | Gemessen (Handy, „Slow 4G“, CPU 4× langsamer): erste Anzeige 0,5 s, größtes Element 2,2 s, keine Layout-Sprünge, 8 Anfragen, 423 KB. Test hält Budget (≤ 12 Anfragen, ≤ 500 KB, CLS < 0,1). `.htaccess` komprimiert und speichert Bilder/Schriften zwischen, die Seite selbst nicht. Alles inline, keine externen Skripte. |
@@ -54,6 +54,6 @@ node tests/bearbeiten.test.js     # Bearbeiten-Werkzeug wie ein Kunde
 
 ## Bewusst offen / nicht geprüft
 - Safari und echtes iPhone (getestet wurde in Chromium), Scroll-Sperre per Finger-Wischen.
-- Die Live-Adresse der Demo (GitHub Pages) kann in dieser Umgebung nicht abgerufen werden.
+- Die Demo liegt auf https://polywerk-websites.de (GitHub Pages, eigene Domain bei Squarespace). Sie kann in dieser Umgebung nicht abgerufen werden.
 - E-Mails immer in der Wir-Form („wir gestalten“, „bei uns“), weil wir von Polywerk sind. Nie „ich/mein/mir“.
-- Rechtliches wird nicht mehr erwähnt oder abgefragt (Anweisung des Inhabers). E-Mails enden nur mit „Nicolas H.“.
+- Rechtliches über Polywerk/den Inhaber wird nicht erwähnt oder abgefragt (Anweisung des Inhabers). Rechtliches für die Kunden (Impressum/Datenschutz der Café-Seite, Fragebogen Punkt 7) bleibt. E-Mails enden nur mit „Nicolas H.“.

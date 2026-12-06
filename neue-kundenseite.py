@@ -31,7 +31,7 @@ from urllib.parse import quote_plus, urlparse, unquote
 
 HIER = Path(__file__).resolve().parent
 VORLAGE = HIER / "vorlage"
-DEMO_URL = "https://voicebooyy.github.io/Website-Business-2/"
+DEMO_URL = "https://polywerk-websites.de/"
 STANDARD_FARBEN = {
     "bg": "#f6f1e9", "paper": "#fbf7f1", "soft": "#ede4d6", "text": "#2a1d15",
     "muted": "#6b5c50", "line": "#e2d7c9", "akzent": "#4d6647", "akzent_hell": "#e1e6d8",
@@ -531,6 +531,9 @@ def htaccess_text(web):
 # 2) Eigene Fehlerseite statt der grauen Standardseite
 ErrorDocument 404 {pfad}404.html
 
+# Startseite ist index.html, auch wenn noch Dateien einer alten Website (z. B. WordPress, index.php) daliegen
+DirectoryIndex index.html
+
 # 3) Schneller laden: Text-Dateien komprimieren
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/json image/svg+xml
@@ -752,7 +755,7 @@ def baue(c, modus, json_ordner, ausgabe):
         "events_nav": "" if (c.get("events") or {}).get("eintraege") else " hidden",
         "bewertungen_nav": "" if (c.get("bewertungen") or {}).get("eintraege") else " hidden",
         "kontakt_text": t(c.get("kontakt_text", "Fragen, Feiern oder Kuchen vorbestellen? Ruf kurz an oder schreib uns.")),
-        "polywerk_link": ('<a href="mailto:polywerk.business@gmail.com">Website von Polywerk</a>' if c.get("polywerk_hinweis", True) else ""),
+        "polywerk_link": ('<a href="mailto:nicolas@polywerk-websites.de">Website von Polywerk</a>' if c.get("polywerk_hinweis", True) else ""),
         "ust_block": ust, "hoster_satz": hoster_satz,
     }
     ausgabe.mkdir(parents=True, exist_ok=True)
@@ -820,7 +823,7 @@ def selbsttest():
     # Hauptknopf, Icon-Buchstabe, .htaccess-Pfad, Sitemap/Robots
     assert hauptknopf({"hauptknopf": "anrufen"}, "m", "+491")[0] == "tel:+491" and hauptknopf({}, "m", "+491")[2] == "Route planen"
     assert icon_buchstabe("[Café Zum Löwen]") == "C" and icon_buchstabe("ärger") == "Ä"
-    assert "ErrorDocument 404 /cafe/404.html" in htaccess_text("https://x.de/cafe") and "ErrorDocument 404 /404.html" in htaccess_text("")
+    assert "DirectoryIndex index.html" in htaccess_text("") and "ErrorDocument 404 /cafe/404.html" in htaccess_text("https://x.de/cafe") and "ErrorDocument 404 /404.html" in htaccess_text("")
     assert statistik_tag({}) == "" and 'data-domain="x.de"' in statistik_tag({"statistik": {"script": "https://s.de/c.js", "attribute": {"data-domain": "x.de"}}})
     assert pruefe_titelbild_kontrast(HIER / "bilder" / "titelbild-800.webp") >= 3.5, "Demo-Titelbild zu hell hinter der Überschrift"
 
