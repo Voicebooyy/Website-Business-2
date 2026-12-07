@@ -30,7 +30,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 | 15 | Formular-Prüfung | Nur das Kontakt-Fenster der Demo/Vorschau hat ein Formular (fertige Seiten haben keins, nur Telefon/E-Mail): Pflichtfelder, gültige E-Mail oder Telefonnummer, Längenlimit. `bearbeiten.html` prüft alle Eingaben vor dem Speichern. |
 | 16 | Spam-Schutz | Kontakt-Fenster: verstecktes Lockfeld (Bot-Treffer wird still verworfen), Zeitfalle (unter 3 Sekunden abgewiesen), Längenlimit; FormSubmit filtert zusätzlich. Neue Formulare brauchen mindestens dasselbe. |
 | 17 | Besucher-Statistik | **Standardmäßig aus**: Ein Zähl-Dienst braucht ein Konto beim Anbieter, eine Anpassung der Datenschutzerklärung und je nach Dienst eine Einwilligung. Auf Wunsch: in der Kundendatei `statistik: {"script": "https://…", "attribute": {"data-domain": "…"}}` eintragen (nur cookiefreie Dienste wie GoatCounter oder Plausible). Das Skript warnt dann wegen der Datenschutzerklärung. Für die Demo fehlt nur noch ein Konto beim Anbieter und die Skript-Adresse. |
-| 18 | Ein klarer Handlungsaufruf | Ein Hauptknopf im Startbereich und im Menü, derselbe: „Route planen“ (Standard) oder mit `hauptknopf: "anrufen"` „Jetzt anrufen“; `hauptknopf_text` ändert den Text. „Speisekarte“ ist nur der leise zweite Knopf. |
+| 18 | Ein klarer Handlungsaufruf | Ein Hauptknopf im Startbereich und im Menü, derselbe, aber **nie zweimal auf einen Blick**: Der Menü-Knopf (PC) erscheint erst, wenn der Knopf im Startbereich weggescrollt ist (Anweisung des Inhabers, Test prüft es). Text: „Route planen“ (Standard) oder mit `hauptknopf: "anrufen"` „Jetzt anrufen“; `hauptknopf_text` ändert den Text. „Speisekarte“ ist nur der leise zweite Knopf. |
 
 ## Tests (alle müssen „alles ok“ melden)
 ```bash

@@ -81,14 +81,17 @@
   .rail ul::before { background: var(--line); }
   .rail ul::after { background: var(--text); transform-origin: top; transform: scaleY(var(--p)); }
   /* Menüpunkte gleiten beim Laden nacheinander rein */
-  .rail li, .rail-cta { opacity: 0; transform: translateX(-34px); animation: railIn .8s var(--ease) .3s forwards; }
+  .rail li { opacity: 0; transform: translateX(-34px); animation: railIn .8s var(--ease) .3s forwards; }
+  /* Hauptknopf im Menü erst zeigen, wenn der im Startbereich weggescrollt ist: nie zweimal „Route planen“ auf einen Blick */
+  .rail-cta { opacity: 0; visibility: hidden; transform: translateX(-34px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s; }
+  body.bar .rail-cta { opacity: 1; visibility: visible; transform: none; }
   .rail li { position: relative; }
   .rail li:nth-child(2) { animation-delay: .39s; }
   .rail li:nth-child(3) { animation-delay: .48s; }
   .rail li:nth-child(4) { animation-delay: .57s; }
   .rail li:nth-child(5) { animation-delay: .66s; }
   .rail li:nth-child(6) { animation-delay: .75s; }
-  .rail-cta { animation-delay: .7s; margin-top: 24px; }
+  .rail-cta { margin-top: 24px; }
   @keyframes railIn { to { opacity: 1; transform: none; } }
   /* Punkt markiert den Abschnitt, der gerade zu sehen ist */
   .rail li::before { content: ""; position: absolute; left: -32px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--text); transform: scale(0); transition: transform .5s var(--spring); }
@@ -335,7 +338,8 @@
   /* Wer in den Systemeinstellungen „weniger Bewegung“ gewählt hat: nichts bewegt sich */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .rail li, .rail-cta, .hero-img, .sign, .js .panel.show { animation: none; opacity: 1; transform: none; }
+    .rail li, .hero-img, .sign, .js .panel.show { animation: none; opacity: 1; transform: none; }
+    .rail-cta { transition: none; }
     .rail a:not(.btn), .rail li::before, .callbar, .toast, .gallery img { transition: none; }
     .toast.show { animation: none; }
     .gallery figure:hover img { transform: none; }
@@ -615,13 +619,14 @@
     paint();
   })();
 
-  // Handy: Anruf-Leiste erst zeigen, wenn man an den Knöpfen oben vorbeigescrollt ist
+  // Erst nach den Knöpfen oben: Handy zeigt die Anruf-Leiste, PC den Hauptknopf im Menü
   (function () {
     var actions = document.querySelector('.hero .actions');
     if (!('IntersectionObserver' in window)) { document.body.classList.add('bar'); return; }
     new IntersectionObserver(function (en) {
-      document.body.classList.toggle('bar', !en[0].isIntersecting && en[0].boundingClientRect.top < 0);
-    }).observe(actions);
+      // schon sobald die Knöpfe oben angeschnitten sind, nicht erst ganz weg
+      document.body.classList.toggle('bar', en[0].intersectionRatio < 1 && en[0].boundingClientRect.top < innerHeight / 2);
+    }, { threshold: 1 }).observe(actions);
   })();
 
   /*[PILLE]*/

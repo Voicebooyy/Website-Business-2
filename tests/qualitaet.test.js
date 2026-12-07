@@ -113,6 +113,11 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     // EIN klarer Handlungsaufruf
     const cta = await p.evaluate(() => ({ hero: [...document.querySelectorAll('.hero .actions .btn.cream')].map(a => a.textContent.trim() + '|' + a.getAttribute('href')), rail: document.querySelector('.rail-cta').textContent.trim() + '|' + document.querySelector('.rail-cta').getAttribute('href'), zweit: document.querySelector('.hero .actions .btn.ghost').textContent.trim() }));
     chk('Ein klarer Hauptknopf (Route planen), im Menü derselbe, „Speisekarte“ nur zweitrangig', cta.hero.length === 1 && cta.hero[0] === cta.rail && /^Route planen\|https:\/\/maps\.google\.com/.test(cta.rail) && cta.zweit === 'Speisekarte', JSON.stringify(cta));
+    const sichtbar = () => p.evaluate(() => { const r = document.querySelector('.rail-cta'); return getComputedStyle(r).display !== 'none' && getComputedStyle(r).visibility === 'visible'; });
+    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(700); const obenSichtbar = await sichtbar();
+    await p.evaluate(() => document.getElementById('karte').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(700); const untenSichtbar = await sichtbar();
+    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+    chk('Nie zweimal „Route planen“ auf einen Blick (PC: Menü-Knopf erst nach dem Startbereich)', !obenSichtbar && untenSichtbar, `oben ${obenSichtbar}, unten ${untenSichtbar}`);
     const anrufen = baue({ ...kunde, name: 'Testcafé Anrufen', webadresse: `${ORIGIN}/ausgabe/testcafe-anrufen/`, hauptknopf: 'anrufen' }, 'testcafe-anrufen'); gebaut.push(anrufen);
     chk('Hauptknopf „anrufen“ wählt die Nummer', /class="btn cream" href="tel:\+49123\d+">Jetzt anrufen</.test(lies(anrufen.dir, 'index.html')) && /rail-cta" href="tel:/.test(lies(anrufen.dir, 'index.html')));
     // Links: jede interne Adresse antwortet mit 200, jeder Anker existiert
