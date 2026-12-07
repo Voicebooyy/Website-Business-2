@@ -10,6 +10,8 @@
   "titel_zusatz": "[kurz, z. B. Frühstück & Kuchen]",
   "beschreibung": "[1 Satz für Google, z. B. Name in Ort: Frühstück bis 14 Uhr, selbst gebackener Kuchen und guter Kaffee.]",
   "hero_woerter": ["[Wort 1]", "[Wort 2]", "[Wort 3]"],
+  "hero_titel": "[Kurzer Satz, z. B. Frühstück und hausgemachter Kuchen in Musterstadt]",
+  "hero_text": "[Ein Satz darunter, z. B. Seit 2012 in der Musterstraße.]",
   "bilder": {
     "ordner": "fotos",
     "titelbild": {"datei": "[innen.jpg]", "alt": "[Beschreibung des Fotos, z. B. Heller Gastraum mit Holztischen]"},
@@ -26,7 +28,7 @@
   "schliesstage": [],
   "hinweis": null,
   "karte": {
-    "titel": "Unsere Lieblinge",
+    "titel": "Speisekarte",
     "kategorien": [
       {"titel": "[Frühstück]", "zusatz": "[bis 14 Uhr – oder Zeile weglassen]", "gerichte": [
         {"name": "[Gericht]", "preis": "[9,90 €]", "beschreibung": "[Zutaten]", "schild": "[Beliebt – oder Zeile weglassen]"}

@@ -302,7 +302,7 @@ def baue_events(c):
             wann = f"Jeden {wochentag}{zeit}"
         liste += f'{kopf}\n      <div><h3>{t(e["titel"])}</h3><p class="ev-when">{wann}</p>{text}</div>{schild}\n    </li>\n'
     versteckt = "" if eintraege else " hidden"
-    return (f'<section id="events"{versteckt}><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Das ist bei uns los"))}</h2>\n'
+    return (f'<section id="events"{versteckt}><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Veranstaltungen"))}</h2>\n'
             f'  <ul class="events">\n{liste}  </ul>\n</div></section>\n')
 
 
@@ -319,7 +319,7 @@ def baue_bewertungen(c):
     Bei echten Cafés nur Bewertungen eintragen, die wörtlich im Google-Profil stehen."""
     b = c.get("bewertungen") or {}
     eintraege = b.get("eintraege") or []
-    titel = t(b.get("titel", "Das sagen unsere Gäste"))
+    titel = t(b.get("titel", "Bewertungen"))
     if not eintraege:
         return f'<section id="bewertungen" hidden><div class="wrap">\n  <h2 class="head">{titel}</h2>\n</div></section>\n'
     note = f'{float(b["durchschnitt"]):.1f}'.replace(".", ",")
@@ -351,6 +351,14 @@ def baue_jsonld(c, telefon_link, web="", bild=False):
 
 
 # ---------------------------------------------------------------- Prüfungen
+def hero_titel(c):
+    """Große Überschrift: eigener Satz (`hero_titel`) oder die Wörter als ruhige Aufzählung („Frühstück, Kuchen & Kaffee“)."""
+    if c.get("hero_titel"):
+        return t(c["hero_titel"])
+    w = [t(x) for x in c["hero_woerter"]]
+    return w[0] if len(w) == 1 else ", ".join(w[:-1]) + " &amp; " + w[-1]
+
+
 PFLICHT = ["name", "strasse", "plz", "ort", "telefon", "email", "oeffnungszeiten", "karte", "ueber_uns", "hero_woerter"]
 
 
@@ -716,7 +724,7 @@ def baue(c, modus, json_ordner, ausgabe):
         hinweis_html = (f'      <!-- Kurzer Hinweis (Urlaub, Aktion): verschwindet nach dem Datum in data-until von selbst -->\n'
                         f'      <p class="notice"{bis}>{t(hinweis["text"])}</p>\n')
     bewertung = c.get("bewertungslink", "")
-    bewertung_html = (f'      <p><a href="{a(bewertung)}" target="_blank" rel="noopener">Hat’s geschmeckt? Bewerte uns bei Google</a></p>\n'
+    bewertung_html = (f'      <p><a href="{a(bewertung)}" target="_blank" rel="noopener">Bei Google bewerten</a></p>\n'
                       if bewertung else "")
     bild_alt = a(c.get("bilder", {}).get("titelbild", {}).get("alt", f"Innenraum des {name}"))
     og_bild = (f'<meta property="og:image" content="{a(web)}bilder/vorschau.jpg">\n<meta property="og:image:width" content="1200">\n'
@@ -747,8 +755,8 @@ def baue(c, modus, json_ordner, ausgabe):
         "fonts": "../../fonts/" if modus == "vorschau" else "fonts/", "jsonld": baue_jsonld(c, tl, web, info["vorschau"]),
         "name": t(name), "name_rechtsform": t(name + rechtsform), "inhaber": t(c.get("inhaber", "[Inhaber eintragen]")),
         "strasse": t(c["strasse"]), "plz": t(c["plz"]), "ort": t(c["ort"]), "telefon": t(c["telefon"]), "telefon_link": tl, "email": t(c["email"]),
-        "maps_url": maps, "hero_bild": baue_hero_bild(c, info), "hero_h1": "<br>".join(t(w) + "." for w in c["hero_woerter"]),
-        "karte_titel": t(c["karte"].get("titel", "Unsere Lieblinge")), "menu_html": karte_html, "karte_start_js": karte_js,
+        "maps_url": maps, "hero_bild": baue_hero_bild(c, info), "hero_h1": hero_titel(c), "hero_text": (f'    <p class="hero-sub">{t(c["hero_text"])}</p>\n' if c.get("hero_text") else ""),
+        "karte_titel": t(c["karte"].get("titel", "Speisekarte")), "menu_html": karte_html, "karte_start_js": karte_js,
         "galerie_sektion": baue_galerie(c, info), "events_sektion": baue_events(c), "bewertungen_sektion": baue_bewertungen(c), "ueber_aussage": t(c["ueber_uns"]["aussage"]), "ueber_text": t(c["ueber_uns"]["text"]),
         "oeffnungszeilen": baue_oeffnungszeiten(c), "schliesstage": " ".join(c.get("schliesstage", [])),
         "hinweis_block": hinweis_html, "bewertung_block": bewertung_html,

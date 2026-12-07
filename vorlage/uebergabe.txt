@@ -99,7 +99,7 @@ Hochladen danach meist einfacher.
 Ist die Website noch nicht online, geht es auch ohne Internet: bearbeiten.html aus diesem Ordner
 doppelklicken und auf Nachfrage die index.html aus demselben Ordner auswählen.
 
-Das Schild "Geöffnet / Geschlossen" oben auf der Website, die Hinweise und die Events richten
+Die Anzeige "Geöffnet / Geschlossen" oben auf der Website, die Hinweise und die Events richten
 sich jeden Tag von selbst nach Ihren Angaben. Sie müssen dafür nichts tun.
 
 bearbeiten.html liegt mit auf Ihrem Webspace. Das ist ungefährlich: Das Werkzeug kann nichts an

@@ -50,13 +50,15 @@ Titelbild: möglichst hell, ab 1600 px Breite, unten links ruhig (dort steht die
 | Feld | Bedeutung |
 |---|---|
 | `name`, `strasse`, `plz`, `ort`, `telefon`, `email` | Stammdaten, erscheinen überall (Seite, Impressum, Google-Daten). |
-| `hero_woerter` | 2 bis 4 Wörter für die große Überschrift („Frühstück. Kuchen. Kaffee.“). |
+| `hero_woerter` | 2 bis 4 Wörter, worum es im Café geht (für Suchmaschinen; ohne `hero_titel` auch die Überschrift: „Frühstück, Kuchen & Kaffee“). |
+| `hero_titel` | **Empfohlen.** Die große Überschrift als echter, kurzer Satz, z. B. „Frühstück und hausgemachter Kuchen in Musterstadt“ (ohne Punkt, höchstens etwa 50 Zeichen). |
+| `hero_text` | **Optional.** Ein Satz darunter, z. B. seit wann es das Café gibt und was es besonders macht. |
 | `oeffnungszeiten` | Zeilen mit `tage` (Anzeige), `tage_nr` (0 = So … 6 = Sa) und `zeiten` (Format `8:00 – 18:00` oder `Ruhetag`; mit Mittagspause `8:00 – 12:00, 14:00 – 18:00`; nach Mitternacht `17:00 – 1:00`). Das Türschild „Geöffnet/Geschlossen“ richtet sich automatisch danach und rechnet immer mit deutscher Zeit. |
 | `schliesstage`, `hinweis` | Feiertage/Urlaub (`JJJJ-MM-TT`); ein Hinweis verschwindet nach seinem Datum (`bis`) von selbst. |
 | `karte.kategorien` | Teile der Speisekarte mit Gerichten (`name`, `preis`, `beschreibung`, optional `schild`). `karte.start` bestimmt optional, welcher Reiter zu welcher Uhrzeit zuerst offen ist (ohne Angabe startet immer der erste Reiter, so auch die Demo). |
 | `ueber_uns` | `aussage` (ein Satz) und `text`. |
 | `bewertungslink` | Link aus dem Google-Unternehmensprofil, leer lassen = Block entfällt. |
-| `bewertungen` | **Optional.** Block „Das sagen unsere Gäste“ mit `durchschnitt`, `anzahl` und 1 bis 3 `eintraege` (`name`, `sterne` 1–5, `text`, optional `wann`). Dazu optional `bewertungslink_profil` für „Alle Bewertungen auf Google“. **Bei echten Cafés nur Bewertungen eintragen, die wörtlich im Google-Profil stehen**, nichts erfinden. Ohne Bewertungen ist der Bereich samt Menüpunkt unsichtbar; er bleibt leer in der Datei, damit der Kunde ihn später mit `bearbeiten.html` füllen kann. |
+| `bewertungen` | **Optional.** Block „Bewertungen“ mit `durchschnitt`, `anzahl` und 1 bis 3 `eintraege` (`name`, `sterne` 1–5, `text`, optional `wann`). Dazu optional `bewertungslink_profil` für „Alle Bewertungen auf Google“. **Bei echten Cafés nur Bewertungen eintragen, die wörtlich im Google-Profil stehen**, nichts erfinden. Ohne Bewertungen ist der Bereich samt Menüpunkt unsichtbar; er bleibt leer in der Datei, damit der Kunde ihn später mit `bearbeiten.html` füllen kann. |
 | `inhaber`, `rechtsform`, `ust_id`, `hoster` | Für Impressum und Datenschutz (Vorlagen, bitte prüfen lassen). |
 | `webadresse` | Endgültige Adresse der Seite, nötig für die Bildvorschau beim Teilen. |
 | `farben` | Optional: eigene Farben (`bg`, `paper`, `soft`, `text`, `muted`, `line`, `akzent`, `akzent_hell`). Das Skript prüft die Lesbarkeit. |

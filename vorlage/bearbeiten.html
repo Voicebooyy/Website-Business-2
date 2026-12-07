@@ -481,7 +481,7 @@
     // Bewertungen
     var rv = doc.getElementById('bewertungen'), wrap = rv && rv.querySelector('.wrap');
     if (wrap) {
-      var titel = text(wrap.querySelector('h2')) || 'Das sagen unsere Gäste', E = M.reviews.entries, teile = [neu('h2', { 'class': 'head' }, [titel])];
+      var titel = text(wrap.querySelector('h2')) || 'Bewertungen', E = M.reviews.entries, teile = [neu('h2', { 'class': 'head' }, [titel])];
       if (E.length) {
         var note = normSchnitt(M.reviews.avg), anzahl = +clean(M.reviews.count).replace(/\./g, '') || 0;
         teile.push(neu('div', { 'class': 'rating' }, [neu('span', { 'class': 'rating-num' }, [note]),
