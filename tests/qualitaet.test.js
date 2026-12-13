@@ -107,6 +107,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     chk('Ladegewicht: höchstens 12 Anfragen und 500 KB', gewicht.length <= 12 && summe <= 500 * 1024, `${gewicht.length} Anfragen, ${Math.round(summe / 1024)} KB`);
     chk('Einzelne Dateien höchstens 200 KB (Bilder komprimiert)', gewicht.every(x => x[1] <= 200 * 1024 || /index\.html$/.test(x[0])), gewicht.filter(x => x[1] > 200 * 1024).map(x => x[0]).join());
     chk('Keine Layout-Sprünge (CLS unter 0,1)', (await p.evaluate(() => window.__cls)) < 0.1, String(await p.evaluate(() => window.__cls)));
+    chk('Ruhiges Design: ein Radius (keine festen px-Werte), kein Weichzeichner/Glas, keine Hover-Zoom- oder Federn-Effekte', !/border-radius:\s*\d+px/.test(idx) && !/backdrop-filter|blur\(/.test(idx) && !/scale\(1\.0[1-9]|--spring|rotate\(/.test(idx), 'siehe CLAUDE.md „Ruhiges Design“');
     chk('Keine externen Skripte oder Stylesheets', !/<script[^>]+src="https?:/.test(idx) && !/<link[^>]+rel="stylesheet"/.test(idx));
     chk('Alle Bilder haben einen Alt-Text', await p.$$eval('img', a => a.length > 0 && a.every(i => (i.getAttribute('alt') || '').trim().length >= 8)));
     chk('Alle Bilder haben Breite und Höhe (kein Springen beim Laden)', await p.$$eval('img', a => a.every(i => i.getAttribute('width') && i.getAttribute('height'))));

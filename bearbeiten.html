@@ -20,7 +20,7 @@
   :root {
     --bg: #f6f1e9; --card: #fffdf9; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; --edge: #bfb2a2;
     --ok: #3d5a37; --ok-soft: #e3eadb; --bad: #a3361f; --bad-soft: #fbe8e3; --warn: #6e4b00; --warn-soft: #fbefd5;
-    --radius: 16px;
+    --radius: 6px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
@@ -39,11 +39,11 @@
   /* Bereichs-Leiste läuft beim Scrollen oben mit (Hintergrund über die volle Breite, ohne die Seite zu verbreitern) */
   .toc { position: sticky; top: 0; z-index: 9; display: flex; gap: 8px; margin-top: 8px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
   .toc::-webkit-scrollbar { display: none; }
-  .toc a { flex: none; white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .92rem; font-weight: 600; }
+  .toc a { flex: none; white-space: nowrap; padding: 8px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .92rem; font-weight: 600; }
   .toc a:hover { border-color: var(--text); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 20px; }
   .card > .sub { color: var(--muted); margin: 4px 0 16px; font-size: .95rem; max-width: 700px; }
-  .item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 12px; }
+  .item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
   .grid { display: grid; gap: 12px; }
   .g2 { grid-template-columns: 1fr 1fr; }
   .g-dish { grid-template-columns: 2fr 1fr 1.2fr; }
@@ -55,36 +55,36 @@
   .f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .f > span { font-size: .9rem; font-weight: 600; }
   .f > small { font-size: .85rem; color: var(--muted); }
-  input, select, textarea { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--edge); border-radius: 10px; padding: 9px 12px; width: 100%; min-height: 44px; }
+  input, select, textarea { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--edge); border-radius: var(--radius); padding: 9px 12px; width: 100%; min-height: 44px; }
   textarea { resize: none; overflow-y: hidden; line-height: 1.45; }  /* wächst beim Tippen mit (Script: wachsen) */
   input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .is-bad, .days.is-bad span { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
-  .btn { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 20px; min-height: 44px; background: var(--text); color: #fff; cursor: pointer; }
+  .btn { font: inherit; font-weight: 600; border: 0; border-radius: var(--radius); padding: 10px 20px; min-height: 44px; background: var(--text); color: #fff; cursor: pointer; }
   .btn:hover { background: #4a3a2f; }
   .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
   .btn.ghost:hover { background: var(--bg); }
   .btn.small { padding: 7px 16px; min-height: 42px; font-size: .95rem; }
   .btn[disabled] { opacity: .45; cursor: not-allowed; }
   .add { margin-top: 14px; }
-  .icon { font: inherit; font-size: 1rem; line-height: 1; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; }
+  .icon { font: inherit; font-size: 1rem; line-height: 1; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: var(--radius); width: 44px; height: 44px; cursor: pointer; }
   .icon:hover:not([disabled]) { border-color: var(--text); }
   .icon[disabled] { opacity: .35; cursor: default; }
   .icon.del { color: var(--bad); }
   .days { display: flex; flex-wrap: wrap; gap: 6px; }
   .day { position: relative; }
   .day input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .day span { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 44px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--edge); background: #fff; color: var(--muted); font-weight: 600; }
+  .day span { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 44px; padding: 0 10px; border-radius: var(--radius); border: 1.5px solid var(--edge); background: #fff; color: var(--muted); font-weight: 600; }
   .day input:checked + span { background: var(--text); border-color: var(--text); color: #fff; }
   .day input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
   .shows { margin-top: 10px; font-size: .92rem; color: var(--muted); }
   .shows b { color: var(--text); }
-  .box { border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
+  .box { border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
   .box.ok { background: var(--ok-soft); color: var(--ok); }
   .box.warn { background: var(--warn-soft); color: var(--warn); }
   .box.bad { background: var(--bad-soft); color: var(--bad); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .95rem; }
-  .chip .icon { width: 36px; height: 36px; border-radius: 999px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font-size: .95rem; }
+  .chip .icon { width: 36px; height: 36px; border-radius: var(--radius); }
   .chip.past { color: var(--muted); }
   .kind { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 10px; }
   .kind label, .check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
@@ -92,12 +92,12 @@
   .check { margin-top: 12px; font-weight: 400; }
   /* Speisekarte: jede Kategorie klappt auf und zu, zugeklappt nur Name und Anzahl */
   .kat { padding: 0; }
-  .kat > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 16px; border-radius: 11px; cursor: pointer; list-style: none; }
+  .kat > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 16px; border-radius: var(--radius); cursor: pointer; list-style: none; }
   .kat > summary::-webkit-details-marker { display: none; }
   .kat > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); transition: transform .2s; }
   .kat[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
   .kat > summary:hover { background: var(--bg); }
-  .kat[open] > summary { border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--line); }
+  .kat[open] > summary { border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line); }
   .kat-name { font-weight: 600; font-size: 1.05rem; }
   .kat-n { color: var(--muted); font-size: .92rem; }
   .kat-body { padding: 14px; }
@@ -114,7 +114,7 @@
   .bar .state { flex: 1; min-width: 150px; font-size: .92rem; color: var(--muted); }
   .bar .state.dirty { color: var(--warn); font-weight: 600; }
   .foot { margin-top: 28px; font-size: .85rem; color: var(--muted); }
-  dialog { margin: auto; border: 0; border-radius: 20px; padding: 0; color: var(--text); background: var(--card); box-shadow: 0 30px 80px rgba(42, 29, 21, .35); }
+  dialog { margin: auto; border: 0; border-radius: var(--radius); padding: 0; color: var(--text); background: var(--card); box-shadow: 0 8px 24px rgba(42, 29, 21, .14); }
   dialog::backdrop { background: rgba(42, 29, 21, .55); }
   .done { width: min(580px, calc(100vw - 24px)); padding: 28px; }
   .done ol { margin: 14px 0 0 20px; }
