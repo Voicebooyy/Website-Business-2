@@ -1,0 +1,1 @@
+Schriften: Besley (The Besley Project Authors) und Schibsted Grotesk (The Schibsted Grotesk Project Authors), beide unter SIL Open Font License 1.1 (https://openfontlicense.org). Instrument Sans/Serif ebenfalls OFL 1.1 (für ältere Vorschauen).

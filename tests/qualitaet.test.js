@@ -154,7 +154,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
       ctx = await b.newContext(o); p = await ctx.newPage();
       await p.goto(url); await p.waitForTimeout(2000);
       await p.addStyleTag({ content: '.hero h1,.hero .btn,.hero .sign,.demo,.top,.rail,.callbar{visibility:hidden!important}' });
-      const box = await p.$eval('.hero h1', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
+      const box = await p.$eval('.hero h1', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, getComputedStyle(e).color]; });
       const png = (await p.screenshot({ type: 'png' })).toString('base64'), dpr = o.deviceScaleFactor || 1, q = await ctx.newPage();
       const k = await q.evaluate(async ([b64, box, dpr]) => {
         const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
@@ -162,9 +162,11 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
         const L = (r, g2, b2) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g2) + .0722 * f(b2); };
         const x0 = Math.floor(box[0] * dpr), y0 = Math.floor(box[1] * dpr), d = g.getImageData(x0, y0, Math.min(im.width - x0, Math.ceil(box[2] * dpr)), Math.min(im.height - y0, Math.ceil(box[3] * dpr))).data, ls = [];
         for (let i = 0; i < d.length; i += 8) ls.push(L(d[i], d[i + 1], d[i + 2]));
-        ls.sort((a, b2) => a - b2); return (L(246, 241, 233) + .05) / (ls[Math.floor(ls.length * .98)] + .05);
+        // Schriftfarbe gegen jeden Bildpunkt dahinter (helle Schrift auf Foto oder dunkle auf Papier): die schlechtesten 2 % zählen
+        const t = box[4].match(/\d+/g).map(Number), Lt = L(t[0], t[1], t[2]);
+        const ks = ls.map(l => (Math.max(Lt, l) + .05) / (Math.min(Lt, l) + .05)).sort((a, b2) => a - b2); return ks[Math.floor(ks.length * .02)];
       }, [png, box, dpr]);
-      chk(`Kontrast Überschrift auf Titelbild (${n}): hellste 2 % der Pixel mindestens 3:1`, k >= 3, k.toFixed(2));
+      chk(`Kontrast Überschrift im Startbereich (${n}): schlechteste 2 % der Pixel dahinter mindestens 3:1`, k >= 3, k.toFixed(2));
       await ctx.close();
     }
 

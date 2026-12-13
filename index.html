@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Daten für Google (Name, Adresse, Telefon). Die Öffnungszeiten trägt das Script unten aus der Tabelle ein -->
 <script type="application/ld+json" id="ld">
 {"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Muster-Café", "telephone": "+4912345678", "email": "hallo@muster-cafe.example", "address": {"@type": "PostalAddress", "streetAddress": "Musterstraße 12", "postalCode": "12345", "addressLocality": "Musterstadt", "addressCountry": "DE"}, "servesCuisine": "Frühstück, Kuchen, Kaffee", "openingHoursSpecification": [], "url": "https://polywerk-websites.de/", "image": "https://polywerk-websites.de/bilder/vorschau.jpg"}
@@ -37,106 +37,102 @@
   addEventListener('pageshow', function () { scrollTo({ top: 0, behavior: 'instant' }); });
 </script>
 <style>
-  /* Schriften liegen lokal auf dem Server: kein Google-Fonts-Abruf = kein DSGVO-Problem */
-  @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+  /* Schriften liegen lokal auf dem Server: kein Google-Fonts-Abruf = kein DSGVO-Problem.
+     Besley: kräftige Antiqua wie auf alten Café- und Bäckerschildern. Schibsted Grotesk: eine Zeitungsschrift für den Text. */
+  @font-face { font-family: "Besley"; src: url("fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 
-  /* Ordnung: Abstände nur in 4er/8er-Schritten, Schriftgrößen nur .75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem (plus die fließenden Überschriften) */
+  /* Gestaltung „Aushang“: wie die eigene Hauszeitung des Cafés – Kopf mit Datum, Linien statt Kästen, eckig, Spalten mit Trennlinien.
+     Ordnung: Abstände nur in 4er/8er-Schritten, Schriftgrößen nur .75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem (plus die fließenden Überschriften) */
   /* Farben: in der Kundendatei unter „farben“ änderbar */
   :root {
-    --bg: #f6f1e9;       /* Creme */
+    --bg: #f6f1e9;       /* Papier */
     --paper: #fbf7f1;    /* hellere Flächen */
-    --soft: #ede4d6;     /* dunklere Creme für Abschnitte */
-    --text: #2a1d15;     /* Espresso */
+    --soft: #ede4d6;     /* dunkleres Papier */
+    --text: #2a1d15;     /* Druckfarbe */
     --muted: #6b5c50;
     --line: #e2d7c9;
-    --sage: #4d6647;     /* Salbei: offen, Schilder, Akzente */
+    --sage: #4d6647;     /* Akzent: geöffnet, Schilder */
     --sage-soft: #e1e6d8;
-    --serif: "Instrument Serif", Georgia, serif;
-    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --radius: 6px;   /* EIN Radius für Knöpfe, Felder, Bilder, Fenster (einzige Ausnahme: runde Punkte und das Schließen-Kreuz) */
+    --serif: "Besley", Georgia, serif;
+    --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 0;     /* eckig wie gedruckt (einzige Ausnahme: runde Punkte und das Schließen-Kreuz) */
     --shadow: 0 8px 24px rgba(42,29,21,.14);  /* EIN Schatten für alles, was über der Seite schwebt */
-    --gutter: max(24px, calc((100vw - 1152px) / 2));  /* Leiste oben bündig mit dem Inhalt */
     --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; } /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
+  html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; } /* nie seitlich scrollbar (clip statt hidden: die mitlaufende Leiste funktioniert weiter) */
   body { font-family: var(--sans); font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.01em; }
-  h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
-  h1, h2, h3 { text-wrap: balance; }  /* Überschriften gleichmäßig umbrechen */
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
   p, blockquote { text-wrap: pretty; }          /* kein einzelnes Wort allein in der letzten Zeile */
   a { color: inherit; text-underline-offset: 4px; }
-  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   img { display: block; max-width: 100%; }
   ul { list-style: none; }
   button { font: inherit; color: inherit; cursor: pointer; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 120px 0; scroll-margin-top: 72px; }
+  section { padding: 96px 0; scroll-margin-top: 56px; }
   .muted { color: var(--muted); }
-  .head { margin-bottom: 48px; }
+  /* Rubrik-Überschrift: Titel, daneben läuft eine Linie bis zum Rand */
+  .head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 40px; font-size: clamp(2rem, 4vw, 3rem); }
+  .head::after { content: ""; flex: 1; min-width: 32px; border-top: 1px solid var(--text); transform: translateY(-.3em); }
   /* Tastatur: direkt zum Inhalt springen */
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: var(--radius); text-decoration: none; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 12px 16px; text-decoration: none; }
   .skip:focus { top: 12px; }
 
-  /* Leiste oben: Name links, Menü rechts, Hauptknopf erst nach dem Startbereich */
-  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand { font-family: var(--serif); font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
-  .rail { display: flex; align-items: center; }
-  .rail ul { display: flex; gap: 28px; }
-  .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name links da */
-  .rail a:not(.btn) { display: block; padding: 8px 0; font-size: 1rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
-  .rail a:not(.btn):hover, .rail a[aria-current] { color: var(--text); }
-  .rail a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
-  .rail .rail-btn { display: none; }
-  /* schmaler PC: Menü enger, langer Café-Name bricht in zwei Zeilen um statt zu überlappen */
-  .brand { min-width: 0; }
-  .rail { flex: none; }
-  @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: .875rem; } body.bar .rail-cta { margin-left: 24px; } }
-  /* nie zweimal „Route planen“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
-  .rail-cta { max-width: 0; margin-left: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), margin .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
-  .rail-cta { padding-block: 12px; }
-  body.bar .rail-cta { max-width: 260px; margin-left: 32px; padding-inline: 20px; opacity: 1; visibility: visible; }
+  /* Kopf: Datum und Öffnungsstatus, darunter der Name, abgeschlossen mit einer Doppellinie */
+  .top { border-bottom: 3px double var(--text); }
+  .mast-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; min-height: 44px; border-bottom: 1px solid var(--text); font-size: .875rem; }
+  .brand { display: block; padding: 16px 0 12px; font-family: var(--serif); font-weight: 600; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1; letter-spacing: -.02em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; background: var(--text); color: var(--bg); padding: 16px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 500; transition: background-color .2s, color .2s, box-shadow .2s; }
-  .btn:hover { background: #4a3528; }
-  .btn.small { padding: 12px 20px; font-size: .875rem; }
-  .btn.light { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
-  .btn.light:hover { background: var(--soft); }
-  .btn.cream { background: var(--bg); color: var(--text); }
-  .btn.cream:hover { background: #fff; }
-  .btn.ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1.5px rgba(246,241,233,.6); }
-  .btn.ghost:hover { background: rgba(246,241,233,.14); }
-
-  /* Startbereich: Foto, Öffnungsstatus, Überschrift, ein Satz, zwei Knöpfe */
-  .hero { position: relative; display: flex; align-items: flex-end; min-height: max(560px, min(calc(100vh - 72px), 860px)); overflow: hidden; background: #6b4f3c; color: var(--bg); }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  /* Verläufe von unten und von links: Schrift bleibt auf jedem Foto lesbar (Kontrast mind. 3:1, vom Bau-Skript geprüft: pruefe_titelbild_kontrast) */
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(30,20,13,.38) 0%, rgba(30,20,13,0) 62%), linear-gradient(to top, rgba(30,20,13,.84) 0%, rgba(30,20,13,.58) 34%, rgba(30,20,13,.18) 64%, rgba(30,20,13,0) 86%); }
-  .hero-content { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; }
-  .hero h1 { max-width: 17ch; font-size: clamp(3.2rem, 5.8vw, 5.8rem); line-height: .95; letter-spacing: -.02em; text-shadow: 0 1px 24px rgba(30,20,13,.35); }
-  .hero-sub { max-width: 46ch; margin-top: 24px; font-size: 1.25rem; color: rgba(246,241,233,.92); text-shadow: 0 1px 12px rgba(30,20,13,.5); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-
-  /* Öffnungsstatus: schlichte Zeile über der Überschrift, Text setzt das Script aus den Öffnungszeiten */
-  .sign { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; padding: 0 16px; border-radius: var(--radius); background: #2a1d15; color: var(--bg); text-decoration: none; font-size: .875rem; }
+  /* Öffnungsstatus im Kopf: Text und Farbe setzt das Script aus den Öffnungszeiten */
+  .sign { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .sign:hover .s1 { text-decoration: underline; }
   .board { display: inline-flex; align-items: center; gap: 8px; }
-  .board::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c9b9a8; }
-  .sign.open .board::before { background: #8fc79a; }
-  .sign.closed .board::before { background: #e0907f; }
+  .board::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .sign.open .board::before { background: var(--sage); }
+  .sign.closed .board::before { background: #a3261b; }
   .s1 { font-weight: 600; }
   .s2::before { content: "·"; margin-right: 8px; }
   .s2:empty { display: none; }
-  .sign:hover { background: #3a2a20; }
 
-  /* Speisekarte mit Reitern */
-  .tabs { display: none; gap: 4px 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  /* Rubriken-Leiste: läuft beim Scrollen oben mit; der Hauptknopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
+  .rail { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--text); }
+  .rail-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 56px; }
+  .rail ul { display: flex; gap: 32px; }
+  .rail li { flex: none; }
+  .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name im Kopf da */
+  .rail a:not(.btn) { display: block; padding: 12px 0; font-weight: 500; text-decoration: none; }
+  .rail a:not(.btn):hover { text-decoration: underline; }
+  .rail a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .rail-cta { max-width: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
+  body.bar .rail-cta { max-width: 260px; padding-inline: 20px; opacity: 1; visibility: visible; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 0; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; transition: background-color .2s; }
+  .btn:hover { background: #4a3528; }
+  .btn.small { min-height: 44px; padding: 8px 16px; font-size: .875rem; }
+  .btn.light { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .btn.light:hover { background: var(--soft); }
+  /* zweiter Knopf: bewusst leise, nur unterstrichener Text */
+  .btn.ghost { min-height: 48px; padding: 12px 0; background: none; color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .btn.ghost:hover { background: none; text-decoration-thickness: 2px; }
+
+  /* Startbereich: Schlagzeile mit Vorspann links, Foto rechts */
+  .hero { padding: 56px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.02; letter-spacing: -.025em; }
+  .hero-sub { max-width: 36ch; margin-top: 24px; font-size: 1.25rem; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin-top: 40px; }
+  .hero-fig { margin: 0; background: var(--soft); }
+  .hero-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
+
+  /* Speisekarte: Reiter als Wörter, Gerichte mit Pünktchen bis zum Preis wie auf einer gedruckten Karte */
+  .tabs { display: none; flex-wrap: wrap; gap: 0 28px; margin-bottom: 24px; }
   .js .tabs { display: flex; }
-  .tabs button { flex: none; border: 0; min-height: 48px; padding: 12px 0; margin-bottom: -1px; background: transparent; color: var(--muted); font-size: 1rem; font-weight: 500; box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s; }
+  .tabs button { flex: none; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--muted); font-weight: 600; }
   .tabs button:hover { color: var(--text); }
-  .tabs button[aria-selected="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
   .panel + .panel { margin-top: 56px; }
   /* Reiterwechsel: die Höhe des Kartenbereichs gleitet, damit alles darunter (Bilder) nicht springt */
   .panels.anim { overflow: hidden; transition: height .45s var(--ease); }
@@ -147,76 +143,74 @@
   .js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .js .panel.show { animation: up .25s ease-out both; }
   @keyframes up { from { opacity: 0; } }
-  .dishes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
-  .dishes li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .dishes li span { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
-  .dishes li b { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .dishes li small { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; margin-top: 4px; }
-  .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .75rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
+  .dishes { columns: 2; column-gap: 64px; column-rule: 1px solid var(--line); }
+  .dishes li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: baseline; padding: 16px 0; }
+  .dishes li span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+  .dishes li span::after { content: ""; flex: 1; min-width: 24px; border-bottom: 2px dotted var(--line); }
+  .dishes li b { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dishes li small { grid-column: 1 / -1; max-width: 46ch; color: var(--muted); font-size: .875rem; margin-top: 4px; }
+  .tag { display: inline-block; font-family: var(--sans); font-size: .75rem; font-weight: 600; line-height: 1.4; color: var(--sage); border: 1px solid currentColor; padding: 0 6px; }
 
-  /* Bilder: drei Gerichte in einer geraden Reihe */
+  /* Bilder: drei Fotos mit Bildunterschrift wie in der Zeitung */
   .gallery-sec { padding-top: 0; }
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  .gallery .frame { overflow: hidden; border-radius: var(--radius); background: var(--soft); }
+  .gallery .frame { overflow: hidden; background: var(--soft); }
   .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
-  .gallery figcaption { font-size: .875rem; color: var(--muted); margin-top: 12px; }
+  .gallery figcaption { padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
 
-  /* Über uns */
-  .soft { background: var(--soft); }
-  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
-  .story .big { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.01em; }
-  .story .text { color: var(--muted); max-width: 520px; margin-top: 32px; font-size: 1.125rem; }
+  /* Über uns: große Aussage, daneben der Text mit Linie */
+  .about { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+  .about .big { font-family: var(--serif); font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.15; letter-spacing: -.015em; }
+  .about .text { padding-left: 24px; border-left: 1px solid var(--text); font-size: 1.125rem; }
 
-  /* Besuch: drei Spalten mit feiner Linie statt Karten */
-  .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; }
-  .col { border-top: 1px solid var(--text); padding-top: 24px; }
-  .col h3 { font-size: 1.5rem; margin-bottom: 20px; }
+  /* Besuch: drei Spalten mit Trennlinien */
+  .visit { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .col { padding: 0 32px; border-left: 1px solid var(--line); }
+  .col:first-child { padding-left: 0; border-left: 0; }
+  .col h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; }
   .col p + p { margin-top: 16px; }
   .hours { width: 100%; border-collapse: collapse; }
-  .hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
   .hours tr:last-child td { border-bottom: 0; }
   .hours td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hours tr.today td { font-weight: 600; color: var(--sage); }
-  .hours tr.today td:first-child::after { content: "heute"; margin-left: 8px; font-size: .75rem; font-weight: 600; background: var(--sage-soft); border-radius: var(--radius); padding: 2px 8px; vertical-align: 2px; }
-  .notice { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: .875rem; }
-  @media (min-width: 1000px) and (max-width: 1299px) { .visit { grid-template-columns: 1fr 1fr; gap: 48px; } .visit .col:first-child { grid-row: span 2; } }
+  .hours tr.today td { font-weight: 600; }
+  .hours tr.today td:first-child::after { content: "heute"; margin-left: 8px; padding: 0 6px; border: 1px solid currentColor; font-size: .75rem; font-weight: 600; color: var(--sage); vertical-align: 2px; }
+  .notice { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--sage); background: var(--sage-soft); font-size: .875rem; }
 
-  /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar).
-     Kommt direkt nach dem farbigen „Über uns“, braucht deshalb den vollen Abstand oben */
-  .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
-  .rating-num { font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: .9; }
+  /* Bewertungen: Note, dann bis zu drei Stimmen nebeneinander mit Trennlinien (ohne Bewertungen ist der Bereich unsichtbar) */
+  .rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 40px; }
+  .rating-num { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; }
   .rating p { color: var(--muted); font-size: .875rem; }
-  .stars { color: var(--text); letter-spacing: 3px; line-height: 1.2; }
+  .stars { letter-spacing: 2px; line-height: 1.2; }
   .stars .off { color: var(--line); }
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .reviews figure { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--text); }
-  .reviews blockquote { flex: 1; font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; }
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .reviews figure { display: flex; flex-direction: column; gap: 16px; padding: 0 32px; border-left: 1px solid var(--line); }
+  .reviews figure:first-child { padding-left: 0; border-left: 0; }
+  .reviews blockquote { flex: 1; font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; }
   .reviews figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; font-weight: 600; }
   .reviews figcaption span { font-weight: 400; color: var(--muted); }
-  .reviews-more { display: inline-block; margin-top: 24px; padding: 12px 0; font-weight: 600; }
-  @media (max-width: 999px) { .reviews { grid-template-columns: 1fr; gap: 36px; } }
+  .reviews-more { display: inline-block; margin-top: 32px; padding: 12px 0; font-weight: 600; }
 
-  /* Events: Datum links, Titel in der Mitte, Hinweis rechts – als Liste mit feinen Linien (ohne Termine unsichtbar) */
+  /* Termine: Datum links, Titel und Text daneben, Hinweis rechts (ohne Termine unsichtbar) */
   #events { padding-top: 0; }
   .events { border-top: 1px solid var(--text); }
-  .events li { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
-  .ev-date { font-family: var(--serif); line-height: .9; }
-  .ev-date b { display: block; font-weight: 400; font-size: 3.5rem; letter-spacing: -.02em; }
+  .events li { display: grid; grid-template-columns: 120px 1fr auto; gap: 8px 32px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .ev-date { font-family: var(--serif); line-height: 1; }
+  .ev-date b { display: block; font-weight: 500; font-size: clamp(2rem, 3vw, 2.5rem); letter-spacing: -.02em; }
   .ev-date span { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
-  .events h3 { font-size: 2rem; margin-bottom: 8px; }
+  .events h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; }
   .ev-when { color: var(--muted); font-size: .875rem; }
-  .ev-text { margin-top: 8px; max-width: 540px; }
-  .events .tag { margin: 8px 0 0; white-space: nowrap; }
-  @media (max-width: 760px) { .events li { grid-template-columns: 72px 1fr; gap: 8px 20px; padding: 24px 0; } .ev-date b { font-size: 2.5rem; } .events .tag { grid-column: 2; justify-self: start; } }
+  .ev-text { margin-top: 8px; max-width: 60ch; }
+  .events .tag { margin-top: 8px; white-space: nowrap; }
+  .tag { font-style: normal; }
 
-  /* Fußbereich: dunkel und schlicht – Name, Adresse, Rechtliches */
-  footer { background: var(--text); color: var(--bg); padding: 56px 0 48px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; color: #c9b9a8; font-size: .875rem; }
-  .foot-name { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--bg); }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer a:focus-visible, .hero a:focus-visible { outline-color: var(--bg); }
+  /* Fuß: Doppellinie, Name, Adresse, Rechtliches */
+  footer { border-top: 3px double var(--text); padding: 32px 0 48px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 24px; color: var(--muted); font-size: .875rem; }
+  .foot-name { margin-right: 12px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--text); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
-  /* Handy: schwebende Leiste mit Anruf + Route – erscheint, sobald die Knöpfe oben aus dem Bild sind */
+  /* Handy: Leiste unten mit Anruf + Route – erscheint, sobald die Knöpfe oben aus dem Bild sind */
   .callbar { display: none; }
 
   /* Hinweis-Pille „Beispiel-Website von Polywerk“ + Kontakt-Fenster: nur in Demo und Vorschau, nicht auf fertigen Kunden-Seiten */
@@ -255,29 +249,27 @@
   .c-done .btn { margin-top: 24px; }
 
   @media (max-width: 999px) {
-    /* Tablet/Handy: Leiste oben mit Name + „Menü“-Knopf, Liste klappt auf */
-    .top { height: 64px; padding: 0 120px 0 20px; }
-    .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.25rem; }
-    .rail { position: absolute; top: 12px; right: 16px; left: auto; transform: none; display: flex; flex-direction: column; align-items: flex-end; }
-    .rail .rail-btn { display: inline-flex; }
-    .rail li:first-child { display: list-item; }
-    .rail a:not(.btn) { font-size: 1.125rem; }
-    .rail ul { display: none; flex-direction: column; gap: 4px; margin-top: 8px; min-width: 200px; padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    /* Tablet/Handy: Rubriken als Wortreihe zum Wischen statt Aufklapp-Menü; Hauptknopf übernimmt die Leiste unten */
+    .rail-in { padding-right: 0; }
+    .rail ul { gap: 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-right: 24px; }
     .rail-cta { display: none; }
-    .rail.open ul { display: flex; }
-    .rail a[aria-current] { text-decoration: none; }
-    .hero { min-height: max(520px, calc(100svh - 110px)); }
-    footer { padding-bottom: 110px; }
-    .callbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; max-width: 480px; margin-inline: auto; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transform: translateY(calc(100% + 24px)); transition: transform .3s var(--ease); }
-    body.bar .callbar { transform: none; }
-    .callbar a { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; }
-    .callbar a + a { background: var(--paper); color: var(--text); }
+    .hero { padding: 32px 0 72px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
     .about, .visit { grid-template-columns: 1fr; }
     .about { gap: 24px; }
     .visit { gap: 40px; }
+    .col { padding: 0; border-left: 0; }
+    .reviews { grid-template-columns: 1fr; gap: 32px; }
+    .reviews figure { padding: 32px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    .reviews figure:first-child { padding-top: 0; border-top: 0; }
     .col p a { display: block; width: fit-content; padding: 12px 0; }
     .col p a + br { display: none; }
     .foot-links a { padding: 12px 0; }
+    footer { padding-bottom: 112px; }
+    .callbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; max-width: 480px; margin-inline: auto; border: 1px solid var(--text); box-shadow: var(--shadow); transform: translateY(calc(100% + 24px)); transition: transform .3s var(--ease); }
+    body.bar .callbar { transform: none; }
+    .callbar a { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+    .callbar a + a { background: var(--bg); color: var(--text); }
     /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (bleibt beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
     .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; transition: bottom .3s var(--ease), opacity .2s; }
     body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -293,27 +285,26 @@
   @media (max-width: 760px) {
     html { overscroll-behavior-x: none; }
     .demo .demo-label { display: none; }  /* Handy: nur der Knopf, die Pille bleibt klein */
-    section { padding: 88px 0; }
-    .head { margin-bottom: 36px; }
-    .hero-content { padding: 0 24px 36px; }
-    .hero h1 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
-    .hero-sub { font-size: 1rem; margin-top: 16px; }
-    .actions { margin-top: 24px; }
-    .sign { margin-bottom: 16px; }
-    .dishes { grid-template-columns: 1fr; }
-    .dishes li span { font-size: 1.25rem; }
-    /* Reiter und Bilder nebeneinander zum Wischen */
-    .tabs { margin: 0 0 28px; padding: 0; flex-wrap: wrap; overflow: visible; gap: 0 24px; }
+    section { padding: 72px 0; }
+    .head { margin-bottom: 32px; }
+    .hero-sub { font-size: 1.125rem; }
+    .actions { margin-top: 32px; }
+    .dishes { columns: 1; }
+    .tabs { gap: 0 24px; }
+    .about .text { padding-left: 16px; }
+    /* Bilder nebeneinander zum Wischen */
     .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
     .gallery figure { scroll-snap-align: start; }
+    .events li { grid-template-columns: 72px 1fr; gap: 8px 20px; }
+    .events .tag { grid-column: 2; justify-self: start; }
   }
   /* Beim Ausdrucken alles zeigen */
-  @media print { .demo, .toast, .callbar, .rail, .sign { display: none; } }
+  @media print { .demo, .toast, .callbar, .rail { display: none; } }
   /* Wer in den Systemeinstellungen „weniger Bewegung“ gewählt hat: nichts bewegt sich */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .panel.show { animation: none; }
-    .rail-cta, .rail a:not(.btn), .callbar, .toast { transition: none; }
+    .rail-cta, .callbar, .toast { transition: none; }
   }
 </style>
 </head>
@@ -328,31 +319,27 @@
 </aside>
 <div class="toast" role="status" aria-live="polite"></div>
 
-<header class="top">
+<header class="top"><div class="wrap">
+  <!-- Datum und Öffnungsstatus setzt das Script unten (Status aus den Öffnungszeiten) -->
+  <p class="mast-meta"><span id="heute"></span><a class="sign" id="status" href="#besuch"><span class="board"><span class="s1">Öffnungszeiten</span><span class="s2">ansehen</span></span></a></p>
   <a class="brand" href="#start">Muster-Café</a>
-  <nav class="rail" aria-label="Hauptmenü">
-    <button class="rail-btn btn small" type="button" aria-expanded="false">Menü</button>
-    <ul>
-      <li><a href="#start">Start</a></li>
-      <li><a href="#karte">Speisekarte</a></li>
-      <li><a href="#events">Veranstaltungen</a></li>
-      <li><a href="#ueber-uns">Über uns</a></li>
-      <li><a href="#bewertungen">Bewertungen</a></li>
-      <li><a href="#besuch">Öffnungszeiten</a></li>
-    </ul>
-    <a class="btn rail-cta" href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener">Route planen</a>
-  </nav>
-</header>
+</div></header>
+
+<nav class="rail" aria-label="Hauptmenü"><div class="wrap rail-in">
+  <ul>
+    <li><a href="#start">Start</a></li>
+    <li><a href="#karte">Speisekarte</a></li>
+    <li><a href="#events">Termine</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+    <li><a href="#besuch">Öffnungszeiten</a></li>
+  </ul>
+  <a class="btn small rail-cta" href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener">Route planen</a>
+</div></nav>
 
 <main>
-<header class="hero" id="start">
-  <img class="hero-img" src="bilder/titelbild-1200.webp"
-    srcset="bilder/titelbild-800.webp 800w, bilder/titelbild-1200.webp 1200w, bilder/titelbild-1440.webp 1440w"
-    sizes="(min-width: 1000px) calc(100vw - 240px), 100vw" width="1440" height="958"
-    alt="Heller Gastraum mit Holztischen, Pflanzen und Theke" fetchpriority="high">
+<header class="hero" id="start"><div class="wrap hero-grid">
   <div class="hero-content">
-    <!-- Öffnungsstatus: Text und Farbe setzt das Script unten aus den Öffnungszeiten -->
-    <a class="sign" id="status" href="#besuch"><span class="board"><span class="s1">Öffnungszeiten</span><span class="s2">ansehen</span></span></a>
     <h1>Frühstück und hausgemachter Kuchen in Musterstadt</h1>
     <p class="hero-sub">Seit 2012 in der Musterstraße. Frühstück bis 14 Uhr, Kuchen jeden Morgen frisch aus dem Ofen.</p>
     <div class="actions">
@@ -360,7 +347,11 @@
       <a class="btn ghost" href="#karte">Speisekarte</a>
     </div>
   </div>
-</header>
+  <figure class="hero-fig"><img class="hero-img" src="bilder/titelbild-1200.webp"
+    srcset="bilder/titelbild-800.webp 800w, bilder/titelbild-1200.webp 1200w, bilder/titelbild-1440.webp 1440w"
+    sizes="(min-width: 1200px) 680px, (min-width: 1000px) 56vw, 100vw" width="1440" height="958"
+    alt="Heller Gastraum mit Holztischen, Pflanzen und Theke" fetchpriority="high"></figure>
+</div></header>
 
 <section id="karte"><div class="wrap">
   <h2 class="head">Speisekarte</h2>
@@ -433,7 +424,7 @@
 </div></section>
 
 <section id="events"><div class="wrap">
-  <h2 class="head">Veranstaltungen</h2>
+  <h2 class="head">Termine</h2>
   <ul class="events">
     <li data-date="2026-12-06" data-time="10:00 – 14:00">
       <time class="ev-date" datetime="2026-12-06"><b>06</b><span>Dez</span></time>
@@ -457,9 +448,9 @@
   </ul>
 </div></section>
 
-<section id="ueber-uns" class="soft"><div class="wrap about">
-  <h2>Über uns</h2>
-  <div class="story">
+<section id="ueber-uns"><div class="wrap">
+  <h2 class="head">Über uns</h2>
+  <div class="about">
     <p class="big">Wir sind Anna und Jonas. Seit 2012 backen wir jeden Morgen frisch für dich.</p>
     <p class="text">Mehl aus der Mühle im Nachbarort, Obst von Höfen aus der Umgebung, dazu Frühstück bis 14 Uhr und genug Zeit, um in Ruhe anzukommen.</p>
   </div>
@@ -580,6 +571,7 @@
   // Türschild: „Geöffnet · bis 18:00“ bzw. „Geschlossen · morgen ab 8:00“
   (function () {
     var now = berlinNow(), mins = now.getHours() * 60 + now.getMinutes(), today = hoursOn(now);
+    document.getElementById('heute').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var sign = document.getElementById('status'), s1 = sign.querySelector('.s1'), s2 = sign.querySelector('.s2');
     var row = table.querySelector('tr[data-days~="' + now.getDay() + '"]');
     if (row) row.classList.add('today');
@@ -661,23 +653,12 @@
     select(document.getElementById('t-fruehstueck') || tabs[0]);
   })();
 
-  // Seitenmenü: Handy-Aufklappmenü, Scroll-Linie, Markierung des sichtbaren Abschnitts
+  // Rubriken-Leiste: Markierung des sichtbaren Abschnitts
   (function () {
-    var rail = document.querySelector('.rail'), btn = rail.querySelector('.rail-btn'), ul = rail.querySelector('ul');
-    function setOpen(open, refocus) {
-      rail.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', open);
-      if (open) ul.querySelector('a').focus();
-      else if (refocus) btn.focus();
-    }
-    btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open'), true); });
-    document.addEventListener('click', function (e) { if (!rail.contains(e.target)) setOpen(false); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && rail.classList.contains('open')) setOpen(false, true); });
-
+    var ul = document.querySelector('.rail ul');
     var links = {};
     ul.querySelectorAll('a').forEach(function (a) {
       links[a.hash.slice(1)] = a;
-      a.addEventListener('click', function () { setOpen(false); });
     });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
