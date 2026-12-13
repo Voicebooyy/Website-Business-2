@@ -158,7 +158,7 @@
           {
             "name": "Käsekuchen",
             "preis": "4,50 €",
-            "beschreibung": "nach Omas Rezept",
+            "beschreibung": "mit Mürbeteigboden, nach Annas Rezept",
             "schild": "Beliebt"
           },
           {
@@ -175,7 +175,7 @@
           {
             "name": "Zimtschnecke",
             "preis": "3,50 €",
-            "beschreibung": "noch warm aus dem Ofen"
+            "beschreibung": "ab 8 Uhr, solange der Vorrat reicht"
           },
           {
             "name": "Kuchen der Woche",
@@ -247,8 +247,8 @@
     ]
   },
   "ueber_uns": {
-    "aussage": "Wir sind Anna und Jonas. Seit 2012 backen wir jeden Morgen frisch für dich.",
-    "text": "Mehl aus der Mühle im Nachbarort, Obst von Höfen aus der Umgebung, dazu Frühstück bis 14 Uhr und genug Zeit, um in Ruhe anzukommen."
+    "aussage": "Anna backt, Jonas steht an der Maschine. Seit 2012, jeden Morgen ab sechs.",
+    "text": "Das Mehl kommt aus der Mühle im Nachbarort, die Äpfel vom Hof zwei Dörfer weiter. Frühstück gibt es bis 14 Uhr, auch am Wochenende."
   },
   "kontakt_text": "Du kommst mit einer größeren Gruppe, willst feiern oder Kuchen vorbestellen? Ruf kurz an oder schreib uns.",
   "bewertungslink": "https://g.page/r/DEIN-CODE/review",
@@ -263,7 +263,7 @@
         "datum": "2026-12-06",
         "zeit": "10:00 – 14:00",
         "titel": "Adventsbrunch",
-        "text": "Buffet mit selbst gebackenem Stollen, Rührei und Kaffee ohne Ende. Bitte bis zum 4. Dezember anmelden.",
+        "text": "Buffet mit selbst gebackenem Stollen, Rührei und Kaffee zum Nachschenken. Bitte bis zum 4. Dezember anmelden.",
         "schild": "Anmeldung nötig"
       },
       {
@@ -284,7 +284,7 @@
         "datum": "2026-12-31",
         "zeit": "9:00 – 13:00",
         "titel": "Silvester-Frühstück",
-        "text": "Ein letztes Frühstück im alten Jahr, mit einem Glas Sekt zum Anstoßen."
+        "text": "Frühstück bis 13 Uhr, danach haben wir zu. Ein Glas Sekt geht aufs Haus."
       }
     ]
   },
@@ -296,19 +296,19 @@
       {
         "name": "Lena M.",
         "sterne": 5,
-        "text": "Bester Käsekuchen weit und breit! Wir kommen jedes Wochenende zum Frühstück und werden immer total herzlich empfangen.",
+        "text": "Der Käsekuchen ist der beste hier in der Gegend. Samstags am besten vor 10 da sein, danach wird es eng.",
         "wann": "November 2026"
       },
       {
         "name": "Thomas K.",
         "sterne": 5,
-        "text": "Gemütlich, hell und der Cappuccino ist richtig gut. Das große Frühstück reicht locker bis zum Nachmittag.",
+        "text": "Flat White wie in der Stadt, das große Frühstück reicht bis zum Abend. Einziger Minuspunkt: kaum Steckdosen, falls man arbeiten will.",
         "wann": "Oktober 2026"
       },
       {
         "name": "Sabine W.",
         "sterne": 4,
-        "text": "Sehr leckere Kuchen und netter Service. Am Sonntag wird es voll, also lieber vorher anrufen und reservieren.",
+        "text": "Leckerer Kuchen und nette Bedienung. Am Sonntag war es voll, wir haben 20 Minuten auf einen Tisch gewartet.",
         "wann": "Oktober 2026"
       }
     ]
