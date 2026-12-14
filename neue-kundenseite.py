@@ -213,7 +213,7 @@ def baue_hero_bild(c, info):
     w, h = hero[-1]
     return (f'<img class="hero-img" src="bilder/titelbild-{src_w}.webp"\n'
             f'    srcset="{srcset}"\n'
-            f'    sizes="(min-width: 1000px) calc(100vw - 240px), 100vw" width="{w}" height="{h}"\n'
+            f'    sizes="(min-width: 1000px) 100vw, max(100vw, 150vh)" width="{w}" height="{h}"\n'
             f'    alt="{alt}" fetchpriority="high">')
 
 

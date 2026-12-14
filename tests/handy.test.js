@@ -1,4 +1,4 @@
-// Handy-Verhalten der Demo: Kontakt-Pille immer sichtbar (auch beim Scrollen), Hinweis sitzt unten statt mitten im Bild,
+// Handy-Verhalten der Demo: Kontakt-Pille erscheint nach dem Startbereich und bleibt beim Scrollen sichtbar, Hinweis sitzt unten statt mitten im Bild,
 // Kontakt-Blatt sauber (kein Rahmen ums Kreuz), die Seite lässt sich nicht seitlich verschieben, Reiter brechen um.
 // Start im Ordner dieses Repos: node tests/handy.test.js   (braucht Playwright)
 const { chromium, devices } = require('playwright');
@@ -24,10 +24,8 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     await p.clock.setFixedTime(new Date('2026-12-03T10:00:00Z'));
     await p.goto(URL); await p.waitForTimeout(1800);
 
-    // 3) Kontakt-Pille: klein, einzeilig, unten rechts, überdeckt oben keine Knöpfe
-    const pille = await box(p, '.demo');
-    chk(`${name}: Kontakt-Pille ist klein (einzeilig, unter 260 px breit) und liegt unten rechts`, pille.w < 260 && pille.h < 70 && pille.right > o.viewport.width - 20 && pille.bottom > o.viewport.height - 40, JSON.stringify(pille));
-    if (o.viewport.height >= 760) chk(`${name}: Pille überdeckt oben keinen Knopf`, !schneiden(pille, await box(p, '.hero .btn.cream')) && !schneiden(pille, await box(p, '.hero .btn.ghost')));
+    // 3) Kontakt-Pille: im ersten Bildschirm versteckt (nur die Hero-Knöpfe), erst nach dem Startbereich da
+    chk(`${name}: im ersten Bildschirm ist die Kontakt-Pille noch versteckt`, (await p.$eval('.demo', e => getComputedStyle(e).visibility)) === 'hidden');
 
     // 1) Hinweis: ganz unten, nicht auf der Überschrift, Pille macht kurz Platz
     await p.click('.hero .btn.cream'); await p.waitForTimeout(500);
@@ -37,9 +35,10 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     await p.waitForTimeout(4000);
     chk(`${name}: …nach dem Hinweis wieder sichtbar`, (await p.$eval('.demo', e => getComputedStyle(e).opacity)) === '1' && (await p.$eval('.toast', e => getComputedStyle(e).opacity)) === '0');
 
-    // 3) beim Scrollen bleibt die Pille sichtbar und liegt über der Anruf-Leiste
+    // 3) nach dem Startbereich: Pille klein, einzeilig, unten rechts, über der Anruf-Leiste, bleibt beim Scrollen sichtbar
     await p.evaluate(() => scrollTo(0, 1700)); await p.waitForTimeout(800);
     const p2 = await box(p, '.demo'), cb = await box(p, '.callbar');
+    chk(`${name}: Kontakt-Pille erscheint nach dem Startbereich, ist klein (unter 260 px breit) und liegt unten rechts`, (await p.$eval('.demo', e => getComputedStyle(e).visibility)) === 'visible' && p2.w < 260 && p2.h < 70 && p2.right > o.viewport.width - 20, JSON.stringify(p2));
     chk(`${name}: beim Scrollen bleibt die Pille sichtbar, über der Anruf-Leiste (keine Überdeckung)`, p2.bottom > 0 && p2.top < o.viewport.height && !schneiden(p2, cb) && p2.bottom <= cb.top, JSON.stringify({ p2, cb }));
 
     // 2) nie seitlich verschiebbar, Reiter brechen um, Galerie zieht die Seite nicht mit
@@ -51,7 +50,7 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     chk(`${name}: Galerie zieht die Seite nicht mit (overscroll-behavior)`, (await p.$eval('.gallery', e => getComputedStyle(e).overscrollBehaviorX)) === 'contain');
 
     // 4) Kontakt-Blatt
-    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
+    await p.evaluate(() => scrollTo(0, 1700)); await p.waitForTimeout(600);  // Pille ist erst nach dem Startbereich da
     await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]'); await p.waitForTimeout(500);
     const blatt = await box(p, 'dialog.contact');
     chk(`${name}: Kontakt-Blatt liegt komplett im Bild, mit Abstand oben`, blatt.top >= 8 && blatt.top <= 40 && blatt.bottom <= o.viewport.height + 0.5, JSON.stringify(blatt));

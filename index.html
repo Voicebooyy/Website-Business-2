@@ -87,7 +87,7 @@
   .rail { display: flex; align-items: center; }
   .rail ul { display: flex; gap: 28px; }
   .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name links da */
-  .rail a:not(.btn) { display: block; padding: 8px 0; font-size: 1rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
+  .rail a:not(.btn) { display: block; padding: 12px 0; font-size: 1rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
   .rail a:not(.btn):hover, .rail a[aria-current] { color: var(--text); }
   .rail a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
   .rail .rail-btn { display: none; }
@@ -225,7 +225,7 @@
   .demo .demo-label { font-size: .875rem; font-weight: 500; color: var(--text); white-space: nowrap; }
   .demo-cta { padding: 12px 20px; font-size: .875rem; white-space: nowrap; }
   .demo-cta .short { display: none; }
-  .demo-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+  .demo-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
   .demo-x:focus-visible { border-radius: 50%; outline-offset: 0; }  /* Tastatur: runder Rahmen statt Quadrat */
   .demo-x:hover { background: var(--soft); color: var(--text); }
   .demo .demo-x { position: static; flex: none; }
@@ -278,9 +278,10 @@
     .col p a { display: block; width: fit-content; padding: 12px 0; }
     .col p a + br { display: none; }
     .foot-links a { padding: 12px 0; }
-    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (bleibt beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
-    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; transition: bottom .3s var(--ease), opacity .2s; }
-    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (erscheint nach dem Startbereich, bleibt dann beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
+    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; visibility: hidden; transition: bottom .3s var(--ease), opacity .2s, visibility .3s; }
+    /* im ersten Bildschirm nur die Hero-Knöpfe: die Pille kommt erst, wenn sie weggescrollt sind (wie die Anruf-Leiste) */
+    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); visibility: visible; }
     /* Hinweis sitzt genau dort, wo sonst die Pille ist (die Pille blendet sich dafür kurz aus): ganz unten, nie mitten im Bild */
     .toast { bottom: calc(12px + env(safe-area-inset-bottom)); }
     body.bar .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -348,7 +349,7 @@
 <header class="hero" id="start">
   <img class="hero-img" src="bilder/titelbild-1200.webp"
     srcset="bilder/titelbild-800.webp 800w, bilder/titelbild-1200.webp 1200w, bilder/titelbild-1440.webp 1440w"
-    sizes="(min-width: 1000px) calc(100vw - 240px), 100vw" width="1440" height="958"
+    sizes="(min-width: 1000px) 100vw, max(100vw, 150vh)" width="1440" height="958"
     alt="Heller Gastraum mit Holztischen, Pflanzen und Theke" fetchpriority="high">
   <div class="hero-content">
     <!-- Öffnungsstatus: Text und Farbe setzt das Script unten aus den Öffnungszeiten -->
