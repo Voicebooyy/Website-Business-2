@@ -29,16 +29,16 @@
     },
     "galerie": [
       {
-        "alt": "Cappuccino mit Latte-Art in weißer Tasse auf einem Holztisch",
-        "unterschrift": "Der erste Cappuccino des Tages"
+        "alt": "Stück Schokoladenkuchen mit Schokoladencreme und Raspeln auf einem hellen Teller",
+        "unterschrift": "Schokoladenkuchen mit Creme und Raspeln"
       },
       {
-        "alt": "Stück Schokoladentarte mit Gabel auf weißem Teller",
-        "unterschrift": "Schokoladentarte mit Kakao"
+        "alt": "Gedeckter Holztisch im Freien mit Spiegeleiern, Rührei, Brot, Cappuccino und Limonade",
+        "unterschrift": "Frühstück draußen im Garten"
       },
       {
-        "alt": "Avocado-Brot mit pochiertem Ei und Kresse neben einer Tasse Kaffee",
-        "unterschrift": "Avocado-Brot mit pochiertem Ei"
+        "alt": "Hand hält ein Glas Eiskaffee, in das Milch gegossen wird",
+        "unterschrift": "Eiskaffee mit Milch"
       }
     ]
   },
@@ -162,9 +162,9 @@
             "schild": "Beliebt"
           },
           {
-            "name": "Schokoladentarte",
+            "name": "Schokoladenkuchen",
             "preis": "4,80 €",
-            "beschreibung": "mit Sahne"
+            "beschreibung": "mit Schokoladencreme"
           },
           {
             "name": "Carrot Cake",
@@ -230,7 +230,7 @@
           {
             "name": "Eiskaffee",
             "preis": "4,50 €",
-            "beschreibung": "mit Vanilleeis und Sahne"
+            "beschreibung": "mit Eiswürfeln und frischer Milch"
           },
           {
             "name": "Apfelschorle",
