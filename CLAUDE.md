@@ -7,6 +7,7 @@ Gilt für die Demo hier und für **jede** neue Kundenseite. Antworten an den Inh
 - Eine Seite = Vorlage + Kundendatei (JSON) + Skript. Kundendaten und Fotos gehören nur ins **private** Repo `Website-Business`, nie hierher.
 - Ab der Übergabe ist die `index.html` des Kunden die aktuelle Fassung (er ändert selbst mit `bearbeiten.html`). Für spätere Aufträge nie aus der alten Kundendatei neu bauen, sondern von seiner aktuellen `index.html` ausgehen.
 - Auf `main` pushen ist für dieses Repo erlaubt (der Inhaber hat es ausdrücklich erlaubt). Keinen Pull Request anlegen, wenn nicht verlangt.
+- **Alles, was der Inhaber verlangt (Bilder, Abstände, Texte, Design), sofort auf `main` einbauen, testen und pushen, damit es auf der Live-Seite steht.** Keine Entwurfs-Zweige, außer er sagt es ausdrücklich. Danach sagen, dass es live ist.
 
 ## Die 18 Punkte: für jede Website, die wir bauen (vom Inhaber festgelegt)
 Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung und jeder neuen Seite alle Tests laufen lassen** (Befehle unten) und nichts davon aufweichen.
