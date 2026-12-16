@@ -209,7 +209,7 @@
   .demo .demo-label { font-size: .875rem; font-weight: 500; color: var(--text); white-space: nowrap; }
   .demo-cta { padding: 8px 24px; font-size: .875rem; white-space: nowrap; }
   .demo-cta .short { display: none; }
-  .demo-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+  .demo-x { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
   .demo-x:focus-visible { border-radius: 50%; outline-offset: 0; }  /* Tastatur: runder Rahmen statt Quadrat */
   .demo-x:hover { background: var(--soft); color: var(--text); }
   .demo .demo-x { position: static; flex: none; }
@@ -268,9 +268,10 @@
     .callbar a { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
     .callbar a + a { background: var(--bg); color: var(--text); }
     /*[PILLE]*/
-    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (bleibt beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
-    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; transition: bottom .3s var(--ease), opacity .2s; }
-    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (erscheint nach dem Startbereich, bleibt dann beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
+    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; visibility: hidden; transition: bottom .3s var(--ease), opacity .2s, visibility .3s; }
+    /* im ersten Bildschirm nur die Hero-Knöpfe: die Pille kommt erst, wenn sie weggescrollt sind (wie die Anruf-Leiste) */
+    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); visibility: visible; }
     /*[/PILLE]*/
     /*[DEMO]*/
     /* Hinweis sitzt genau dort, wo sonst die Pille ist (die Pille blendet sich dafür kurz aus): ganz unten, nie mitten im Bild */
@@ -282,7 +283,7 @@
     .contact { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--radius) var(--radius) 0 0; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
     .c-inner { padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); }
     .contact h2 { font-size: 2rem; }
-    .contact .demo-x { width: 44px; height: 44px; top: 8px; right: 8px; }
+    .contact .demo-x { width: 48px; height: 48px; top: 8px; right: 8px; }
     /*[/PILLE]*/
   }
   @media (max-width: 760px) {

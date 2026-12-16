@@ -23,9 +23,9 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     chk(n + ': Galerie gleitet statt zu springen', new Set(s).size >= 3 && s[s.length - 1] < a, `${a} → ${s.join(',')}`);
     await p.click('#t-kuchen'); await p.click('#t-kaltgetraenke'); await p.click('#t-fruehstueck'); await p.waitForTimeout(700);
     chk(n + ': schnelles Klicken räumt auf', await p.$eval('.panels', x => x.style.height === '' && !x.classList.contains('anim')));
-    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.click('.demo-cta'); await p.waitForTimeout(400);
+    await p.evaluate(() => scrollTo({ top: 1700, behavior: 'instant' })); await p.waitForTimeout(600); const y0 = await p.evaluate(() => scrollY); await p.click('.demo-cta'); await p.waitForTimeout(400);  // Pille erst nach dem Startbereich
     await p.mouse.move(200, 300); await p.mouse.wheel(0, 800); await p.keyboard.press('PageDown'); await p.waitForTimeout(400);
-    chk(n + ': Seite hinter Kontakt-Fenster gesperrt', await p.evaluate(() => scrollY) === 0);
+    chk(n + ': Seite hinter Kontakt-Fenster gesperrt', await p.evaluate(() => scrollY) === y0);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await p.mouse.wheel(0, 800); await p.waitForTimeout(400);
     chk(n + ': nach Schließen wieder scrollbar', await p.evaluate(() => scrollY) > 0);
