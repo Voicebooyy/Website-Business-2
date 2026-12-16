@@ -213,7 +213,7 @@ def baue_hero_bild(c, info):
     w, h = hero[-1]
     return (f'<img class="hero-img" src="bilder/titelbild-{src_w}.webp"\n'
             f'    srcset="{srcset}"\n'
-            f'    sizes="(min-width: 1200px) 680px, (min-width: 1000px) 56vw, 100vw" width="{w}" height="{h}"\n'
+            f'    sizes="(min-width: 1000px) 100vw, max(100vw, 150vh)" width="{w}" height="{h}"\n'
             f'    alt="{alt}" fetchpriority="high">')
 
 
@@ -302,7 +302,7 @@ def baue_events(c):
             wann = f"Jeden {wochentag}{zeit}"
         liste += f'{kopf}\n      <div><h3>{t(e["titel"])}</h3><p class="ev-when">{wann}</p>{text}</div>{schild}\n    </li>\n'
     versteckt = "" if eintraege else " hidden"
-    return (f'<section id="events"{versteckt}><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Termine"))}</h2>\n'
+    return (f'<section id="events"{versteckt}><div class="wrap">\n  <h2 class="head">{t(ev.get("titel", "Veranstaltungen"))}</h2>\n'
             f'  <ul class="events">\n{liste}  </ul>\n</div></section>\n')
 
 
@@ -630,8 +630,32 @@ def pruefe_links(ordner, seiten):
     return fehler
 
 
+def pruefe_titelbild_kontrast(pfad):
+    """Näherung: Wie gut ist die helle Überschrift auf dem Titelbild lesbar? Legt dieselben Abdunklungs-Verläufe über das Foto,
+    die die Seite per CSS zeichnet, und misst den Kontrast der hellen Schrift zu den hellsten 2 % der Pixel im Textbereich.
+    Gibt das Kontrastverhältnis zurück (nötig für große Schrift: 3)."""
+    from PIL import Image
+    im = Image.open(pfad).convert("RGB")
+    im.thumbnail((160, 160))
+    w, h = im.size
+    px = im.load()
+    werte = []
+    for y in range(int(h * 0.25), int(h * 0.92)):
+        von_unten = 1 - y / h
+        a_unten = (0.84 + (0.58 - 0.84) * von_unten / 0.34 if von_unten < 0.34 else 0.58 + (0.18 - 0.58) * (von_unten - 0.34) / 0.30 if von_unten < 0.64
+                   else 0.18 * (1 - (von_unten - 0.64) / 0.22) if von_unten < 0.86 else 0.0)
+        for x in range(int(w * 0.05), int(w * 0.70)):
+            a_links = 0.38 * (1 - (x / w) / 0.62) if x / w < 0.62 else 0.0
+            alpha = 1 - (1 - a_unten) * (1 - a_links)
+            r, g, b = px[x, y]
+            werte.append(luminanz("#%02x%02x%02x" % tuple(round(k * (1 - alpha) + d * alpha) for k, d in zip((r, g, b), (30, 20, 13)))))
+    werte.sort()
+    hell = werte[min(len(werte) - 1, int(len(werte) * 0.98))]
+    return (luminanz("#f6f1e9") + 0.05) / (hell + 0.05)
+
+
 def pruefe_bilder(c, ziel, meldungen):
-    """Alt-Texte und Dateigrößen der Fotos."""
+    """Alt-Texte, Dateigrößen und Lesbarkeit der Überschrift auf dem Titelbild."""
     b = c.get("bilder", {})
     beschreibungen = [("Titelbild", b.get("titelbild", {}).get("alt"))] + [(f"Galerie-Foto {i}", g.get("alt")) for i, g in enumerate(b.get("galerie", [])[:3], 1)]
     for name, alt in beschreibungen:
@@ -643,6 +667,11 @@ def pruefe_bilder(c, ziel, meldungen):
     for datei in sorted(list(ziel.glob("*.webp")) + list(ziel.glob("*.jpg"))):
         if datei.stat().st_size > 200 * 1024:
             meldungen.append(f"{datei.name} ist {datei.stat().st_size // 1024} KB groß (über 200 KB) – die Seite lädt dadurch langsamer. Kleineres oder weniger detailreiches Foto wählen.")
+    titel = sorted(ziel.glob("titelbild-*.webp"), key=lambda p: int(re.search(r"(\d+)", p.stem).group(1)))
+    if titel:
+        k = pruefe_titelbild_kontrast(titel[0])
+        if k < 3.5:  # Näherung rechnet mit Sicherheitsabstand: die echte Seite braucht mindestens 3:1
+            meldungen.append(f"Titelbild: hinter der Überschrift stellenweise zu hell (Kontrast ca. {k:.1f}:1, nötig 3:1, geprüft ab 3,5). Ein dunkleres Foto oder einen anderen Ausschnitt wählen.")
 
 
 def pruefe_seo_texte(seitentitel, beschreibung, meldungen):
@@ -804,6 +833,7 @@ def selbsttest():
     assert icon_buchstabe("[Café Zum Löwen]") == "C" and icon_buchstabe("ärger") == "Ä"
     assert "DirectoryIndex index.html" in htaccess_text("") and "ErrorDocument 404 /cafe/404.html" in htaccess_text("https://x.de/cafe") and "ErrorDocument 404 /404.html" in htaccess_text("")
     assert statistik_tag({}) == "" and 'data-domain="x.de"' in statistik_tag({"statistik": {"script": "https://s.de/c.js", "attribute": {"data-domain": "x.de"}}})
+    assert pruefe_titelbild_kontrast(HIER / "bilder" / "titelbild-800.webp") >= 3.5, "Demo-Titelbild zu hell hinter der Überschrift"
 
 
 def main():

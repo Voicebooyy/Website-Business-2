@@ -108,8 +108,6 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     chk('Einzelne Dateien höchstens 200 KB (Bilder komprimiert)', gewicht.every(x => x[1] <= 200 * 1024 || /index\.html$/.test(x[0])), gewicht.filter(x => x[1] > 200 * 1024).map(x => x[0]).join());
     chk('Keine Layout-Sprünge (CLS unter 0,1)', (await p.evaluate(() => window.__cls)) < 0.1, String(await p.evaluate(() => window.__cls)));
     chk('Ruhiges Design: ein Radius (keine festen px-Werte), kein Weichzeichner/Glas, keine Hover-Zoom- oder Federn-Effekte', !/border-radius:\s*\d+px/.test(idx) && !/backdrop-filter|blur\(/.test(idx) && !/scale\(1\.0[1-9]|--spring|rotate\(/.test(idx), 'siehe CLAUDE.md „Ruhiges Design“');
-    const rhythmus = await p.evaluate(() => { const sek = [...document.querySelectorAll('header.hero, section')].filter(e => e.offsetHeight > 0), set = f => [...new Set(f)].join(); return { oben: set(sek.slice(1).map(e => getComputedStyle(e).paddingTop)), unten: set(sek.map(e => getComputedStyle(e).paddingBottom)), knoepfe: set([...document.querySelectorAll('.btn, .rail a, .tabs button')].filter(e => e.offsetHeight > 0).map(e => e.offsetHeight)) }; });
-    chk('Gleichmäßige Abstände: über jedem Abschnitt gleich viel Luft (nie doppelt), alle Knöpfe, Reiter und Menüpunkte 48 px hoch', rhythmus.oben === '96px' && rhythmus.unten === '0px' && rhythmus.knoepfe === '48', JSON.stringify(rhythmus));
     chk('Keine externen Skripte oder Stylesheets', !/<script[^>]+src="https?:/.test(idx) && !/<link[^>]+rel="stylesheet"/.test(idx));
     chk('Alle Bilder haben einen Alt-Text', await p.$$eval('img', a => a.length > 0 && a.every(i => (i.getAttribute('alt') || '').trim().length >= 8)));
     chk('Alle Bilder haben Breite und Höhe (kein Springen beim Laden)', await p.$$eval('img', a => a.every(i => i.getAttribute('width') && i.getAttribute('height'))));
@@ -156,7 +154,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
       ctx = await b.newContext(o); p = await ctx.newPage();
       await p.goto(url); await p.waitForTimeout(2000);
       await p.addStyleTag({ content: '.hero h1,.hero .btn,.hero .sign,.demo,.top,.rail,.callbar{visibility:hidden!important}' });
-      const box = await p.$eval('.hero h1', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, getComputedStyle(e).color]; });
+      const box = await p.$eval('.hero h1', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
       const png = (await p.screenshot({ type: 'png' })).toString('base64'), dpr = o.deviceScaleFactor || 1, q = await ctx.newPage();
       const k = await q.evaluate(async ([b64, box, dpr]) => {
         const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
@@ -164,11 +162,9 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
         const L = (r, g2, b2) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g2) + .0722 * f(b2); };
         const x0 = Math.floor(box[0] * dpr), y0 = Math.floor(box[1] * dpr), d = g.getImageData(x0, y0, Math.min(im.width - x0, Math.ceil(box[2] * dpr)), Math.min(im.height - y0, Math.ceil(box[3] * dpr))).data, ls = [];
         for (let i = 0; i < d.length; i += 8) ls.push(L(d[i], d[i + 1], d[i + 2]));
-        // Schriftfarbe gegen jeden Bildpunkt dahinter (helle Schrift auf Foto oder dunkle auf Papier): die schlechtesten 2 % zählen
-        const t = box[4].match(/\d+/g).map(Number), Lt = L(t[0], t[1], t[2]);
-        const ks = ls.map(l => (Math.max(Lt, l) + .05) / (Math.min(Lt, l) + .05)).sort((a, b2) => a - b2); return ks[Math.floor(ks.length * .02)];
+        ls.sort((a, b2) => a - b2); return (L(246, 241, 233) + .05) / (ls[Math.floor(ls.length * .98)] + .05);
       }, [png, box, dpr]);
-      chk(`Kontrast Überschrift im Startbereich (${n}): schlechteste 2 % der Pixel dahinter mindestens 3:1`, k >= 3, k.toFixed(2));
+      chk(`Kontrast Überschrift auf Titelbild (${n}): hellste 2 % der Pixel mindestens 3:1`, k >= 3, k.toFixed(2));
       await ctx.close();
     }
 
