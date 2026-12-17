@@ -16,9 +16,9 @@
     "ordner": "fotos",
     "titelbild": {"datei": "[innen.jpg]", "alt": "[Beschreibung des Fotos, z. B. Heller Gastraum mit Holztischen]"},
     "galerie": [
-      {"datei": "[foto1.jpg]", "alt": "[Beschreibung]", "unterschrift": "[kurze Bildzeile]"},
-      {"datei": "[foto2.jpg]", "alt": "[Beschreibung]", "unterschrift": "[kurze Bildzeile]"},
-      {"datei": "[foto3.jpg]", "alt": "[Beschreibung]", "unterschrift": "[kurze Bildzeile]"}
+      {"datei": "[foto1.jpg]", "alt": "[Beschreibung]"},
+      {"datei": "[foto2.jpg]", "alt": "[Beschreibung]"},
+      {"datei": "[foto3.jpg]", "alt": "[Beschreibung]"}
     ]
   },
   "oeffnungszeiten": [

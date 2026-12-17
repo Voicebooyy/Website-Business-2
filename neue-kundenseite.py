@@ -222,7 +222,7 @@ def baue_galerie(c, info):
     figuren = ""
     for i, ((w, h), g) in enumerate(zip(info["galerie"], bilder), start=1):
         figuren += (f'  <figure><div class="frame"><img src="bilder/galerie-{i}.webp" width="{w}" height="{h}" '
-                    f'alt="{a(g.get("alt", ""))}" loading="lazy"></div><figcaption>{t(g.get("unterschrift", ""))}</figcaption></figure>\n')
+                    f'alt="{a(g.get("alt", ""))}" loading="lazy"></div></figure>\n')
     if not figuren:
         return ""
     return ('<section class="gallery-sec"><div class="wrap gallery" role="region" aria-label="Bilder aus dem Café" tabindex="0">\n'
