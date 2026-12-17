@@ -1,4 +1,4 @@
-// Prüft Verhalten der Demo: Start oben beim Neuladen, Reiter starten bei Frühstück, Galerie gleitet beim Reiterwechsel,
+// Prüft Verhalten der Demo: Start oben beim Neuladen, Speisekarte, Reiterwechsel ohne Ruckeln,
 // Seite hinter dem Kontakt-Fenster ist gesperrt. Start: node tests/verhalten.test.js   (braucht Playwright)
 const { chromium, devices } = require('playwright');
 const U = 'file://' + require('path').join(__dirname, '../index.html');
@@ -18,11 +18,11 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     chk(n + ': Aufruf mit #besuch startet oben', await p.evaluate(() => scrollY) === 0);
     await p.evaluate(() => document.querySelector('.tabs').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
     const top = () => p.evaluate(() => Math.round(document.querySelector('.gallery-sec').getBoundingClientRect().top + scrollY));
-    const a = await top(); await p.click('#t-kuchen');
-    const s = []; for (let i = 0; i < 7; i++) { s.push(await top()); await p.waitForTimeout(90); }
-    chk(n + ': Galerie gleitet statt zu springen', new Set(s).size >= 3 && s[s.length - 1] < a, `${a} → ${s.join(',')}`);
-    await p.click('#t-kuchen'); await p.click('#t-getraenke'); await p.click('#t-essen'); await p.waitForTimeout(700);
-    chk(n + ': schnelles Klicken räumt auf', await p.$eval('.panels', x => x.style.height === '' && !x.classList.contains('anim')));
+    await p.click('#t-kuchen');
+    const s = []; for (let i = 0; i < 8; i++) { s.push(await top()); await p.waitForTimeout(90); }
+    chk(n + ': Reiterwechsel ohne Gleiten: die Bilder springen einmal und bleiben dann ruhig stehen (kein Hin und Her beim Scrollen)', new Set(s.slice(1)).size === 1, s.join(','));
+    await p.click('#t-getraenke'); await p.click('#t-essen'); await p.waitForTimeout(400);
+    chk(n + ': schnelles Klicken hinterlässt keine feste Höhe', await p.$eval('.panels', x => x.style.height === '' && !x.classList.contains('anim')));
     await p.evaluate(() => scrollTo({ top: 1700, behavior: 'instant' })); await p.waitForTimeout(600); const y0 = await p.evaluate(() => scrollY); await p.click('.demo-cta'); await p.waitForTimeout(400);  // Pille erst nach dem Startbereich
     await p.mouse.move(200, 300); await p.mouse.wheel(0, 800); await p.keyboard.press('PageDown'); await p.waitForTimeout(400);
     chk(n + ': Seite hinter Kontakt-Fenster gesperrt', await p.evaluate(() => scrollY) === y0);

@@ -137,8 +137,6 @@
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
   #karte .head { display: block; text-align: center; text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.25rem); padding-bottom: 24px; border-bottom: 1px solid var(--text); margin-bottom: 48px; }
-  /* Reiterwechsel: die Höhe des Kartenbereichs gleitet, damit alles darunter (Bilder) nicht springt */
-  .panels.anim { overflow: hidden; transition: height .45s var(--ease); }
   .panel + .panel { margin-top: 48px; }
   .js .panel + .panel { margin-top: 0; }
   .js .panel.show { animation: up .25s ease-out both; }
@@ -329,7 +327,7 @@
     .sign { margin-bottom: 16px; }
     .dishes { columns: 1; }
     /* Bilder nebeneinander zum Wischen */
-    .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
     .gallery figure { scroll-snap-align: start; }
   }
   /* Beim Ausdrucken alles zeigen */
@@ -673,10 +671,8 @@
   // ===== Speisekarte: Reiter (Pfeiltasten wechseln); welcher Reiter zuerst offen ist, steht bei „select“ unten =====
   (function () {
     var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
-    var box = document.querySelector('.panels'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function select(tab, focus, glide) {
-      var from = box.offsetHeight;
-      box.style.height = '';
+    // Der Wechsel passiert sofort (kein Gleiten der Höhe): so ruckelt nichts, wenn man beim Wechsel schon weiterscrollt
+    function select(tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
         t.setAttribute('aria-selected', on);
@@ -685,21 +681,12 @@
         panel.classList.toggle('show', on);
       });
       if (focus) tab.focus();
-      var to = box.offsetHeight;
-      if (glide && !still && from !== to) {
-        box.classList.add('anim');
-        box.style.height = from + 'px';
-        box.offsetHeight; // Startwert festschreiben, dann zum neuen Wert gleiten
-        box.style.height = to + 'px';
-        clearTimeout(box.timer);
-        box.timer = setTimeout(function () { box.style.height = ''; box.classList.remove('anim'); }, 500);
-      }
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t, false, true); });
+      t.addEventListener('click', function () { select(t, false); });
       t.addEventListener('keydown', function (e) {
         var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true, true); }
+        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
       });
     });
     var now = berlinNow();
