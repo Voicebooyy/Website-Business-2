@@ -35,7 +35,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 
 ## Ruhiges Design (gegen „KI-Look“, Anweisung des Inhabers nach Prüfung mit der Vibe-Coded-Checkliste)
 - **Ein Radius** (`--radius`, 6 px) für Knöpfe, Felder, Bilder, Fenster; nur Punkte und das Schließen-Kreuz sind rund. **Ein Schatten** (`--shadow`) für alles Schwebende.
-- **Abstände nur im 4er/8er-Raster**, Schriftgrößen nur aus der Leiter (.75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem plus die fließenden Überschriften). Zwei Schriften (Instrument Serif für Überschriften, Instrument Sans für Text).
+- **Abstände nur im 4er/8er-Raster**, Schriftgrößen nur aus der Leiter (.75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem plus die fließenden Überschriften). Zwei Schriften (Alegreya für Überschriften, Alegreya Sans für Text, beide lokal in `fonts/`, Lizenz in `fonts/LIZENZ.txt`).
 - **Keine** Glas-/Weichzeichner-Leisten (`backdrop-filter`), keine halbtransparenten Kopfzeilen, keine Hover-Zoom-/Wipp-/Feder-Effekte, keine Lila-Verläufe, Funkel- oder Emoji-Symbole, keine Floskel-Überschriften („Unsere Lieblinge“). Bewegung nur, wo sie etwas erklärt (Knopf im Menü, Anruf-Leiste, Hinweis).
 - Überschrift = ein konkreter Satz (`hero_titel`), nicht drei Schlagwörter. Keine toten Knöpfe: Alles Klickbare reagiert (in der Demo mit einem erklärenden Hinweis).
 - Der Test `qualitaet.test.js` prüft Radius, Weichzeichner und Effekte.

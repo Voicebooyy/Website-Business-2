@@ -9,17 +9,18 @@
 <meta name="theme-color" content="{{farbe_bg}}">
 {{favicon_links}}<style>
   /* Eigene Fehlerseite: erscheint, wenn jemand eine Adresse eintippt, die es nicht gibt. Steht ohne die Hauptseite auf eigenen Beinen. */
-  @font-face { font-family: "Instrument Sans"; src: url("{{fonts}}instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("{{fonts}}instrument-serif.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Alegreya"; src: url("{{fonts}}alegreya.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url("{{fonts}}alegreya-sans-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url("{{fonts}}alegreya-sans-700.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
   :root { --bg: {{farbe_bg}}; --text: {{farbe_text}}; --muted: {{farbe_muted}}; --line: {{farbe_line}}; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { min-height: 100vh; display: flex; flex-direction: column; font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; display: flex; flex-direction: column; font-family: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.125rem; line-height: 1.6; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-underline-offset: 4px; }
   a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
-  .brand { display: inline-block; padding: 28px 24px; font-family: "Instrument Serif", Georgia, serif; font-size: 1.45rem; line-height: 1.05; text-decoration: none; }
+  .brand { display: inline-block; padding: 28px 24px; font-family: "Alegreya", Georgia, serif; font-size: 1.45rem; line-height: 1.05; text-decoration: none; }
   main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 8vh 24px 96px; }
   .eyebrow { color: var(--muted); font-size: .95rem; font-weight: 600; }
-  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(3rem, 11vw, 6.5rem); line-height: .95; letter-spacing: -.01em; margin: 12px 0 24px; }
+  h1 { font-family: "Alegreya", Georgia, serif; font-weight: 500; font-size: clamp(3rem, 11vw, 6.5rem); line-height: .95; letter-spacing: -.01em; margin: 12px 0 24px; }
   p + p { margin-top: 14px; }
   .lead { max-width: 520px; color: var(--muted); }
   .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 12px 28px; border-radius: 6px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; }

@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Daten für Google (Name, Adresse, Telefon). Die Öffnungszeiten trägt das Script unten aus der Tabelle ein -->
 <script type="application/ld+json" id="ld">
 {"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Muster-Café", "telephone": "+4912345678", "email": "hallo@muster-cafe.example", "address": {"@type": "PostalAddress", "streetAddress": "Musterstraße 12", "postalCode": "12345", "addressLocality": "Musterstadt", "addressCountry": "DE"}, "servesCuisine": "Frühstück, Kuchen, Kaffee", "openingHoursSpecification": [], "url": "https://polywerk-websites.de/", "image": "https://polywerk-websites.de/bilder/vorschau.jpg"}
@@ -38,9 +38,9 @@
 </script>
 <style>
   /* Schriften liegen lokal auf dem Server: kein Google-Fonts-Abruf = kein DSGVO-Problem */
-  @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Alegreya"; src: url("fonts/alegreya.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-700.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 
   /* Ordnung: Abstände nur in 4er/8er-Schritten, Schriftgrößen nur .75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem (plus die fließenden Überschriften) */
   /* Farben: in der Kundendatei unter „farben“ änderbar */
@@ -53,8 +53,8 @@
     --line: #e2d7c9;
     --sage: #4d6647;     /* Salbei: offen, Schilder, Akzente */
     --sage-soft: #e1e6d8;
-    --serif: "Instrument Serif", Georgia, serif;
-    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Alegreya", Georgia, serif;
+    --sans: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --radius: 6px;   /* EIN Radius für Knöpfe, Felder, Bilder, Fenster (einzige Ausnahme: runde Punkte und das Schließen-Kreuz) */
     --shadow: 0 8px 24px rgba(42,29,21,.14);  /* EIN Schatten für alles, was über der Seite schwebt */
     --gutter: max(24px, calc((100vw - 1152px) / 2));  /* Leiste oben bündig mit dem Inhalt */
@@ -63,8 +63,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; } /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
-  body { font-family: var(--sans); font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.01em; }
+  body { font-family: var(--sans); font-size: 1.125rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; letter-spacing: 0; }
   h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
   h1, h2, h3 { text-wrap: balance; }  /* Überschriften gleichmäßig umbrechen */
   p, blockquote { text-wrap: pretty; }          /* kein einzelnes Wort allein in der letzten Zeile */
@@ -87,7 +87,7 @@
   .rail { display: flex; align-items: center; }
   .rail ul { display: flex; gap: 28px; }
   .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name links da */
-  .rail a:not(.btn) { display: block; padding: 12px 0; font-size: 1rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
+  .rail a:not(.btn) { display: block; padding: 12px 0; font-size: 1.125rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
   .rail a:not(.btn):hover, .rail a[aria-current] { color: var(--text); }
   .rail a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
   .rail .rail-btn { display: none; }
@@ -95,7 +95,7 @@
   .brand { min-width: 0; }
   .rail { flex: none; }
   @media (min-width: 1000px) { .rail { flex: 1; justify-content: space-between; margin-left: 40px; } }  /* Hauptlink links neben dem Namen, Menü rechts */
-  @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: .875rem; } }
+  @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: 1rem; } }
   /* nie zweimal „Route planen“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
   .rail-cta { max-width: 0; margin-left: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), margin .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
   .btn.rail-cta { order: -1; min-height: 0; padding-block: 4px; border-radius: 0; background: none; color: var(--text); font-weight: 600; border-bottom: 2px solid var(--sage); }
@@ -105,7 +105,7 @@
 
   .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; background: var(--text); color: var(--bg); padding: 16px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 500; transition: background-color .2s, color .2s, box-shadow .2s; }
   .btn:hover { background: #4a3528; }
-  .btn.small { padding: 12px 20px; font-size: .875rem; }
+  .btn.small { padding: 12px 20px; font-size: 1rem; }
   .btn.light { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
   .btn.light:hover { background: var(--soft); }
   .btn.cream { background: var(--bg); color: var(--text); }
@@ -124,7 +124,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 
   /* Öffnungsstatus: schlichte Zeile über der Überschrift, Text setzt das Script aus den Öffnungszeiten */
-  .sign { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; padding: 0 16px; border-radius: var(--radius); background: #2a1d15; color: var(--bg); text-decoration: none; font-size: .875rem; }
+  .sign { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; padding: 0 16px; border-radius: var(--radius); background: #2a1d15; color: var(--bg); text-decoration: none; font-size: 1rem; }
   .board { display: inline-flex; align-items: center; gap: 8px; }
   .board::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c9b9a8; }
   .sign.open .board::before { background: #8fc79a; }
@@ -145,7 +145,7 @@
   .panels.anim { overflow: hidden; transition: height .45s var(--ease); }
   .js .panel + .panel { margin-top: 0; }
   .panel-title { font-size: 2rem; margin-bottom: 8px; }
-  .panel-title small { font-family: var(--sans); font-size: .875rem; color: var(--muted); margin-left: 8px; }
+  .panel-title small { font-family: var(--sans); font-size: 1rem; color: var(--muted); margin-left: 8px; }
   /* mit JS übernehmen die Reiter die Überschrift – für Screenreader bleibt sie lesbar */
   .js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .js .panel.show { animation: up .25s ease-out both; }
@@ -155,7 +155,7 @@
   .dishes li { display: grid; grid-template-columns: 88px 1fr; column-gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .dishes li b { grid-column: 1; grid-row: 1 / span 2; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dishes li span { grid-column: 2; grid-row: 1; font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
-  .dishes li small { grid-column: 2; grid-row: 2; color: var(--muted); font-size: .875rem; margin-top: 4px; }
+  .dishes li small { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 1rem; margin-top: 4px; }
   /* Mit JS: Kategorien als große Liste links (die gewählte bekommt einen Strich davor), Gerichte rechts */
   @media (min-width: 761px) {
     .js #karte .wrap { display: grid; grid-template-columns: 240px 1fr; column-gap: 80px; align-items: start; }
@@ -167,14 +167,14 @@
     .js #karte .tabs button[aria-selected="true"]::before { width: 32px; margin-right: 16px; }
   }
   @media (min-width: 761px) and (max-width: 999px) { .js #karte .wrap { grid-template-columns: 200px 1fr; column-gap: 40px; } .js #karte .tabs button { font-size: 1.5rem; } }
-  .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .75rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
+  .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .875rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
 
   /* Bilder: drei Gerichte in einer geraden Reihe */
   .gallery-sec { padding-top: 0; }
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .gallery .frame { overflow: hidden; border-radius: var(--radius); background: var(--soft); }
   .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
-  .gallery figcaption { font-size: .875rem; color: var(--muted); margin-top: 12px; }
+  .gallery figcaption { font-size: 1rem; color: var(--muted); margin-top: 12px; }
 
   /* Über uns */
   .soft { background: var(--soft); }
@@ -192,21 +192,21 @@
   .hours tr:last-child td { border-bottom: 0; }
   .hours td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .hours tr.today td { font-weight: 600; color: var(--sage); }
-  .hours tr.today td:first-child::after { content: "heute"; margin-left: 8px; font-size: .75rem; font-weight: 600; background: var(--sage-soft); border-radius: var(--radius); padding: 2px 8px; vertical-align: 2px; }
-  .notice { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: .875rem; }
+  .hours tr.today td:first-child::after { content: "heute"; margin-left: 8px; font-size: .875rem; font-weight: 600; background: var(--sage-soft); border-radius: var(--radius); padding: 2px 8px; vertical-align: 2px; }
+  .notice { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1rem; }
   @media (min-width: 1000px) and (max-width: 1299px) { .visit { grid-template-columns: 1fr 1fr; gap: 48px; } .visit .col:first-child { grid-row: span 2; } }
 
   /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar).
      Kommt direkt nach dem farbigen „Über uns“, braucht deshalb den vollen Abstand oben */
   .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
   .rating-num { font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: .9; }
-  .rating p { color: var(--muted); font-size: .875rem; }
+  .rating p { color: var(--muted); font-size: 1rem; }
   .stars { color: var(--text); letter-spacing: 3px; line-height: 1.2; }
   .stars .off { color: var(--line); }
   .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
   .reviews figure { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--text); }
   .reviews blockquote { flex: 1; font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; }
-  .reviews figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; font-weight: 600; }
+  .reviews figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 1rem; font-weight: 600; }
   .reviews figcaption span { font-weight: 400; color: var(--muted); }
   .reviews-more { display: inline-block; margin-top: 24px; padding: 12px 0; font-weight: 600; }
   @media (max-width: 999px) { .reviews { grid-template-columns: 1fr; gap: 36px; } }
@@ -217,16 +217,16 @@
   .events li { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
   .ev-date { font-family: var(--serif); line-height: .9; }
   .ev-date b { display: block; font-weight: 400; font-size: 3.5rem; letter-spacing: -.02em; }
-  .ev-date span { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+  .ev-date span { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
   .events h3 { font-size: 2rem; margin-bottom: 8px; }
-  .ev-when { color: var(--muted); font-size: .875rem; }
+  .ev-when { color: var(--muted); font-size: 1rem; }
   .ev-text { margin-top: 8px; max-width: 540px; }
   .events .tag { margin: 8px 0 0; white-space: nowrap; }
   @media (max-width: 760px) { .events li { grid-template-columns: 72px 1fr; gap: 8px 20px; padding: 24px 0; } .ev-date b { font-size: 2.5rem; } .events .tag { grid-column: 2; justify-self: start; } }
 
   /* Fußbereich: dunkel und schlicht – Name, Adresse, Rechtliches */
   footer { background: var(--text); color: var(--bg); padding: 56px 0 48px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; color: #c9b9a8; font-size: .875rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; color: #c9b9a8; font-size: 1rem; }
   .foot-name { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--bg); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   footer a:focus-visible, .hero a:focus-visible { outline-color: var(--bg); }
@@ -236,15 +236,15 @@
 
   /* Hinweis-Pille „Beispiel-Website von Polywerk“ + Kontakt-Fenster: nur in Demo und Vorschau, nicht auf fertigen Kunden-Seiten */
   .demo { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .demo-label { font-size: .875rem; font-weight: 600; color: var(--sage); }
-  .demo .demo-label { font-size: .875rem; font-weight: 500; color: var(--text); white-space: nowrap; }
-  .demo-cta { padding: 12px 20px; font-size: .875rem; white-space: nowrap; }
+  .demo-label { font-size: 1rem; font-weight: 600; color: var(--sage); }
+  .demo .demo-label { font-size: 1rem; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .demo-cta { padding: 12px 20px; font-size: 1rem; white-space: nowrap; }
   .demo-cta .short { display: none; }
   .demo-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
   .demo-x:focus-visible { border-radius: 50%; outline-offset: 0; }  /* Tastatur: runder Rahmen statt Quadrat */
   .demo-x:hover { background: var(--soft); color: var(--text); }
   .demo .demo-x { position: static; flex: none; }
-  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 20px; background: #120b07; color: var(--bg); border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); font-size: .875rem; text-align: center; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .2s; }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 20px; background: #120b07; color: var(--bg); border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); font-size: 1rem; text-align: center; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
   body.toast-an .demo { opacity: 0; pointer-events: none; }
   .demo.weg, body.bar .demo.weg { opacity: 0; pointer-events: none; visibility: hidden; }  /* am Seitenende (Fuß) macht sie Platz */
@@ -258,16 +258,16 @@
   .c-inner { position: relative; padding: 32px; }
   .c-inner:focus { outline: none; }  /* hier landet der Fokus beim Öffnen, sonst springt er aufs Kreuz und zeigt dessen Rahmen */
   .contact h2 { font-size: 2rem; margin: 8px 0 8px; }
-  .c-form label { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; font-size: .875rem; font-weight: 500; }
+  .c-form label { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; font-size: 1rem; font-weight: 500; }
   .c-form label small { font-weight: 400; color: var(--muted); }
   .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--text); resize: none; }
   .c-form input:focus, .c-form textarea:focus { outline: 2px solid var(--text); outline-offset: 0; border-color: var(--text); }
   .c-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-  .c-err { margin-top: 16px; font-size: .875rem; font-weight: 500; color: #a3261b; }
+  .c-err { margin-top: 16px; font-size: 1rem; font-weight: 500; color: #a3261b; }
   .c-err a { display: inline-block; padding: 8px 0; color: inherit; font-weight: 600; }
   .c-send { width: 100%; margin-top: 20px; }
   .c-send:disabled { opacity: .6; cursor: default; }
-  .c-legal { margin-top: 12px; font-size: .75rem; color: var(--muted); }
+  .c-legal { margin-top: 12px; font-size: .875rem; color: var(--muted); }
   .c-done .btn { margin-top: 24px; }
 
   @media (max-width: 999px) {

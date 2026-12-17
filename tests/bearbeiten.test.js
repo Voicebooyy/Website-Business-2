@@ -226,7 +226,7 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   try {
     execFileSync('python3', [path.join(ROOT, 'neue-kundenseite.py'), path.join(tmp, 'kunde.json'), '--modus', 'fertig'], { cwd: ROOT, stdio: 'pipe' });
     const liste = execFileSync('python3', ['-c', 'import zipfile,sys; print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))', zip]).toString().split('\n');
-    chk('Zip enthält alles inkl. bearbeiten.html', ['index.html', 'bearbeiten.html', 'impressum.html', 'datenschutz.html', 'LIESMICH-UEBERGABE.txt', 'fonts/instrument-sans.woff2', 'bilder/titelbild-1200.webp'].every(x => liste.includes(x)), liste.join(' '));
+    chk('Zip enthält alles inkl. bearbeiten.html', ['index.html', 'bearbeiten.html', 'impressum.html', 'datenschutz.html', 'LIESMICH-UEBERGABE.txt', 'fonts/alegreya-sans-400.woff2', 'fonts/alegreya.woff2', 'bilder/titelbild-1200.webp'].every(x => liste.includes(x)), liste.join(' '));
     const liesmich = fs.readFileSync(path.join(aus, 'LIESMICH-UEBERGABE.txt'), 'utf8');
     chk('Anleitung mit persönlichem Link', liesmich.includes('https://www.testcafe-lindenhof.example/bearbeiten.html') && !liesmich.includes('{{'));
     const fertig = fs.readFileSync(path.join(aus, 'index.html'), 'utf8');

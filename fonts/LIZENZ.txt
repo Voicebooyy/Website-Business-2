@@ -1,0 +1,3 @@
+Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica): SIL Open Font License 1.1, frei auch kommerziell nutzbar.
+https://github.com/huertatipografica/Alegreya  und  https://github.com/huertatipografica/Alegreya-Sans
+Hier eingebunden als WOFF2 (Latein-Teilsatz) über das Paket @fontsource, damit nichts von Google geladen wird.
