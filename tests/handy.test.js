@@ -1,5 +1,5 @@
 // Handy-Verhalten der Demo: Kontakt-Pille erscheint nach dem Startbereich und bleibt beim Scrollen sichtbar, Hinweis sitzt unten statt mitten im Bild,
-// Kontakt-Blatt sauber (kein Rahmen ums Kreuz), die Seite lässt sich nicht seitlich verschieben, Speisekarte bleibt im Bild.
+// Kontakt-Blatt sauber (kein Rahmen ums Kreuz), die Seite lässt sich nicht seitlich verschieben, Reiter brechen um.
 // Start im Ordner dieses Repos: node tests/handy.test.js   (braucht Playwright)
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -45,8 +45,8 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     await p.evaluate(() => scrollTo(80, 0)); const sx = await p.evaluate(() => scrollX);
     chk(`${name}: Seite lässt sich nicht seitlich verschieben`, sx === 0 && (await p.evaluate(() => getComputedStyle(document.documentElement).overflowX)) === 'clip', String(sx));
     await p.evaluate(() => document.getElementById('karte').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(300);
-    const kat = await p.$$eval('.panel', a => a.map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), x.offsetHeight]; }));
-    chk(`${name}: alle ${kat.length} Kategorien der Speisekarte stehen im Bild, ohne seitliches Wischen`, kat.length >= 4 && kat.every(([l, r, h]) => h > 0 && l >= 0 && r <= o.viewport.width));
+    const tabs = await p.$$eval('.tabs [role=tab]', a => a.map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }));
+    chk(`${name}: alle ${tabs.length} Reiter sichtbar, ohne seitliches Wischen`, tabs.length >= 4 && tabs.every(([l, r]) => l >= 0 && r <= o.viewport.width) && await p.$eval('.tabs', e => e.scrollWidth <= e.clientWidth), JSON.stringify(tabs));
     chk(`${name}: Galerie zieht die Seite nicht mit (overscroll-behavior)`, (await p.$eval('.gallery', e => getComputedStyle(e).overscrollBehaviorX)) === 'contain');
 
     // 4) Kontakt-Blatt

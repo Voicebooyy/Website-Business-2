@@ -137,10 +137,12 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   chk('Website: Mittagspause beim Türschild', (await sign()) === 'Geschlossen | öffnet wieder um 14:00', await sign());
   chk('Website: Reiter in neuer Reihenfolge', (await w.p.$$eval('.tabs [role=tab]', a => a.map(x => x.textContent))).join() === 'Frühstück,Mittags,Kuchen,Brunch,Heißgetränke',
     (await w.p.$$eval('.tabs [role=tab]', a => a.map(x => x.textContent))).join());
-  const panelVon = n => w.p.evaluate(n => { const t = [...document.querySelectorAll('.tabs [role=tab]')].find(x => x.textContent === n); return document.getElementById(t.getAttribute('aria-controls')).textContent; }, n);
-  chk('Website: neue Kategorie mit Gericht und Preis', /Brunch-Teller\s*18,50 €/.test(await panelVon('Brunch')));
-  chk('Website: neues Gericht mit Schild', /MohnkuchenNeu\s*4,20 €/.test((await panelVon('Kuchen')).replace(/\n\s*/g, '')));
-  chk('Website: geänderter Preis', /13,00 €/.test(await panelVon('Frühstück')));
+  await w.p.click('.tabs [role=tab]:text("Brunch")');
+  chk('Website: neue Kategorie mit Gericht und Preis', /Brunch-Teller\s*18,50 €/.test(await w.p.textContent('.panel:not([hidden])')));
+  await w.p.click('.tabs [role=tab]:text("Kuchen")');
+  chk('Website: neues Gericht mit Schild', /MohnkuchenNeu\s*4,20 €/.test((await w.p.textContent('.panel:not([hidden])')).replace(/\n\s*/g, '')));
+  await w.p.click('.tabs [role=tab]:text("Frühstück")');
+  chk('Website: geänderter Preis', /13,00 €/.test(await w.p.textContent('.panel:not([hidden])')));
   chk('Website: Events nach Datum, dann wöchentlich', (await w.p.$$eval('.events li:not([hidden]) h3', a => a.map(x => x.textContent))).join(' / ')
     === 'Adventsbrunch / Backkurs: Zimtschnecken und Mürbeteig / Weihnachtsmarkt / Stricktreff / Live-Musik am Donnerstag',
     (await w.p.$$eval('.events li:not([hidden]) h3', a => a.map(x => x.textContent))).join(' / '));

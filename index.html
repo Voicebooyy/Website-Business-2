@@ -129,14 +129,27 @@
   .s2:empty { display: none; }
   .sign:hover { background: #3a2a20; }
 
-  /* Speisekarte: alle Kategorien auf einen Blick in Spalten, wie auf einer gedruckten Karte (Gericht, Punktlinie, Preis) */
-  .tabs { display: none; }  /* die Reiter bleiben nur im Code, damit das Bearbeiten-Werkzeug sie lesen kann */
+  /* Speisekarte: Reiter zum Wählen (Frühstück, Mittags, …); die gewählte Kategorie zeigt die Gerichte in zwei Spalten, mit Punktlinie zum Preis */
+  .tabs { display: none; }
+  .js .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; margin-bottom: 40px; }
+  .tabs button { flex: none; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; transition: color .2s, border-color .2s; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
   #karte .head { display: block; text-align: center; text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.25rem); padding-bottom: 24px; border-bottom: 1px solid var(--text); margin-bottom: 48px; }
-  .panels { columns: 3; column-gap: 64px; }
-  .panel { break-inside: avoid; margin-bottom: 48px; }
+  /* Reiterwechsel: die Höhe des Kartenbereichs gleitet, damit alles darunter (Bilder) nicht springt */
+  .panels.anim { overflow: hidden; transition: height .45s var(--ease); }
+  .panel + .panel { margin-top: 48px; }
+  .js .panel + .panel { margin-top: 0; }
+  .js .panel.show { animation: up .25s ease-out both; }
+  @keyframes up { from { opacity: 0; } }
   .panel-title { margin-bottom: 8px; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); }
   .panel-title small { font-size: .875rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 8px; }
-  .dishes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 12px 0; }
+  /* mit JS übernehmen die Reiter den Namen (für Screenreader bleibt er lesbar), sichtbar bleibt nur der Zusatz wie „bis 14 Uhr“ */
+  .js .panel-title { margin: 0 0 16px; font-size: 0; text-align: center; }
+  .js .panel-title:not(:has(small)) { margin: 0; }
+  .js .panel-title small { display: block; margin: 0; font-size: .875rem; }
+  .dishes { columns: 2; column-gap: 64px; }
+  .dishes li { break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 12px 0; }
   .dishes li span { order: 1; font-size: 1.125rem; }
   .dishes li::before { content: ""; order: 2; flex: 1; min-width: 16px; border-bottom: 2px dotted color-mix(in srgb, var(--text) 30%, transparent); transform: translateY(-4px); }
   .dishes li b { order: 3; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -195,7 +208,7 @@
   .ev-when { color: var(--muted); font-size: .875rem; }
   .ev-text { margin-top: 8px; max-width: 540px; }
   .events .tag { margin: 8px 0 0; white-space: nowrap; }
-  @media (max-width: 760px) { .events li { grid-template-columns: 72px 1fr; gap: 8px 20px; padding: 24px 0; } .ev-date b { font-size: 2.5rem; } .events .tag { grid-column: 2; justify-self: start; } }
+  @media (max-width: 760px) { .events .tag { grid-column: 2; justify-self: start; } }
 
   /* Fußbereich: dunkel und schlicht – Name, Adresse, Rechtliches */
   footer { background: var(--text); color: var(--bg); padding: 56px 0 48px; }
@@ -244,7 +257,6 @@
   .c-done .btn { margin-top: 24px; }
 
   @media (max-width: 999px) {
-    .panels { columns: 2; column-gap: 48px; }
     /* Tablet/Handy: Leiste oben mit Name + „Menü“-Knopf, Liste klappt auf */
     .top { height: 64px; padding: 0 120px 0 20px; }
     .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.25rem; }
@@ -284,14 +296,32 @@
   @media (max-width: 760px) {
     html { overscroll-behavior-x: none; }
     .demo .demo-label { display: none; }  /* Handy: nur der Knopf, die Pille bleibt klein */
-    section { padding: 88px 0; }
-    .head { margin-bottom: 36px; }
+    section { padding: 56px 0; }
+    .head { margin-bottom: 28px; }
+    #karte .head { font-size: 1.5rem; padding-bottom: 16px; margin-bottom: 24px; }
+    .js .tabs { gap: 0 20px; margin-bottom: 24px; }
+    .tabs button { font-size: .875rem; letter-spacing: .08em; }
+    .dishes li { padding: 12px 0; }
+    .dishes li span { font-size: 1.0625rem; }
+    .story .big { font-size: 1.75rem; }
+    .story .text { margin-top: 20px; font-size: 1rem; }
+    .events li { grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 20px 0; }
+    .ev-date b { font-size: 2rem; }
+    .events h3 { font-size: 1.5rem; }
+    .rating { margin-bottom: 24px; }
+    /* Bewertungen nebeneinander zum Wischen statt drei lange Zitate untereinander */
+    .reviews { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 24px; margin-inline: -24px; padding-inline: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .reviews figure { scroll-snap-align: start; }
+    .reviews blockquote { font-size: 1.25rem; }
+    .visit { gap: 32px; }
+    .col h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    footer { padding: 40px 0 36px; }
     .hero-content { padding: 0 24px 36px; }
     .hero h1 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
     .hero-sub { font-size: 1rem; margin-top: 16px; }
     .actions { margin-top: 24px; }
     .sign { margin-bottom: 16px; }
-    .panels { columns: 1; }
+    .dishes { columns: 1; }
     /* Bilder nebeneinander zum Wischen */
     .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
     .gallery figure { scroll-snap-align: start; }
@@ -644,6 +674,42 @@
       for (var id in links) io.observe(document.getElementById(id));
     }
 
+  })();
+
+  // ===== Speisekarte: Reiter (Pfeiltasten wechseln); welcher Reiter zuerst offen ist, steht bei „select“ unten =====
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+    var box = document.querySelector('.panels'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function select(tab, focus, glide) {
+      var from = box.offsetHeight;
+      box.style.height = '';
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        panel.hidden = !on;
+        panel.classList.toggle('show', on);
+      });
+      if (focus) tab.focus();
+      var to = box.offsetHeight;
+      if (glide && !still && from !== to) {
+        box.classList.add('anim');
+        box.style.height = from + 'px';
+        box.offsetHeight; // Startwert festschreiben, dann zum neuen Wert gleiten
+        box.style.height = to + 'px';
+        clearTimeout(box.timer);
+        box.timer = setTimeout(function () { box.style.height = ''; box.classList.remove('anim'); }, 500);
+      }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false, true); });
+      t.addEventListener('keydown', function (e) {
+        var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true, true); }
+      });
+    });
+    var now = berlinNow();
+    select(document.getElementById('t-fruehstueck') || tabs[0]);
   })();
 
   // Erst nach den Knöpfen oben: Handy zeigt die Anruf-Leiste, PC den Hauptknopf im Menü
