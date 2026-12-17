@@ -58,7 +58,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; } /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
+  html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }  /* Hintergrund wie der Fuß und kein Gummiband-Scrollen: unter dem Fuß erscheint nie ein heller Streifen */ /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
   body { font-family: var(--sans); font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
   h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
