@@ -406,6 +406,8 @@ def pruefe_daten(c, modus):
             raise SystemExit("statistik.script muss die https://-Adresse des Zähl-Skripts sein.")
         if not all(re.fullmatch(r"data-[a-z0-9-]+", k) for k in (st.get("attribute") or {})):
             raise SystemExit("statistik.attribute: nur Namen wie data-domain erlaubt.")
+    if len(c["karte"].get("kategorien", [])) > 3:
+        raise SystemExit("karte.kategorien: höchstens 3 Oberthemen (z. B. Essen, Kuchen, Getränke), sonst wird die Speisekarte unübersichtlich.")
     if len(c["hero_woerter"]) > 4:
         raise SystemExit("hero_woerter: höchstens 4 Wörter – der erste Eindruck soll kurz bleiben.")
 

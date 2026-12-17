@@ -73,10 +73,10 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   await p.waitForSelector('#editor:not([hidden])');
   chk('online: aktuelle Website automatisch geladen', /aktuelle Website/.test(await p.textContent('#source-text')));
   chk('Café-Name erkannt', (await p.textContent('#cafe')) === 'Muster-Café');
-  chk('alles erkannt (3 Zeiten, 5 Kategorien, 4 Events, 3 Bewertungen)',
-    [await anzahl(p, '#hours-list > .item'), await anzahl(p, '#menu-list > .item'), await anzahl(p, '#events-list > .item'), await anzahl(p, '#reviews-list > .item')].join() === '3,5,4,3');
+  chk('alles erkannt (3 Zeiten, 3 Kategorien, 4 Events, 3 Bewertungen)',
+    [await anzahl(p, '#hours-list > .item'), await anzahl(p, '#menu-list > .item'), await anzahl(p, '#events-list > .item'), await anzahl(p, '#reviews-list > .item')].join() === '3,3,4,3');
   chk('Speisekarte: Kategorien zugeklappt mit Name und Anzahl', await p.$$eval('#menu-list > details', d => d.every(x => !x.open))
-    && (await p.textContent('#menu-list > .item:first-child summary')) === 'Frühstück6 Gerichte', await p.textContent('#menu-list > .item:first-child summary'));
+    && (await p.textContent('#menu-list > .item:first-child summary')) === 'Essen10 Gerichte', await p.textContent('#menu-list > .item:first-child summary'));
   chk('Bereichs-Leiste läuft beim Scrollen oben mit', await p.evaluate(() => { scrollTo(0, 3000); return Math.round(document.querySelector('.toc').getBoundingClientRect().top) === 0; }));
   await p.evaluate(() => scrollTo(0, 0));
   chk('Feiertage erkannt', /24\.12\.2026 bis Sa, 26\.12\.2026/.test(await p.textContent('#closed-list')), await p.textContent('#closed-list'));
@@ -95,20 +95,21 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   await alleAuf(p);
   await p.fill('[data-k="menu.0.0.price"]', '13'); await tab(p, '[data-k="menu.0.0.price"]');
   chk('Preis „13“ → „13,00 €“', (await p.inputValue('[data-k="menu.0.0.price"]')) === '13,00 €');
-  await p.click('[data-k="menu.2.add"]');
-  const neuG = (await anzahl(p, '#menu-list > .item:nth-child(3) .dish')) - 1;
-  await p.fill(`[data-k="menu.2.${neuG}.name"]`, 'Mohnkuchen');
-  await p.fill(`[data-k="menu.2.${neuG}.price"]`, '4,2'); await tab(p, `[data-k="menu.2.${neuG}.price"]`);
-  await p.fill('#menu-list > .item:nth-child(3) .dish:last-of-type input[list="schilder"]', 'Neu');
-  await p.click('[data-k="menu.4.loeschen"]');                          // „Kaltgetränke“ löschen (Rückfrage wird bestätigt)
+  await p.click('[data-k="menu.1.add"]');
+  const neuG = (await anzahl(p, '#menu-list > .item:nth-child(2) .dish')) - 1;
+  await p.fill(`[data-k="menu.1.${neuG}.name"]`, 'Mohnkuchen');
+  await p.fill(`[data-k="menu.1.${neuG}.price"]`, '4,2'); await tab(p, `[data-k="menu.1.${neuG}.price"]`);
+  await p.fill('#menu-list > .item:nth-child(2) .dish:last-of-type input[list="schilder"]', 'Neu');
+  await p.click('[data-k="menu.2.loeschen"]');                          // „Getränke“ löschen (Rückfrage wird bestätigt)
   await p.click('#menu-add');
-  await p.fill('[data-k="menu.4.title"]', 'Brunch');
-  await p.fill('[data-k="menu.4.0.name"]', 'Brunch-Teller'); await p.fill('[data-k="menu.4.0.price"]', '18,5'); await tab(p, '[data-k="menu.4.0.price"]');
-  await p.click('[data-k="menu.4.hoch"]');                              // Brunch vor Heißgetränke
-  chk('Kategorie-Name oben passt sich beim Tippen an, bleibt beim Verschieben offen', (await p.textContent('#menu-list > .item:nth-child(4) .kat-name')) === 'Brunch'
-    && await p.$eval('#menu-list > .item:nth-child(4)', d => d.open));
-  chk('Kategorie verschoben, Fokus bleibt am Knopf', (await p.inputValue('[data-k="menu.3.title"]')) === 'Brunch'
-    && await p.evaluate(() => document.activeElement.dataset.k) === 'menu.3.hoch');
+  await p.fill('[data-k="menu.2.title"]', 'Brunch');
+  await p.fill('[data-k="menu.2.0.name"]', 'Brunch-Teller'); await p.fill('[data-k="menu.2.0.price"]', '18,5'); await tab(p, '[data-k="menu.2.0.price"]');
+  chk('Höchstens 3 Kategorien: bei 3 verschwindet „Kategorie hinzufügen“, ein Hinweis erscheint', await p.isHidden('#menu-add') && await p.isVisible('#menu-max'));
+  await p.click('[data-k="menu.2.hoch"]');                              // Brunch vor Kuchen
+  chk('Kategorie-Name oben passt sich beim Tippen an, bleibt beim Verschieben offen', (await p.textContent('#menu-list > .item:nth-child(2) .kat-name')) === 'Brunch'
+    && await p.$eval('#menu-list > .item:nth-child(2)', d => d.open));
+  chk('Kategorie verschoben, Fokus bleibt am Knopf', (await p.inputValue('[data-k="menu.1.title"]')) === 'Brunch'
+    && await p.evaluate(() => document.activeElement.dataset.k) === 'menu.1.hoch');
   await p.click('[data-k="events.2.loeschen"]');                        // Silvester-Frühstück löschen
   await p.click('#ev-add');
   await p.fill('[data-k="events.3.date"]', '2026-12-20');
@@ -135,13 +136,13 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   let w = await seite(b, out, '2026-12-01T12:00:00Z');
   const sign = async () => (await w.p.textContent('#status .s1')).trim() + ' | ' + (await w.p.textContent('#status .s2')).trim();
   chk('Website: Mittagspause beim Türschild', (await sign()) === 'Geschlossen | öffnet wieder um 14:00', await sign());
-  chk('Website: Reiter in neuer Reihenfolge', (await w.p.$$eval('.tabs [role=tab]', a => a.map(x => x.textContent))).join() === 'Frühstück,Mittags,Kuchen,Brunch,Heißgetränke',
+  chk('Website: Reiter in neuer Reihenfolge', (await w.p.$$eval('.tabs [role=tab]', a => a.map(x => x.textContent))).join() === 'Essen,Brunch,Kuchen',
     (await w.p.$$eval('.tabs [role=tab]', a => a.map(x => x.textContent))).join());
   await w.p.click('.tabs [role=tab]:text("Brunch")');
   chk('Website: neue Kategorie mit Gericht und Preis', /Brunch-Teller\s*18,50 €/.test(await w.p.textContent('.panel:not([hidden])')));
   await w.p.click('.tabs [role=tab]:text("Kuchen")');
   chk('Website: neues Gericht mit Schild', /MohnkuchenNeu\s*4,20 €/.test((await w.p.textContent('.panel:not([hidden])')).replace(/\n\s*/g, '')));
-  await w.p.click('.tabs [role=tab]:text("Frühstück")');
+  await w.p.click('.tabs [role=tab]:text("Essen")');
   chk('Website: geänderter Preis', /13,00 €/.test(await w.p.textContent('.panel:not([hidden])')));
   chk('Website: Events nach Datum, dann wöchentlich', (await w.p.$$eval('.events li:not([hidden]) h3', a => a.map(x => x.textContent))).join(' / ')
     === 'Adventsbrunch / Backkurs: Zimtschnecken und Mürbeteig / Weihnachtsmarkt / Stricktreff / Live-Musik am Donnerstag',

@@ -200,9 +200,10 @@
 
     <section class="card" id="sec-menu">
       <h2>Speisekarte</h2>
-      <p class="sub">Jede Kategorie ist ein Reiter auf der Website. <b>Zum Ändern die Kategorie antippen</b>, dann klappt sie auf. Preise einfach als Zahl eintippen, z. B. <b>4,5</b>, daraus wird „4,50 €“. Mit ↑ ↓ ändern Sie die Reihenfolge.</p>
+      <p class="sub">Jede Kategorie ist ein Reiter auf der Website (höchstens 3). <b>Zum Ändern die Kategorie antippen</b>, dann klappt sie auf. Preise einfach als Zahl eintippen, z. B. <b>4,5</b>, daraus wird „4,50 €“. Mit ↑ ↓ ändern Sie die Reihenfolge.</p>
       <div id="menu-list"></div>
       <button class="btn ghost small add" type="button" id="menu-add" data-k="menu-add">+ Kategorie hinzufügen</button>
+      <p class="muted" id="menu-max" hidden>Mehr als 3 Kategorien sind nicht möglich, so bleibt die Speisekarte übersichtlich. Fassen Sie zusammen, z. B. „Essen“, „Kuchen“, „Getränke“.</p>
       <datalist id="schilder"><option value="Beliebt"><option value="Neu"><option value="Vegan"><option value="Vegetarisch"><option value="Hausgemacht"><option value="Saisonal"></datalist>
     </section>
 
@@ -655,6 +656,7 @@
   function zeichneKarte() {
     var box = $('#menu-list');
     box.textContent = '';
+    $('#menu-add').hidden = M.menu.length >= 3; $('#menu-max').hidden = M.menu.length < 3;
     M.menu.forEach(function (k, ki) {
       var basis = 'menu.' + ki, name = h('span', { 'class': 'kat-name' }), zahlG = h('span', { 'class': 'kat-n' });
       function kopf() { name.textContent = clean(k.title) || 'Neue Kategorie'; zahlG.textContent = k.dishes.length + (k.dishes.length === 1 ? ' Gericht' : ' Gerichte'); }
@@ -773,6 +775,7 @@
     });
     if (clean(M.notice.text) && M.notice.until && !dateOf(M.notice.until)) f('notice-until', 'Hinweis: das Datum „anzeigen bis“ ist ungültig.');
     if (!M.menu.length) f('menu-add', 'Speisekarte: bitte mindestens eine Kategorie anlegen.');
+    if (M.menu.length > 3) f('menu.3.title', 'Speisekarte: höchstens 3 Kategorien. Bitte zusammenfassen oder eine löschen.');
     M.menu.forEach(function (k, ki) {
       var nm = clean(k.title) || 'Kategorie ' + (ki + 1);
       if (!clean(k.title)) f('menu.' + ki + '.title', 'Speisekarte: Kategorie ' + (ki + 1) + ' braucht einen Namen.');
@@ -896,6 +899,7 @@
     M.hours.push({ label: '', days: [], times: '' }); geaendert(); zeichneZeiten(); fokus('hours.' + (M.hours.length - 1) + '.days');
   });
   $('#menu-add').addEventListener('click', function () {
+    if (M.menu.length >= 3) return;
     M.menu.push({ id: '', title: '', zusatz: '', dishes: [{ name: '', price: '', tag: '', desc: '' }], offen: true }); geaendert(); zeichneKarte(); fokus('menu.' + (M.menu.length - 1) + '.title');
   });
   $('#ev-add').addEventListener('click', function () {

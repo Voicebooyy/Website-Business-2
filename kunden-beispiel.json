@@ -80,8 +80,8 @@
     "titel": "Speisekarte",
     "kategorien": [
       {
-        "titel": "Frühstück",
-        "zusatz": "bis 14 Uhr",
+        "titel": "Essen",
+        "zusatz": "Frühstück bis 14 Uhr, Mittags ab 12 Uhr",
         "gerichte": [
           {
             "name": "Großes Frühstück",
@@ -114,13 +114,7 @@
             "name": "Croissant",
             "preis": "3,90 €",
             "beschreibung": "mit Butter und Marmelade"
-          }
-        ]
-      },
-      {
-        "titel": "Mittags",
-        "zusatz": "ab 12 Uhr",
-        "gerichte": [
+          },
           {
             "name": "Quiche des Tages",
             "preis": "9,80 €",
@@ -183,7 +177,7 @@
         ]
       },
       {
-        "titel": "Heißgetränke",
+        "titel": "Getränke",
         "gerichte": [
           {
             "name": "Espresso",
@@ -214,12 +208,7 @@
             "name": "Tee",
             "preis": "3,20 €",
             "beschreibung": "Schwarz, Grün oder Kräuter"
-          }
-        ]
-      },
-      {
-        "titel": "Kaltgetränke",
-        "gerichte": [
+          },
           {
             "name": "Limonade",
             "preis": "4,20 €",

@@ -37,6 +37,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 - **Ein Radius** (`--radius`, 6 px) für Knöpfe, Felder, Bilder, Fenster; nur Punkte und das Schließen-Kreuz sind rund. **Ein Schatten** (`--shadow`) für alles Schwebende.
 - **Abstände nur im 4er/8er-Raster**, Schriftgrößen nur aus der Leiter (.75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem plus die fließenden Überschriften). Normale Systemschrift für alles (keine Web-Schriften, Anweisung des Inhabers): schnell, nichts zu laden, kein KI-Look.
 - **Keine** Glas-/Weichzeichner-Leisten (`backdrop-filter`), keine halbtransparenten Kopfzeilen, keine Hover-Zoom-/Wipp-/Feder-Effekte, keine Lila-Verläufe, Funkel- oder Emoji-Symbole, keine Floskel-Überschriften („Unsere Lieblinge“). Bewegung nur, wo sie etwas erklärt (Knopf im Menü, Anruf-Leiste, Hinweis).
+- **Speisekarte: höchstens 3 Oberthemen** (Reiter, z. B. Essen, Kuchen, Getränke; Anweisung des Inhabers). Das Bau-Skript bricht bei mehr ab, das Bearbeiten-Werkzeug blendet „Kategorie hinzufügen“ bei 3 aus.
 - Überschrift = ein konkreter Satz (`hero_titel`), nicht drei Schlagwörter. Keine toten Knöpfe: Alles Klickbare reagiert (in der Demo mit einem erklärenden Hinweis).
 - Der Test `qualitaet.test.js` prüft Radius, Weichzeichner und Effekte.
 

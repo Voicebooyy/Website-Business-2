@@ -382,15 +382,13 @@
 <section id="karte"><div class="wrap">
   <h2 class="head">Speisekarte</h2>
   <div class="tabs" role="tablist" aria-label="Teile der Speisekarte">
-    <button type="button" role="tab" id="t-fruehstueck" aria-controls="p-fruehstueck">Frühstück</button>
-    <button type="button" role="tab" id="t-mittags" aria-controls="p-mittags">Mittags</button>
+    <button type="button" role="tab" id="t-essen" aria-controls="p-essen">Essen</button>
     <button type="button" role="tab" id="t-kuchen" aria-controls="p-kuchen">Kuchen</button>
-    <button type="button" role="tab" id="t-heissgetraenke" aria-controls="p-heissgetraenke">Heißgetränke</button>
-    <button type="button" role="tab" id="t-kaltgetraenke" aria-controls="p-kaltgetraenke">Kaltgetränke</button>
+    <button type="button" role="tab" id="t-getraenke" aria-controls="p-getraenke">Getränke</button>
   </div>
   <div class="panels">
-  <div class="panel" id="p-fruehstueck" role="tabpanel" aria-labelledby="t-fruehstueck">
-    <h3 class="panel-title">Frühstück <small>bis 14 Uhr</small></h3>
+  <div class="panel" id="p-essen" role="tabpanel" aria-labelledby="t-essen">
+    <h3 class="panel-title">Essen <small>Frühstück bis 14 Uhr, Mittags ab 12 Uhr</small></h3>
     <ul class="dishes">
       <li><span>Großes Frühstück<i class="tag">Beliebt</i></span><b>12,90 €</b><small>Brötchen, Käse, Aufschnitt, Ei, hausgemachte Marmelade</small></li>
       <li><span>Avocado-Brot</span><b>10,50 €</b><small>Sauerteigbrot, pochiertes Ei, Kresse</small></li>
@@ -398,11 +396,6 @@
       <li><span>Rührei</span><b>8,40 €</b><small>drei Eier, Schnittlauch, Sauerteigbrot</small></li>
       <li><span>Granola-Bowl</span><b>7,50 €</b><small>Joghurt, Beeren, Honig</small></li>
       <li><span>Croissant</span><b>3,90 €</b><small>mit Butter und Marmelade</small></li>
-    </ul>
-  </div>
-  <div class="panel" id="p-mittags" role="tabpanel" aria-labelledby="t-mittags">
-    <h3 class="panel-title">Mittags <small>ab 12 Uhr</small></h3>
-    <ul class="dishes">
       <li><span>Quiche des Tages</span><b>9,80 €</b><small>mit kleinem Salat</small></li>
       <li><span>Tomatensuppe<i class="tag">Vegan</i></span><b>6,90 €</b><small>mit Sauerteigbrot</small></li>
       <li><span>Salat der Saison</span><b>8,90 €</b><small>mit Ziegenkäse oder Tofu</small></li>
@@ -420,8 +413,8 @@
       <li><span>Kuchen der Woche</span><b>4,70 €</b><small>wechselt jede Woche – frag uns an der Theke</small></li>
     </ul>
   </div>
-  <div class="panel" id="p-heissgetraenke" role="tabpanel" aria-labelledby="t-heissgetraenke">
-    <h3 class="panel-title">Heißgetränke</h3>
+  <div class="panel" id="p-getraenke" role="tabpanel" aria-labelledby="t-getraenke">
+    <h3 class="panel-title">Getränke</h3>
     <ul class="dishes">
       <li><span>Espresso</span><b>2,40 €</b><small>klein und kräftig</small></li>
       <li><span>Cappuccino</span><b>3,60 €</b><small>auch mit Hafermilch</small></li>
@@ -429,11 +422,6 @@
       <li><span>Filterkaffee</span><b>2,90 €</b><small>frisch aufgebrüht, Nachschenken inklusive</small></li>
       <li><span>Chai Latte</span><b>4,20 €</b><small>mit Zimt und Kardamom</small></li>
       <li><span>Tee</span><b>3,20 €</b><small>Schwarz, Grün oder Kräuter</small></li>
-    </ul>
-  </div>
-  <div class="panel" id="p-kaltgetraenke" role="tabpanel" aria-labelledby="t-kaltgetraenke">
-    <h3 class="panel-title">Kaltgetränke</h3>
-    <ul class="dishes">
       <li><span>Limonade</span><b>4,20 €</b><small>selbst gemacht: Zitrone-Minze oder Holunder</small></li>
       <li><span>Eiskaffee</span><b>4,50 €</b><small>mit Eiswürfeln und frischer Milch</small></li>
       <li><span>Apfelschorle</span><b>3,40 €</b><small>0,4 l, Saft aus der Region</small></li>
@@ -708,7 +696,7 @@
       });
     });
     var now = berlinNow();
-    select(document.getElementById('t-fruehstueck') || tabs[0]);
+    select(document.getElementById('t-essen') || tabs[0]);
   })();
 
   // Erst nach den Knöpfen oben: Handy zeigt die Anruf-Leiste, PC den Hauptknopf im Menü

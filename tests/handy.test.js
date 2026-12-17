@@ -46,7 +46,7 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     chk(`${name}: Seite lässt sich nicht seitlich verschieben`, sx === 0 && (await p.evaluate(() => getComputedStyle(document.documentElement).overflowX)) === 'clip', String(sx));
     await p.evaluate(() => document.getElementById('karte').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(300);
     const tabs = await p.$$eval('.tabs [role=tab]', a => a.map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }));
-    chk(`${name}: alle ${tabs.length} Reiter sichtbar, ohne seitliches Wischen`, tabs.length >= 4 && tabs.every(([l, r]) => l >= 0 && r <= o.viewport.width) && await p.$eval('.tabs', e => e.scrollWidth <= e.clientWidth), JSON.stringify(tabs));
+    chk(`${name}: alle ${tabs.length} Reiter sichtbar, ohne seitliches Wischen`, tabs.length >= 3 && tabs.every(([l, r]) => l >= 0 && r <= o.viewport.width) && await p.$eval('.tabs', e => e.scrollWidth <= e.clientWidth), JSON.stringify(tabs));
     chk(`${name}: Galerie zieht die Seite nicht mit (overscroll-behavior)`, (await p.$eval('.gallery', e => getComputedStyle(e).overscrollBehaviorX)) === 'contain');
 
     // 4) Kontakt-Blatt

@@ -10,7 +10,7 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     p.on('pageerror', e => errs.push(e.message));
     await p.clock.setFixedTime(new Date('2026-12-03T15:30:00Z')); // nachmittags: trotzdem Frühstück zuerst
     await p.goto(U); await p.waitForTimeout(1200);
-    chk(n + ': Reiter startet bei Frühstück', await p.$eval('[role=tab][aria-selected=true]', e => e.textContent) === 'Frühstück');
+    chk(n + ': Reiter startet bei Essen', await p.$eval('[role=tab][aria-selected=true]', e => e.textContent) === 'Essen');
     await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })); await p.waitForTimeout(400);
     await p.reload(); await p.waitForTimeout(1200);
     chk(n + ': Neuladen startet oben', await p.evaluate(() => scrollY) === 0);
@@ -18,10 +18,10 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     chk(n + ': Aufruf mit #besuch startet oben', await p.evaluate(() => scrollY) === 0);
     await p.evaluate(() => document.querySelector('.tabs').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(300);
     const top = () => p.evaluate(() => Math.round(document.querySelector('.gallery-sec').getBoundingClientRect().top + scrollY));
-    const a = await top(); await p.click('#t-mittags');
+    const a = await top(); await p.click('#t-kuchen');
     const s = []; for (let i = 0; i < 7; i++) { s.push(await top()); await p.waitForTimeout(90); }
     chk(n + ': Galerie gleitet statt zu springen', new Set(s).size >= 3 && s[s.length - 1] < a, `${a} → ${s.join(',')}`);
-    await p.click('#t-kuchen'); await p.click('#t-kaltgetraenke'); await p.click('#t-fruehstueck'); await p.waitForTimeout(700);
+    await p.click('#t-kuchen'); await p.click('#t-getraenke'); await p.click('#t-essen'); await p.waitForTimeout(700);
     chk(n + ': schnelles Klicken räumt auf', await p.$eval('.panels', x => x.style.height === '' && !x.classList.contains('anim')));
     await p.evaluate(() => scrollTo({ top: 1700, behavior: 'instant' })); await p.waitForTimeout(600); const y0 = await p.evaluate(() => scrollY); await p.click('.demo-cta'); await p.waitForTimeout(400);  // Pille erst nach dem Startbereich
     await p.mouse.move(200, 300); await p.mouse.wheel(0, 800); await p.keyboard.press('PageDown'); await p.waitForTimeout(400);
