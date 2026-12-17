@@ -774,7 +774,7 @@ def baue(c, modus, json_ordner, ausgabe):
             + (f'<meta property="og:url" content="{a(adresse)}">\n' if web and seite == "index.html" else "")
         (ausgabe / seite).write_text(fuelle(filtere(quelle, behalte), {**werte, "canonical_meta": canonical}), encoding="utf-8")
     shutil.copy2(VORLAGE / "bearbeiten.html", ausgabe / "bearbeiten.html")  # Werkzeug, mit dem der Kunde selbst ändert
-    if modus != "demo" and not (ausgabe / "fonts").exists() and modus == "fertig":
+    if modus == "fertig" and (HIER / "fonts").is_dir() and not (ausgabe / "fonts").exists():
         shutil.copytree(HIER / "fonts", ausgabe / "fonts")
     schreibe_icons(c, farben, ausgabe)
     schreibe_suchmaschinen_dateien(c, modus, web, ausgabe)
