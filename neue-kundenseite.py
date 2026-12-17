@@ -693,11 +693,11 @@ def statistik_tag(c):
 
 
 def hauptknopf(c, maps, tel):
-    """Der EINE klare Handlungsaufruf: Route planen (Standard) oder Anrufen."""
+    """Der EINE klare Handlungsaufruf: Route (Standard) oder Anrufen."""
     art = c.get("hauptknopf", "route")
     if art == "anrufen":
         return "tel:" + tel, "", t(c.get("hauptknopf_text", "Jetzt anrufen"))
-    return maps, ' target="_blank" rel="noopener"', t(c.get("hauptknopf_text", "Route planen"))
+    return maps, ' target="_blank" rel="noopener"', t(c.get("hauptknopf_text", "Route"))
 
 
 
@@ -831,7 +831,7 @@ def selbsttest():
         f = pruefe_links(d, ["a.html", "b.html"])
         assert len(f) == 5 and all(any(k in m for m in f) for k in ("nix", "fehlt.png", "fehlt2.webp", "f.woff2", "weg")), f
     # Hauptknopf, Icon-Buchstabe, .htaccess-Pfad, Sitemap/Robots
-    assert hauptknopf({"hauptknopf": "anrufen"}, "m", "+491")[0] == "tel:+491" and hauptknopf({}, "m", "+491")[2] == "Route planen"
+    assert hauptknopf({"hauptknopf": "anrufen"}, "m", "+491")[0] == "tel:+491" and hauptknopf({}, "m", "+491")[2] == "Route"
     assert icon_buchstabe("[Café Zum Löwen]") == "C" and icon_buchstabe("ärger") == "Ä"
     assert "DirectoryIndex index.html" in htaccess_text("") and "ErrorDocument 404 /cafe/404.html" in htaccess_text("https://x.de/cafe") and "ErrorDocument 404 /404.html" in htaccess_text("")
     assert statistik_tag({}) == "" and 'data-domain="x.de"' in statistik_tag({"statistik": {"script": "https://s.de/c.js", "attribute": {"data-domain": "x.de"}}})

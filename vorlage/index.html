@@ -82,7 +82,7 @@
   .rail { flex: none; }
   @media (min-width: 1000px) { .rail { flex: 1; justify-content: space-between; margin-left: 40px; } }  /* Hauptlink links neben dem Namen, Menü rechts */
   @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: .875rem; } }
-  /* nie zweimal „Route planen“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
+  /* nie zweimal „Route“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
   .rail-cta { max-width: 0; margin-left: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), margin .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
   .btn.rail-cta { order: -1; min-height: 44px; padding-block: 8px; border-radius: 0; background: none; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sage); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .btn.rail-cta::after { content: "\2197"; margin-left: 8px; }
@@ -416,7 +416,7 @@
       <h3>Adresse</h3>
       <p>{{strasse}}<br>{{plz}} {{ort}}</p>
       <!-- Link statt eingebetteter Karte: keine Cookies, kein Cookie-Banner nötig -->
-      <p><a href="{{maps_url}}" target="_blank" rel="noopener">Route planen</a></p>
+      <p><a href="{{maps_url}}" target="_blank" rel="noopener">Route</a></p>
 {{bewertung_block}}    </div>
     <div class="col">
       <h3>Kontakt</h3>

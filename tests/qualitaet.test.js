@@ -120,7 +120,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(700); const obenSichtbar = await sichtbar();
     await p.evaluate(() => document.getElementById('karte').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(700); const untenSichtbar = await sichtbar();
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
-    chk('Nie zweimal „Route planen“ auf einen Blick (PC: Menü-Knopf erst nach dem Startbereich)', !obenSichtbar && untenSichtbar, `oben ${obenSichtbar}, unten ${untenSichtbar}`);
+    chk('Nie zweimal „Route“ auf einen Blick (PC: Menü-Knopf erst nach dem Startbereich)', !obenSichtbar && untenSichtbar, `oben ${obenSichtbar}, unten ${untenSichtbar}`);
     const anrufen = baue({ ...kunde, name: 'Testcafé Anrufen', webadresse: `${ORIGIN}/ausgabe/testcafe-anrufen/`, hauptknopf: 'anrufen', hauptknopf_text: undefined }, 'testcafe-anrufen'); gebaut.push(anrufen);
     chk('Hauptknopf „anrufen“ wählt die Nummer', /class="btn cream" href="tel:\+49123\d+">Jetzt anrufen</.test(lies(anrufen.dir, 'index.html')) && /rail-cta" href="tel:/.test(lies(anrufen.dir, 'index.html')));
     // Links: jede interne Adresse antwortet mit 200, jeder Anker existiert

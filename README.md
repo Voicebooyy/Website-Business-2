@@ -63,7 +63,7 @@ Titelbild: möglichst hell, ab 1600 px Breite, unten links ruhig (dort steht die
 | `webadresse` | Endgültige Adresse der Seite, nötig für die Bildvorschau beim Teilen. |
 | `farben` | Optional: eigene Farben (`bg`, `paper`, `soft`, `text`, `muted`, `line`, `akzent`, `akzent_hell`). Das Skript prüft die Lesbarkeit. |
 | `events` | **Optional.** Termine mit `titel`, `datum` (`JJJJ-MM-TT`) oder `wochentag` (0 = So … 6 = Sa, wiederkehrend), `zeit`, `text`, `schild`. Sortiert wird automatisch: Termine mit Datum zuerst, dann die wöchentlichen. Vergangene Termine verschwinden von selbst; ohne kommende Termine ist der Bereich samt Menüpunkt unsichtbar (er bleibt leer in der Datei, damit der Kunde später mit `bearbeiten.html` Termine eintragen kann). |
-| `hauptknopf`, `hauptknopf_text` | Der eine klare Handlungsaufruf im Startbereich und Menü: `route` (Standard, „Route planen“) oder `anrufen` („Jetzt anrufen“). `hauptknopf_text` ändert die Beschriftung. |
+| `hauptknopf`, `hauptknopf_text` | Der eine klare Handlungsaufruf im Startbereich und Menü: `route` (Standard, „Route“) oder `anrufen` („Jetzt anrufen“). `hauptknopf_text` ändert die Beschriftung. |
 | `statistik` | **Optional, standardmäßig aus.** `{"script": "https://…", "attribute": {"data-domain": "…"}}` für einen cookiefreien Zähl-Dienst (GoatCounter, Plausible). Das Skript warnt dann wegen Datenschutzerklärung. |
 | `polywerk_hinweis` | `true` = „Website von Polywerk“ im Fußbereich. |
 
