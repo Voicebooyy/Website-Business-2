@@ -40,6 +40,7 @@
   /* Ordnung: Abstände nur in 4er/8er-Schritten, Schriftgrößen nur .75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem (plus die fließenden Überschriften) */
   /* Farben: in der Kundendatei unter „farben“ änderbar */
   :root {
+    --sec: 96px;   /* Abstand zwischen Abschnitten (Tablet 72, Handy 56) */
     --bg: #f6f1e9;       /* Creme */
     --paper: #fbf7f1;    /* hellere Flächen */
     --soft: #ede4d6;     /* dunklere Creme für Abschnitte */
@@ -69,7 +70,7 @@
   ul { list-style: none; }
   button { font: inherit; color: inherit; cursor: pointer; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 120px 0; scroll-margin-top: 72px; }
+  section { padding: var(--sec) 0 0; scroll-margin-top: calc(88px - var(--sec)); }  /* Luft nur über dem Abschnitt, nie doppelt; die Überschrift landet beim Anspringen unter der Leiste */
   .muted { color: var(--muted); }
   .head { margin-bottom: 48px; }
   /* Tastatur: direkt zum Inhalt springen */
@@ -144,10 +145,8 @@
   @keyframes up { from { opacity: 0; } }
   .panel-title { margin-bottom: 8px; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); }
   .panel-title small { font-size: .875rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 8px; }
-  /* mit JS übernehmen die Reiter den Namen (für Screenreader bleibt er lesbar), sichtbar bleibt nur der Zusatz wie „bis 14 Uhr“ */
-  .js .panel-title { margin: 0 0 16px; font-size: 0; text-align: center; }
-  .js .panel-title:not(:has(small)) { margin: 0; }
-  .js .panel-title small { display: block; margin: 0; font-size: .875rem; }
+  /* mit JS übernehmen die Reiter die Überschrift – für Screenreader bleibt sie lesbar */
+  .js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .dishes { columns: 2; column-gap: 64px; }
   .dishes li { break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 12px 0; }
   .dishes li span { order: 1; font-size: 1.125rem; }
@@ -157,13 +156,13 @@
   .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .75rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
 
   /* Bilder: drei Gerichte in einer geraden Reihe */
-  .gallery-sec { padding-top: 0; }
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .gallery .frame { overflow: hidden; border-radius: var(--radius); background: var(--soft); }
   .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
 
   /* Über uns */
-  .soft { background: var(--soft); }
+  .soft { background: var(--soft); margin-top: var(--sec); padding: calc(var(--sec) * .75) 0; }
+  .soft + section { padding-top: calc(var(--sec) * .75); }
   .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
   .story .big { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.01em; }
   .story .text { color: var(--muted); max-width: 520px; margin-top: 32px; font-size: 1.125rem; }
@@ -198,7 +197,6 @@
   @media (max-width: 999px) { .reviews { grid-template-columns: 1fr; gap: 36px; } }
 
   /* Events: Datum links, Titel in der Mitte, Hinweis rechts – als Liste mit feinen Linien (ohne Termine unsichtbar) */
-  #events { padding-top: 0; }
   .events { border-top: 1px solid var(--text); }
   .events li { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
   .ev-date { font-family: var(--serif); line-height: .9; }
@@ -211,7 +209,7 @@
   @media (max-width: 760px) { .events .tag { grid-column: 2; justify-self: start; } }
 
   /* Fußbereich: dunkel und schlicht – Name, Adresse, Rechtliches */
-  footer { background: var(--text); color: var(--bg); padding: 56px 0 48px; }
+  footer { margin-top: var(--sec); background: var(--text); color: var(--bg); padding: 56px 0 48px; }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; color: #c9b9a8; font-size: .875rem; }
   .foot-name { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--bg); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -257,6 +255,7 @@
   .c-done .btn { margin-top: 24px; }
 
   @media (max-width: 999px) {
+    :root { --sec: 72px; }
     /* Tablet/Handy: Leiste oben mit Name + „Menü“-Knopf, Liste klappt auf */
     .top { height: 64px; padding: 0 120px 0 20px; }
     .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.25rem; }
@@ -296,7 +295,7 @@
   @media (max-width: 760px) {
     html { overscroll-behavior-x: none; }
     .demo .demo-label { display: none; }  /* Handy: nur der Knopf, die Pille bleibt klein */
-    section { padding: 56px 0; }
+    :root { --sec: 56px; }
     .head { margin-bottom: 28px; }
     #karte .head { font-size: 1.5rem; padding-bottom: 16px; margin-bottom: 24px; }
     .js .tabs { gap: 0 20px; margin-bottom: 24px; }
