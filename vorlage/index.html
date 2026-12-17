@@ -119,39 +119,18 @@
   .s2:empty { display: none; }
   .sign:hover { background: #3a2a20; }
 
-  /* Speisekarte mit Reitern */
-  .tabs { display: none; gap: 4px 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .js .tabs { display: flex; }
-  .tabs button { flex: none; border: 0; min-height: 48px; padding: 12px 0; margin-bottom: -1px; background: transparent; color: var(--muted); font-size: 1rem; font-weight: 500; box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s; }
-  .tabs button:hover { color: var(--text); }
-  .tabs button[aria-selected="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
-  .panel + .panel { margin-top: 56px; }
-  /* Reiterwechsel: die Höhe des Kartenbereichs gleitet, damit alles darunter (Bilder) nicht springt */
-  .panels.anim { overflow: hidden; transition: height .45s var(--ease); }
-  .js .panel + .panel { margin-top: 0; }
-  .panel-title { font-size: 2rem; margin-bottom: 8px; }
-  .panel-title small { font-family: var(--sans); font-size: .875rem; color: var(--muted); margin-left: 8px; }
-  /* mit JS übernehmen die Reiter die Überschrift – für Screenreader bleibt sie lesbar */
-  .js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .js .panel.show { animation: up .25s ease-out both; }
-  @keyframes up { from { opacity: 0; } }
-  /* Gerichte: eine Spalte wie ein Kassenbon-Verzeichnis, der Preis steht vorn */
-  .dishes { border-top: 1px solid var(--text); }
-  .dishes li { display: grid; grid-template-columns: 88px 1fr; column-gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .dishes li b { grid-column: 1; grid-row: 1 / span 2; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dishes li span { grid-column: 2; grid-row: 1; font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
-  .dishes li small { grid-column: 2; grid-row: 2; color: var(--muted); font-size: .875rem; margin-top: 4px; }
-  /* Mit JS: Kategorien als große Liste links (die gewählte bekommt einen Strich davor), Gerichte rechts */
-  @media (min-width: 761px) {
-    .js #karte .wrap { display: grid; grid-template-columns: 240px 1fr; column-gap: 80px; align-items: start; }
-    .js #karte .head { grid-column: 1 / -1; }
-    .js #karte .tabs { grid-column: 1; flex-direction: column; gap: 0; margin: 0; border-bottom: 0; overflow: visible; position: sticky; top: 104px; }
-    .js #karte .panels { grid-column: 2; }
-    .js #karte .tabs button { display: flex; align-items: center; min-height: 48px; margin: 0; padding: 8px 0; text-align: left; font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; font-weight: 400; box-shadow: none; }
-    .js #karte .tabs button::before { content: ""; flex: none; width: 0; height: 2px; margin-right: 0; background: currentColor; transition: width .25s var(--ease), margin .25s var(--ease); }
-    .js #karte .tabs button[aria-selected="true"]::before { width: 32px; margin-right: 16px; }
-  }
-  @media (min-width: 761px) and (max-width: 999px) { .js #karte .wrap { grid-template-columns: 200px 1fr; column-gap: 40px; } .js #karte .tabs button { font-size: 1.5rem; } }
+  /* Speisekarte: alle Kategorien auf einen Blick in Spalten, wie auf einer gedruckten Karte (Gericht, Punktlinie, Preis) */
+  .tabs { display: none; }  /* die Reiter bleiben nur im Code, damit das Bearbeiten-Werkzeug sie lesen kann */
+  #karte .head { display: block; text-align: center; text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.25rem); padding-bottom: 24px; border-bottom: 1px solid var(--text); margin-bottom: 48px; }
+  .panels { columns: 3; column-gap: 64px; }
+  .panel { break-inside: avoid; margin-bottom: 48px; }
+  .panel-title { margin-bottom: 8px; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); }
+  .panel-title small { font-size: .875rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 8px; }
+  .dishes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 12px 0; }
+  .dishes li span { order: 1; font-size: 1.125rem; }
+  .dishes li::before { content: ""; order: 2; flex: 1; min-width: 16px; border-bottom: 2px dotted color-mix(in srgb, var(--text) 30%, transparent); transform: translateY(-4px); }
+  .dishes li b { order: 3; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dishes li small { order: 4; flex-basis: 100%; margin-top: 2px; color: var(--muted); font-size: .875rem; }
   .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .75rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
 
   /* Bilder: drei Gerichte in einer geraden Reihe */
@@ -262,6 +241,7 @@
   /*[/PILLE]*/
 
   @media (max-width: 999px) {
+    .panels { columns: 2; column-gap: 48px; }
     /* Tablet/Handy: Leiste oben mit Name + „Menü“-Knopf, Liste klappt auf */
     .top { height: 64px; padding: 0 120px 0 20px; }
     .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.25rem; }
@@ -316,11 +296,8 @@
     .hero-sub { font-size: 1rem; margin-top: 16px; }
     .actions { margin-top: 24px; }
     .sign { margin-bottom: 16px; }
-    .dishes { border-top: 0; }  /* die Linie unter den Reitern reicht */
-    .dishes li { grid-template-columns: 80px 1fr; column-gap: 16px; }
-    .dishes li span { font-size: 1.25rem; }
-    /* Reiter und Bilder nebeneinander zum Wischen */
-    .tabs { margin: 0 0 28px; padding: 0; flex-wrap: wrap; overflow: visible; gap: 0 24px; }
+    .panels { columns: 1; }
+    /* Bilder nebeneinander zum Wischen */
     .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
     .gallery figure { scroll-snap-align: start; }
   }
@@ -329,7 +306,6 @@
   /* Wer in den Systemeinstellungen „weniger Bewegung“ gewählt hat: nichts bewegt sich */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .panel.show { animation: none; }
     .rail-cta, .rail a:not(.btn), .callbar, .toast { transition: none; }
   }
 </style>
@@ -525,42 +501,6 @@
       });
     }));
     el.textContent = JSON.stringify(ld);
-  })();
-
-  // ===== Speisekarte: Reiter (Pfeiltasten wechseln); welcher Reiter zuerst offen ist, steht bei „select“ unten =====
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
-    var box = document.querySelector('.panels'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function select(tab, focus, glide) {
-      var from = box.offsetHeight;
-      box.style.height = '';
-      tabs.forEach(function (t) {
-        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        panel.hidden = !on;
-        panel.classList.toggle('show', on);
-      });
-      if (focus) tab.focus();
-      var to = box.offsetHeight;
-      if (glide && !still && from !== to) {
-        box.classList.add('anim');
-        box.style.height = from + 'px';
-        box.offsetHeight; // Startwert festschreiben, dann zum neuen Wert gleiten
-        box.style.height = to + 'px';
-        clearTimeout(box.timer);
-        box.timer = setTimeout(function () { box.style.height = ''; box.classList.remove('anim'); }, 500);
-      }
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t, false, true); });
-      t.addEventListener('keydown', function (e) {
-        var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true, true); }
-      });
-    });
-    var now = berlinNow();
-    select(document.getElementById({{karte_start_js}}) || tabs[0]);
   })();
 
   // Seitenmenü: Handy-Aufklappmenü, Scroll-Linie, Markierung des sichtbaren Abschnitts
