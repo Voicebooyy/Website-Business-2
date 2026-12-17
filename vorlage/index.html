@@ -213,7 +213,7 @@
 
   /*[PILLE]*/
   /* Hinweis-Pille „Beispiel-Website von Polywerk“ + Kontakt-Fenster: nur in Demo und Vorschau, nicht auf fertigen Kunden-Seiten */
-  .demo { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .demo { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 24px; transition: opacity .25s, visibility .25s; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
   .demo-label { font-size: .875rem; font-weight: 600; color: var(--sage); }
   .demo .demo-label { font-size: .875rem; font-weight: 500; color: var(--text); white-space: nowrap; }
   .demo-cta { padding: 12px 20px; font-size: .875rem; white-space: nowrap; }
@@ -625,8 +625,8 @@
     var body = 'Hallo Polywerk-Team,\r\n\r\nmir gefällt die Beispiel-Website. Ich interessiere mich für eine eigene Website für mein Café.\r\n\r\nSie erreichen mich unter: \r\n\r\nViele Grüße\r\n';
     demo.querySelector('.demo-cta').href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website für mein Café') + '&body=' + encodeURIComponent(body);
     demo.querySelector('.demo-x').addEventListener('click', function () { demo.hidden = true; });
-    // Am Seitenende (Impressum, Datenschutz) blendet sich die Pille aus, damit sie nichts überdeckt
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { demo.classList.toggle('weg', en[0].isIntersecting); }, { rootMargin: '0px 0px -160px 0px' }).observe(document.querySelector('footer'));
+    // Schon etwa 200 px bevor der Seitenfuß (Impressum, Datenschutz) ins Bild kommt, blendet sich die Pille weich aus: nichts wird überdeckt, am Seitenende flackert nichts
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { demo.classList.toggle('weg', en[0].isIntersecting); }, { rootMargin: '0px 0px 200px 0px' }).observe(document.querySelector('footer'));
 
     // „Kontakt aufnehmen“ öffnet das Formular; Absenden schickt es über FormSubmit an Polywerk
     var dlg = document.querySelector('.contact'), form = dlg.querySelector('.c-form'), thanks = dlg.querySelector('.c-done');

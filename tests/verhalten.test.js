@@ -29,6 +29,12 @@ const U = 'file://' + require('path').join(__dirname, '../index.html');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await p.mouse.wheel(0, 800); await p.waitForTimeout(400);
     chk(n + ': nach Schließen wieder scrollbar', await p.evaluate(() => scrollY) > 0);
+    if (n === 'desktop') {  // Pille weicht schon vor dem Seitenfuß (Impressum, Datenschutz) und ist in der Mitte da
+      const sicht = async y => { await p.evaluate(y => scrollTo({ top: y === 'ende' ? document.body.scrollHeight : y, behavior: 'instant' }), y); await p.waitForTimeout(600); return p.$eval('.demo', e => getComputedStyle(e).visibility); };
+      const fuss = await p.evaluate(() => Math.round(document.querySelector('footer').getBoundingClientRect().top + scrollY - innerHeight));  // Seitenstand, bei dem der Fuß gerade ins Bild kommt
+      const weit = await sicht(fuss - 400), nah = await sicht(fuss - 150), unten = await sicht('ende');
+      chk(n + ': Kontakt-Pille weicht schon vor dem Seitenfuß und am Seitenende, weiter oben ist sie da', weit === 'visible' && nah === 'hidden' && unten === 'hidden', `weit ${weit}, nah ${nah}, Ende ${unten}`);
+    }
     await p.evaluate(() => document.querySelector('.reviews-more').scrollIntoView({ block: 'center', behavior: 'instant' }));
     const seiten = c.pages().length; await p.click('.reviews-more'); await p.waitForTimeout(400);
     chk(n + ': „Alle Bewertungen“ zeigt in der Demo nur den Hinweis', c.pages().length === seiten && /Google Maps/.test(await p.textContent('.toast')));
