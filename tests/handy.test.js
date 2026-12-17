@@ -37,9 +37,10 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
 
     // 3) nach dem Startbereich: Pille klein, einzeilig, unten rechts, über der Anruf-Leiste, bleibt beim Scrollen sichtbar
     await p.evaluate(() => scrollTo(0, 1700)); await p.waitForTimeout(800);
-    const p2 = await box(p, '.demo'), cb = await box(p, '.callbar');
-    chk(`${name}: Kontakt-Pille erscheint nach dem Startbereich, ist klein (unter 260 px breit) und liegt unten rechts`, (await p.$eval('.demo', e => getComputedStyle(e).visibility)) === 'visible' && p2.w < 260 && p2.h < 70 && p2.right > o.viewport.width - 20, JSON.stringify(p2));
-    chk(`${name}: beim Scrollen bleibt die Pille sichtbar, über der Anruf-Leiste (keine Überdeckung)`, p2.bottom > 0 && p2.top < o.viewport.height && !schneiden(p2, cb) && p2.bottom <= cb.top, JSON.stringify({ p2, cb }));
+    const p2 = await box(p, '.demo-cta'), cb = await box(p, '.callbar');
+    chk(`${name}: „Kontakt“ erscheint nach dem Startbereich, ist klein (unter 260 px breit) und liegt unten rechts in der Leiste`, (await p.$eval('.demo', e => getComputedStyle(e).visibility)) === 'visible' && p2.w < 260 && p2.h < 70 && p2.right > o.viewport.width - 20, JSON.stringify(p2));
+    const teile = await p.$$eval('.callbar a', a => a.map(x => { const r = x.getBoundingClientRect(); return { left: r.left, right: r.right }; }));
+    chk(`${name}: „Kontakt“ ist der dritte Teil der Anruf-Leiste (gleiche Höhe, überdeckt Anrufen und Route nicht) und bleibt beim Scrollen sichtbar`, p2.bottom > 0 && p2.top < o.viewport.height && Math.abs(p2.top - cb.top) <= 1 && Math.abs(p2.bottom - cb.bottom) <= 1 && p2.right <= cb.right + 1 && teile.every(t => t.right <= p2.left + 1), JSON.stringify({ p2, cb, teile }));
 
     // 2) nie seitlich verschiebbar, Reiter brechen um, Galerie zieht die Seite nicht mit
     await p.evaluate(() => scrollTo(80, 0)); const sx = await p.evaluate(() => scrollX);

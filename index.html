@@ -79,7 +79,7 @@
 
   /* Leiste oben: Name links, Menü rechts, Hauptknopf erst nach dem Startbereich */
   .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand { font-family: var(--serif); font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
+  .brand { padding-block: 12px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
   .rail { display: flex; align-items: center; }
   .rail ul { display: flex; gap: 28px; }
   .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name links da */
@@ -94,7 +94,7 @@
   @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: .875rem; } }
   /* nie zweimal „Route planen“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
   .rail-cta { max-width: 0; margin-left: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), margin .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
-  .btn.rail-cta { order: -1; min-height: 0; padding-block: 4px; border-radius: 0; background: none; color: var(--text); font-weight: 600; border-bottom: 2px solid var(--sage); }
+  .btn.rail-cta { order: -1; min-height: 44px; padding-block: 8px; border-radius: 0; background: none; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sage); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .btn.rail-cta::after { content: "\2197"; margin-left: 8px; }
   .btn.rail-cta:hover { background: none; color: var(--sage); }
   body.bar .rail-cta { max-width: 260px; opacity: 1; visibility: visible; }
@@ -172,6 +172,9 @@
   .col { border-top: 1px solid var(--text); padding-top: 24px; }
   .col h3 { font-size: 1.5rem; margin-bottom: 20px; }
   .col p + p { margin-top: 16px; }
+  .col p a { display: block; width: fit-content; padding: 12px 0; }  /* Tippfläche mindestens 44 px */
+  .col p a + br { display: none; }
+  .foot-links a { padding: 12px 0; }
   .hours { width: 100%; border-collapse: collapse; }
   .hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .hours tr:last-child td { border-bottom: 0; }
@@ -231,7 +234,7 @@
   .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 20px; background: #120b07; color: var(--bg); border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); font-size: .875rem; text-align: center; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
   body.toast-an .demo { opacity: 0; pointer-events: none; }
-  .demo.weg, body.bar .demo.weg { opacity: 0; pointer-events: none; visibility: hidden; }  /* am Seitenende (Fuß) macht sie Platz */
+  @media (min-width: 1000px) { .demo.weg { opacity: 0; pointer-events: none; visibility: hidden; } }  /* am PC macht die Pille am Seitenende (Fuß) Platz; am Handy steckt sie in der Leiste */
   /* Kontakt-Formular (öffnet sich über „Kontakt aufnehmen“) */
   .contact { margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--radius); background: var(--paper); color: var(--text); box-shadow: var(--shadow); }
   /* Kontakt-Fenster offen: Seite dahinter lässt sich nicht scrollen (scrollbar-gutter: kein Ruckeln durch die verschwindende Leiste) */
@@ -276,13 +279,17 @@
     .about, .visit { grid-template-columns: 1fr; }
     .about { gap: 24px; }
     .visit { gap: 40px; }
-    .col p a { display: block; width: fit-content; padding: 12px 0; }
-    .col p a + br { display: none; }
-    .foot-links a { padding: 12px 0; }
-    /* Handy/Tablet: kleine schwebende Pille unten rechts wie am Computer (erscheint nach dem Startbereich, bleibt dann beim Scrollen sichtbar), über der Anruf-Leiste sobald diese da ist */
-    .demo { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; visibility: hidden; transition: bottom .3s var(--ease), opacity .2s, visibility .3s; }
-    /* im ersten Bildschirm nur die Hero-Knöpfe: die Pille kommt erst, wenn sie weggescrollt sind (wie die Anruf-Leiste) */
-    body.bar .demo { bottom: calc(80px + env(safe-area-inset-bottom)); visibility: visible; }
+    /* Handy/Tablet: „Kontakt“ sitzt als dritter Teil in der Anruf-Leiste (kein zweites schwebendes Feld); wie die Leiste erst nach dem Startbereich da */
+    .demo { display: contents; visibility: hidden; }
+    body.bar .demo { visibility: visible; }
+    .demo .demo-label, .demo .demo-x { display: none; }
+    .demo .demo-cta .long { display: none; }
+    .demo .demo-cta .short { display: inline; }
+    .callbar { padding-right: calc(min(100vw - 24px, 480px) / 3); }
+    .callbar a { height: 56px; padding: 0 16px; }
+    .demo .demo-cta { position: fixed; z-index: 21; right: calc((100vw - min(100vw - 24px, 480px)) / 2); bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(min(100vw - 24px, 480px) / 3); height: 56px; min-height: 0; padding: 0 8px; border-radius: 0 var(--radius) var(--radius) 0; background: var(--sage); color: #fff; font-size: 1rem; box-shadow: var(--shadow); transform: translateY(calc(100% + 24px)); transition: transform .3s var(--ease), opacity .2s; }
+    body.bar .demo .demo-cta { transform: none; }
+    body.toast-an .demo .demo-cta { opacity: 0; pointer-events: none; }
     /* Hinweis sitzt genau dort, wo sonst die Pille ist (die Pille blendet sich dafür kurz aus): ganz unten, nie mitten im Bild */
     .toast { bottom: calc(12px + env(safe-area-inset-bottom)); }
     body.bar .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
