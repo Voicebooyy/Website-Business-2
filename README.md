@@ -71,9 +71,9 @@ Das Skript bricht bei fehlenden Pflichtfeldern mit einer verständlichen Meldung
 
 ## Übergabe an den Kunden
 
-`--modus fertig` erzeugt `ausgabe/<name>/` und `ausgabe/<name>.zip` (Dateien direkt im Zip-Stamm) mit einer `LIESMICH-UEBERGABE.txt`, die jeder Webspace-Support ohne Rückfrage umsetzen kann. Danach hat der Kunde alles, und es gibt nichts weiter zu betreiben.
+`--modus fertig` erzeugt `ausgabe/<name>/` und `ausgabe/<name>.zip` mit einer `ANLEITUNG.txt`, die jeder Webspace-Support ohne Rückfrage umsetzen kann. Danach hat der Kunde alles, und es gibt nichts weiter zu betreiben.
 
-Im Zip liegen: `index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `bearbeiten.html`, `.htaccess` (HTTPS, Fehlerseite, schnelleres Laden, Sicherheits-Header), `robots.txt`, `sitemap.xml` (nur mit `webadresse`), Icons (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`), `bilder/`, `fonts/` und die Anleitung.
+Im Zip liegen oben nur zwei Dateien, `ANLEITUNG.txt` und `bearbeiten.html` (das Werkzeug, bleibt auf dem Computer des Kunden). Alles andere liegt im Ordner `hochladen/` und kommt auf den Webspace: `index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `.htaccess` (HTTPS, Fehlerseite, schnelleres Laden, Sicherheits-Header), `robots.txt`, `sitemap.xml` (nur mit `webadresse`), Icons (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) und `bilder/`.
 
 **Wichtig:** Der Kunde muss **vor** dem Hochladen HTTPS (SSL-Zertifikat) bei seinem Anbieter aktivieren, sonst ist die Seite durch die Weiterleitung in der `.htaccess` nicht erreichbar. Das steht in der Anleitung.
 
@@ -85,7 +85,7 @@ Für jede Website gelten feste Qualitäts-Regeln (Sicherheit, HTTPS, Datenschutz
 
 Jede Seite (Demo, Vorschau, fertig) bekommt das Werkzeug `bearbeiten.html` mit. Damit ändert der Kunde ohne Vorkenntnisse **Öffnungszeiten, Feiertage/Urlaub mit Hinweis, Speisekarte, Events und Bewertungen**:
 
-1. `www.<seine-adresse>/bearbeiten.html` öffnen (lädt die aktuelle Website automatisch). Ohne Webspace: `bearbeiten.html` doppelklicken und `index.html` auswählen.
+1. Im Zip `bearbeiten.html` doppelklicken und `index.html` aus `hochladen/` auswählen. Das Werkzeug wird nicht auf den Webspace geladen.
 2. Ändern, mit „Vorschau“ ansehen, „Speichern“: es entsteht eine neue `index.html`.
 3. Diese eine Datei auf den Webspace hochladen (alte ersetzen).
 

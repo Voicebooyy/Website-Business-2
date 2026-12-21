@@ -227,9 +227,10 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   try {
     execFileSync('python3', [path.join(ROOT, 'neue-kundenseite.py'), path.join(tmp, 'kunde.json'), '--modus', 'fertig'], { cwd: ROOT, stdio: 'pipe' });
     const liste = execFileSync('python3', ['-c', 'import zipfile,sys; print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))', zip]).toString().split('\n');
-    chk('Zip enthält alles inkl. bearbeiten.html', ['index.html', 'bearbeiten.html', 'impressum.html', 'datenschutz.html', 'LIESMICH-UEBERGABE.txt', 'bilder/titelbild-1200.webp'].every(x => liste.includes(x)), liste.join(' '));
-    const liesmich = fs.readFileSync(path.join(aus, 'LIESMICH-UEBERGABE.txt'), 'utf8');
-    chk('Anleitung mit persönlichem Link', liesmich.includes('https://www.testcafe-lindenhof.example/bearbeiten.html') && !liesmich.includes('{{'));
+    chk('Zip: oben nur Anleitung + Werkzeug, die Website im Ordner „hochladen“', ['ANLEITUNG.txt', 'bearbeiten.html', 'hochladen/index.html', 'hochladen/impressum.html', 'hochladen/datenschutz.html', 'hochladen/bilder/titelbild-1200.webp'].every(x => liste.includes(x))
+      && liste.filter(x => x && !x.includes('/')).sort().join() === 'ANLEITUNG.txt,bearbeiten.html' && !liste.includes('hochladen/bearbeiten.html'), liste.join(' '));
+    const liesmich = fs.readFileSync(path.join(aus, 'ANLEITUNG.txt'), 'utf8');
+    chk('Anleitung: Name eingesetzt, keine Platzhalter, Werkzeug wird nicht hochgeladen', liesmich.includes('Testcafé Lindenhof') && !liesmich.includes('{{') && /NICHT hochgeladen/.test(liesmich));
     const fertig = fs.readFileSync(path.join(aus, 'index.html'), 'utf8');
     chk('fertige Seite: Events/Bewertungen leer und unsichtbar, keine Demo-Teile, für Google sichtbar',
       fertig.includes('<section id="events" hidden>') && fertig.includes('<li hidden><a href="#events">') && fertig.includes('<section id="bewertungen" hidden>')

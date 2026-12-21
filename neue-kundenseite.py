@@ -431,7 +431,7 @@ def sammle_warnungen(c, modus):
             w.append("„hoster“ fehlt – in der Datenschutzerklärung steht dann ein Platzhalter.")
         if not c.get("webadresse"):
             w.append("„webadresse“ fehlt – ohne sie gibt es keine Bildvorschau beim Teilen (WhatsApp, E-Mail), keine sitemap.xml, "
-                     "keinen Link zum Bearbeiten-Werkzeug in der Anleitung und die 404-Seite sieht auf Unterseiten ohne Layout aus.")
+                     "die 404-Seite sieht auf Unterseiten ohne Layout aus.")
         w.append("Impressum und Datenschutz sind Vorlagen aus den Kundendaten: bitte prüfen lassen (z. B. mit einem Generator).")
     f = {**STANDARD_FARBEN, **c.get("farben", {})}
     for name, vordergrund, grund, minimum in [
@@ -790,16 +790,15 @@ def baue(c, modus, json_ordner, ausgabe):
 
 
 def schreibe_uebergabe(c, ausgabe):
-    text = (VORLAGE / "uebergabe.txt").read_text(encoding="utf-8")
-    web = c.get("webadresse", "")
-    link = (web if web.endswith("/") else web + "/") + "bearbeiten.html" if web else "Ihre Adresse mit /bearbeiten.html dahinter, z. B. www.ihr-cafe.de/bearbeiten.html"
-    text = text.replace("{{name}}", c["name"]).replace("{{bearbeiten_link}}", link)
-    (ausgabe / "LIESMICH-UEBERGABE.txt").write_text(text, encoding="utf-8")
+    text = (VORLAGE / "uebergabe.txt").read_text(encoding="utf-8").replace("{{name}}", c["name"])
+    (ausgabe / "ANLEITUNG.txt").write_text(text, encoding="utf-8")
     zip_pfad = ausgabe.parent / f"{ausgabe.name}.zip"
-    with zipfile.ZipFile(zip_pfad, "w", zipfile.ZIP_DEFLATED) as z:  # Dateien liegen direkt im Zip-Stamm (kein Extra-Ordner)
+    lose = {"ANLEITUNG.txt", "bearbeiten.html"}  # nur diese zwei liegen oben, alles andere im Ordner „hochladen“
+    with zipfile.ZipFile(zip_pfad, "w", zipfile.ZIP_DEFLATED) as z:
         for datei in sorted(ausgabe.rglob("*")):
             if datei.is_file():
-                z.write(datei, datei.relative_to(ausgabe))
+                rel = datei.relative_to(ausgabe).as_posix()
+                z.write(datei, rel if rel in lose else "hochladen/" + rel)
     return zip_pfad
 
 

@@ -58,7 +58,7 @@ node tests/bearbeiten.test.js     # Bearbeiten-Werkzeug wie ein Kunde
 ## Beim Bauen einer Kundenseite (`--modus fertig`)
 1. Warnungen des Skripts alle abarbeiten (Beispielwerte, Alt-Texte, Titelbild-Kontrast, `webadresse`, `hoster`).
 2. Abnahme-Checkliste im privaten Repo durchgehen (inkl. Werkzeug-Test).
-3. Zip kontrollieren: `index.html`, `bearbeiten.html`, `404.html`, `.htaccess`, Icons, `robots.txt`, `sitemap.xml`, `LIESMICH-UEBERGABE.txt`.
+3. Zip kontrollieren: oben nur `ANLEITUNG.txt` und `bearbeiten.html`, im Ordner `hochladen/` die Website (`index.html`, `404.html`, `.htaccess`, Icons, `robots.txt`, `sitemap.xml`, `bilder/`).
 4. Der Kunde muss **vor dem Hochladen HTTPS beim Anbieter aktivieren** (Punkt 2), sonst ist die Seite nach dem Hochladen der `.htaccess` nicht erreichbar.
 
 ## Bewusst offen / nicht geprüft

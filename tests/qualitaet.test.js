@@ -74,7 +74,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
       && h.includes('ErrorDocument 404 /ausgabe/testcafe-qualitaet/404.html') && h.includes('DEFLATE') && h.includes('ExpiresByType font/woff2') && h.includes('X-Content-Type-Options'); })());
     chk('Fertig: alles Wichtige im Zip (auch .htaccess, 404.html, Icons, robots.txt, sitemap.xml)', (() => {
       const l = execFileSync('python3', ['-c', 'import zipfile,sys; print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))', fertig.zip]).toString().split('\n');
-      return ['.htaccess', '404.html', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'index.html', 'bearbeiten.html'].every(f => l.includes(f)); })());
+      return ['.htaccess', '404.html', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'index.html'].every(f => l.includes('hochladen/' + f)) && l.includes('bearbeiten.html') && l.includes('ANLEITUNG.txt'); })());
     for (const [sl, web, erwartet] of [['testcafe-unterordner', 'https://www.beispiel.example/cafe', 'ErrorDocument 404 /cafe/404.html']]) {
       const x = baue({ ...basis, name: 'Testcafé Unterordner', webadresse: web }, sl); gebaut.push(x);
       chk('Fertig: Website im Unterordner → 404-Pfad und Sitemap passen', lies(x.dir, '.htaccess').includes(erwartet) && lies(x.dir, 'sitemap.xml').includes('<loc>https://www.beispiel.example/cafe/</loc>'));
