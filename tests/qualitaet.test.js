@@ -251,7 +251,12 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
         const gesendet = []; await ctx.route('https://formsubmit.co/**', r => { gesendet.push(r.request().postData()); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
         const kb = await p.evaluate(() => performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation')).reduce((s, e) => s + e.transferSize, 0) / 1024);
         chk('Startseite: höchstens 500 KB', kb > 0 && kb <= 500, kb);
-        await p.click('.halt'); chk('Startseite: Bewegung lässt sich anhalten', await p.$eval('.screen img', i => getComputedStyle(i).animationPlayState) === 'paused');
+for (const [n, br] of [['laptop', 1280], ['phone', 390]]) {
+          const f = await (await p.$(`.${n} iframe`)).contentFrame(); await f.waitForSelector('#karte');
+          await p.hover(`.${n} .screen`); await p.mouse.wheel(0, 400); await p.waitForTimeout(600);
+          const g = await p.$eval(`.${n} iframe`, i => { const x = i.getBoundingClientRect(), s = i.parentNode; return Math.abs(x.width - s.clientWidth) + Math.abs(x.height - s.clientHeight); });
+          chk(`Startseite, ${n}: echte Beispielseite passt genau ins Gerät und lässt sich scrollen`, g < 3 && await f.evaluate(() => scrollY > 100 && innerWidth) === br && !(await f.isVisible('.demo')), g);
+        }
         await p.click('.c-send'); chk('Startseite, Formular: leer → Fehlermeldung', await p.isVisible('.c-err') && !gesendet.length);
         await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', 'anna@@test'); await p.waitForTimeout(3200);
         await p.click('.c-send'); chk('Startseite, Formular: ungültige E-Mail → Fehlermeldung', /gültige/.test(await p.textContent('.c-err')) && !gesendet.length);

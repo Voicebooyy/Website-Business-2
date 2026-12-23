@@ -24,94 +24,84 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt). Farben der Beispielseite, aber bewusst eigener Look: hell, viel Grün, eigene Überschriften-Schrift */
+  /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt). Farben der Beispielseite, aber bewusst eigener Aufbau: Kacheln statt Abschnitte, Braun ohne Grün, eigene Überschriften-Schrift */
   @font-face { font-family: "Familjen Grotesk"; src: url("schrift/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
   :root {
-    --sec: 112px;
-    --bg: #f6f1e9; --paper: #fbf7f1; --soft: #ede4d6; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; --sage: #4d6647; --sage-soft: #e1e6d8;
+    --bg: #f6f1e9; --paper: #fbf7f1; --soft: #ede4d6; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9;
     --radius: 6px;
     --shadow: 0 8px 24px rgba(42,29,21,.14);
-    --gutter: max(24px, calc((100vw - 1152px) / 2));
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; background: var(--sage); overscroll-behavior-y: none; overflow-x: clip; }
+  html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, summary, .brand { font-family: "Familjen Grotesk", system-ui, sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-  h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
   h3 { font-size: 1.5rem; }
   p { text-wrap: pretty; }
   a { color: inherit; text-underline-offset: 4px; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
-  .green a:focus-visible, footer a:focus-visible { outline-color: var(--bg); }
-  img { display: block; width: 100%; height: auto; }
+  footer a:focus-visible { outline-color: var(--bg); }
   button { font: inherit; color: inherit; cursor: pointer; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  section { padding: var(--sec) 0; scroll-margin-top: 72px; }
   .muted { color: var(--muted); }
   .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: var(--radius); text-decoration: none; }
   .skip:focus { top: 12px; }
 
-  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand { padding-block: 12px; font-size: 1.5rem; color: var(--sage); text-decoration: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  .brand { padding-block: 12px; font-size: 1.5rem; text-decoration: none; }
   .top nav { display: flex; gap: 28px; }
   .top nav a { padding: 12px 0; font-weight: 500; text-decoration: none; }
   .top nav a:hover { text-decoration: underline; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border: 0; border-radius: var(--radius); background: var(--sage); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s; }
-  .btn:hover { background: #3c5138; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border: 0; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; transition: background-color .2s; }
+  .btn:hover { background: #4a3528; }
   .btn.light { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
   .btn.light:hover { background: var(--soft); }
 
-  /* Startbereich: Satz links, Beispielseite auf Laptop und Handy rechts */
-  .hero { padding: 72px 0 88px; }
-  .hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(2.75rem, 5.2vw, 4.5rem); line-height: 1; letter-spacing: -.035em; }
-  .hero-sub { max-width: 42ch; margin-top: 24px; font-size: 1.25rem; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-  .devices { position: relative; padding: 0 0 32px 5%; }
-  .laptop { overflow: hidden; border: 12px solid var(--text); border-radius: 12px 12px 0 0; background: var(--text); }
-  .screen { aspect-ratio: 16 / 10; overflow: hidden; }
+  /* Startbereich: Satz in der Mitte, darunter die Geräte */
+  .hero { padding: 48px 0 64px; text-align: center; }
+  .hero h1 { max-width: 16ch; margin: 0 auto; font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.035em; }
+  .hero-sub { max-width: 48ch; margin: 24px auto 0; font-size: 1.25rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+
+  /* Laptop und Handy zeigen die echte Beispielseite, verkleinert auf die Gerätebreite (--s setzt das Script unten) */
+  .devices { display: grid; grid-template-columns: 10fr 3fr; gap: 40px; align-items: end; margin-top: 64px; }
+  .laptop .screen { aspect-ratio: 1280 / 800; border: 12px solid var(--text); border-bottom-width: 16px; border-radius: 12px 12px 0 0; }
   .base { height: 16px; margin: 0 -2%; border-radius: 0 0 12px 12px; background: #c9b9a8; }
-  .phone { position: absolute; left: -2%; bottom: 0; width: 23%; overflow: hidden; border: 6px solid var(--text); border-radius: 20px; box-shadow: var(--shadow); }
-  /* Der eine Hingucker: die Beispielseite läuft im Laptop langsam durch. 83.3 % = (Bildhöhe 3611 − Bildschirm 600) / 3611 */
-  .screen img { animation: lauf 45s 1.5s ease-in-out infinite alternate; }
-  .pause .screen img { animation-play-state: paused; }
-  @keyframes lauf { to { transform: translateY(-83.3%); } }
-  .halt { display: block; min-height: 44px; margin: 8px 0 0 auto; padding: 0 4px; border: 0; background: none; font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+  .phone .screen { aspect-ratio: 390 / 844; border: 8px solid var(--text); border-radius: 28px; box-shadow: var(--shadow); }
+  .screen { box-sizing: content-box; position: relative; overflow: hidden; background: var(--text); }
+  .screen iframe { position: absolute; top: 0; left: 0; border: 0; background: var(--bg); transform-origin: 0 0; transform: scale(var(--s, 1)); }
+  .laptop iframe { width: 1280px; height: 800px; }
+  .phone iframe { width: 390px; height: 844px; }
+  .hint { margin-top: 24px; font-size: .875rem; color: var(--muted); }
 
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 56px; list-style: none; }
-  .three h3 { margin-bottom: 12px; }
-  .green { background: var(--sage); color: var(--bg); }
+  /* Kacheln */
+  .tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding-bottom: 64px; }
+  .tile { grid-column: span 4; padding: 40px; border-radius: var(--radius); background: var(--soft); scroll-margin-top: 16px; }
+  .wide { grid-column: span 8; }
+  .half { grid-column: span 6; }
+  .dark { background: var(--text); color: var(--bg); }
+  .paper { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .short { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .short h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: .95; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; list-style: none; }
+  .three h3 { margin-bottom: 12px; font-size: 1.25rem; }
+  .three h3 span { display: block; margin-bottom: 8px; font-size: 2rem; line-height: 1; }
+  .questions { margin-top: 24px; }
 
-  .example { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
-  .example h2 + p { margin: 20px 0 32px; }
-  .example .cut { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .example .cut img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22.5%; }
-  .label { display: inline-block; margin-bottom: 16px; padding: 4px 12px; border-radius: var(--radius); background: var(--sage-soft); color: var(--sage); font-size: .875rem; font-weight: 600; }
-
-  .steps { background: var(--soft); }
-  .steps h3 span { display: block; margin-bottom: 12px; color: var(--sage); font-size: 3rem; line-height: 1; }
-  .promise { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
-  .promise p { padding: 24px; border-radius: var(--radius); background: var(--paper); }
-  .promise b { display: block; font-size: 1.25rem; }
-
-  .faq { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
   details { border-bottom: 1px solid var(--line); }
   details:first-child { border-top: 1px solid var(--line); }
   summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 1.25rem; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-weight: 400; color: var(--sage); }
+  summary::after { content: "+"; font-weight: 400; color: var(--muted); }
   details[open] summary::after { content: "\2212"; }
   details p { max-width: 60ch; padding-bottom: 24px; color: var(--muted); }
 
-  .contact { background: var(--sage-soft); }
-  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .contact h2 + p { margin-top: 20px; }
-  .about { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--sage); scroll-margin-top: 72px; }
-  .about h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  #kontakt { grid-row: span 2; }
+  #ueber-uns p, #kontakt h2 + p { margin-top: 16px; }
   .mail { display: inline-block; padding: 12px 0; font-weight: 600; }
-  .panel { padding: 32px; border-radius: var(--radius); background: var(--paper); }
+  .panel { margin-top: 16px; }
   .c-form label { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: .875rem; font-weight: 500; }
   .c-form label small { font-weight: 400; color: var(--muted); }
   .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 16px; border: 1px solid #8f8175; border-radius: var(--radius); background: #fff; color: var(--text); resize: none; }
@@ -123,144 +113,118 @@
   .c-send:disabled { opacity: .6; cursor: default; }
   .c-legal { margin-top: 12px; font-size: .75rem; color: var(--muted); }
   details a, .c-legal a { display: inline-block; padding: 12px 0; }  /* Tippfläche mindestens 44 px */
-  .c-legal a { padding: 14px 0; }
+  .c-legal a { display: block; width: fit-content; padding: 14px 0; }
   .c-done:focus { outline: none; }
 
-  footer { background: var(--sage); color: var(--bg); padding: 40px 0; }
+  footer { background: var(--text); color: var(--bg); padding: 40px 0; }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
-  footer .brand { color: var(--bg); }
 
   @media (max-width: 999px) {
-    :root { --sec: 80px; }
-    .hero { padding: 48px 0 64px; }
-    .hero .wrap, .three, .example, .faq, .contact .wrap { grid-template-columns: 1fr; }
-    .hero .wrap { gap: 48px; }
-    .three { gap: 40px; margin-top: 40px; }
-    .example, .faq, .contact .wrap { gap: 40px; }
-    .about { margin-top: 40px; }
+    .tile, .wide, .half { grid-column: span 12; }
+    .short { grid-column: span 6; }
   }
   @media (max-width: 760px) {
-    :root { --sec: 64px; }
-    .top { height: 64px; }
-    .top nav { gap: 20px; }
-    .top nav a { font-size: .875rem; }
-    .top nav .pc { display: none; }  /* sonst zu eng neben dem Namen */
-    .hero { padding-top: 40px; }
+    .hero { padding: 32px 0 48px; }
     .hero-sub { font-size: 1.125rem; margin-top: 16px; }
-    .laptop { border-width: 8px; }
-    .phone { border-width: 4px; border-radius: 12px; }
-    .promise { grid-template-columns: 1fr; margin-top: 40px; }
-    .panel { padding: 24px 20px; }
+    /* Handy: nur das Handy zeigen, ein Laptop wäre hier unlesbar klein; seitlich bleibt Platz zum Weiterscrollen der Startseite */
+    .devices { grid-template-columns: 232px; justify-content: center; margin-top: 40px; }
+    .laptop, .hint .pc { display: none; }
+    .tile { padding: 28px 20px; }
+    .short { grid-column: span 12; gap: 16px; }
+    .three { grid-template-columns: 1fr; margin-top: 28px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .screen img { animation: none; } .halt { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
 </head>
 <body>
 
 <a class="skip" href="#start">Zum Inhalt springen</a>
 
-<header class="top">
+<header class="wrap top">
   <a class="brand" href="#start">Polywerk</a>
   <nav aria-label="Hauptmenü">
-    <a class="pc" href="#beispiel">Beispiel</a>
-    <a class="pc" href="#ablauf">Ablauf</a>
     <a href="#fragen">Fragen</a>
-    <a class="pc" href="#ueber-uns">Über uns</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
 </header>
 
-<main>
-<div class="hero" id="start"><div class="wrap">
-  <div>
-    <h1>Ihr Café verdient eine gute Website</h1>
-    <p class="hero-sub">Wir gestalten Websites für Cafés: mit Speisekarte, Öffnungszeiten und Fotos, für Handy und Computer.</p>
-    <div class="actions">
-      <a class="btn" href="beispiel/">Beispielseite ansehen</a>
-      <a class="btn light" href="#kontakt">Kontakt</a>
+<main class="wrap">
+<div class="hero" id="start">
+  <h1>Ihr Café verdient eine gute Website</h1>
+  <p class="hero-sub">Wir gestalten Websites für Cafés: mit Speisekarte, Öffnungszeiten und Fotos, für Handy und Computer.</p>
+  <div class="actions">
+    <a class="btn" href="beispiel/">Beispielseite ansehen</a>
+    <a class="btn light" href="#kontakt">Kontakt</a>
+  </div>
+  <div class="devices">
+    <div class="laptop"><div class="screen"><iframe src="beispiel/" width="1280" height="800" title="Beispielseite Muster-Café am Laptop" loading="lazy"></iframe></div><div class="base"></div></div>
+    <div class="phone"><div class="screen"><iframe src="beispiel/" width="390" height="844" title="Beispielseite Muster-Café am Handy" loading="lazy"></iframe></div></div>
+  </div>
+  <p class="hint">Probieren Sie es aus: Sie können scrollen und klicken<span class="pc">, im Laptop und im Handy</span>. Das Muster-Café ist ein Beispiel, kein echtes Café.</p>
+</div>
+
+<div class="tiles">
+  <section class="tile wide dark">
+    <h2>Warum Google und Instagram allein nicht reichen</h2>
+    <ul class="three">
+      <li><h3>Ihre Karte, aktuell</h3><p>Bei Google stehen oft alte Fotos der Speisekarte. Auf Ihrer Website steht, was es wirklich gibt.</p></li>
+      <li><h3>Offen oder zu?</h3><p>Die Seite zeigt „Geöffnet“ oder „Geschlossen“ an. Feiertage und Urlaub tragen Sie einfach ein.</p></li>
+      <li><h3>Für alle Gäste</h3><p>Nicht jeder hat Instagram. Ihre Website öffnet sich ohne Konto.</p></li>
+    </ul>
+  </section>
+  <section class="tile short">
+    <h2>Kein Abo</h2>
+    <p>Sie zahlen einmal. Danach kostet die Website bei uns nichts mehr.</p>
+  </section>
+  <section class="tile short paper">
+    <h2>30 Tage Garantie</h2>
+    <p>Was nach der Übergabe nicht funktioniert, beheben wir 30 Tage lang kostenlos.</p>
+  </section>
+  <section class="tile wide" id="ablauf">
+    <h2>So läuft es ab</h2>
+    <ol class="three">
+      <li><h3><span>1</span>Vorschau</h3><p>Wir bauen eine kostenlose Vorschau mit den Texten und Fotos Ihres Cafés. Sie sagen uns, was anders sein soll.</p></li>
+      <li><h3><span>2</span>Fertige Website</h3><p>Gefällt sie Ihnen, machen wir ein Angebot. Danach bekommen Sie alle Dateien mit einer Anleitung.</p></li>
+      <li><h3><span>3</span>Selbst ändern</h3><p>Öffnungszeiten, Urlaub, Speisekarte und Veranstaltungen ändern Sie selbst, ohne Vorkenntnisse.</p></li>
+    </ol>
+  </section>
+  <section class="tile half paper" id="fragen">
+    <h2>Häufige Fragen</h2>
+    <div class="questions">
+      <details><summary>Was kostet die Website?</summary><p>Sie zahlen einmal einen Festpreis. Den nennen wir Ihnen nach der Vorschau, bevor Sie sich entscheiden.</p></details>
+      <details><summary>Was kostet sie danach im Monat?</summary><p>Bei uns nichts. Sie zahlen nur Webspace und Internetadresse bei einem Anbieter Ihrer Wahl, meist wenige Euro im Monat.</p></details>
+      <details><summary>Kann ich später selbst etwas ändern?</summary><p>Ja: Öffnungszeiten, Feiertage, Urlaub, Speisekarte, Veranstaltungen und Bewertungen. <a href="beispiel/bearbeiten.html">Hier können Sie es ausprobieren.</a></p></details>
+      <details><summary>Gehört mir die Website?</summary><p>Sie bekommen alle Dateien und dürfen die Website unbegrenzt nutzen und ändern.</p></details>
+      <details><summary>Wie kommt die Website ins Internet?</summary><p>Sie bekommen von uns eine einfache Anleitung. Der Support Ihres Anbieters oder jemand mit IT-Kenntnissen kann die Dateien damit schnell hochladen.</p></details>
     </div>
-  </div>
-  <div>
-    <div class="devices">
-      <div class="laptop"><div class="screen"><img src="bilder/beispielseite-lang.webp" width="960" height="3611" alt="Beispielseite Muster-Café auf dem Laptop, sie läuft langsam von oben nach unten durch" fetchpriority="high"></div></div>
-      <div class="base"></div>
-      <div class="phone"><img src="bilder/beispielseite-handy.webp" width="390" height="664" alt="Startbereich der Beispielseite auf dem Handy"></div>
-    </div>
-    <button class="halt" type="button" hidden>Bewegung anhalten</button>
-  </div>
-</div></div>
-
-<section class="green"><div class="wrap">
-  <h2>Warum Google und Instagram allein nicht reichen</h2>
-  <ul class="three">
-    <li><h3>Ihre Karte, aktuell</h3><p>Bei Google stehen oft alte Fotos der Speisekarte. Auf Ihrer Website steht, was es wirklich gibt und was es kostet.</p></li>
-    <li><h3>Gleich sehen, ob offen ist</h3><p>Die Seite zeigt „Geöffnet“ oder „Geschlossen“ an. Feiertage und Urlaub tragen Sie einfach ein.</p></li>
-    <li><h3>Für alle Gäste</h3><p>Nicht jeder hat Instagram. Ihre Website öffnet sich ohne Konto und sieht so aus, wie Sie es möchten.</p></li>
-  </ul>
-</div></section>
-
-<section id="beispiel"><div class="wrap example">
-  <a class="cut" href="beispiel/"><img src="bilder/beispielseite-lang.webp" width="960" height="720" alt="Zur Beispielseite: Speisekarte des Muster-Cafés mit Gerichten und Preisen" loading="lazy"></a>
-  <div>
-    <p class="label">Beispiel, kein echtes Café</p>
-    <h2>So kann Ihre Seite aussehen</h2>
-    <p class="muted">Das Muster-Café haben wir erfunden, die Website funktioniert wirklich. Klicken Sie sich durch Speisekarte, Veranstaltungen und Öffnungszeiten.</p>
-    <a class="btn light" href="beispiel/">Muster-Café öffnen</a>
-  </div>
-</div></section>
-
-<section id="ablauf" class="steps"><div class="wrap">
-  <h2>So läuft es ab</h2>
-  <ol class="three">
-    <li><h3><span>1</span>Vorschau</h3><p>Wir bauen eine kostenlose Vorschau mit den Texten und Fotos Ihres Cafés. Sie sagen uns, was anders sein soll.</p></li>
-    <li><h3><span>2</span>Fertige Website</h3><p>Gefällt Ihnen die Vorschau, machen wir Ihnen ein Angebot. Danach bekommen Sie alle Dateien mit einer Anleitung zum Veröffentlichen.</p></li>
-    <li><h3><span>3</span>Selbst ändern</h3><p>Öffnungszeiten, Urlaub, Speisekarte und Veranstaltungen ändern Sie jederzeit selbst, ohne Vorkenntnisse.</p></li>
-  </ol>
-  <div class="promise">
-    <p><b>Kein Abo</b>Sie zahlen einmal. Danach kostet die Website bei uns nichts mehr.</p>
-    <p><b>30 Tage Fehler-Garantie</b>Was nach der Übergabe nicht funktioniert, beheben wir kostenlos.</p>
-  </div>
-</div></section>
-
-<section id="fragen"><div class="wrap faq">
-  <h2>Häufige Fragen</h2>
-  <div>
-    <details><summary>Was kostet die Website?</summary><p>Sie zahlen einmal einen Festpreis. Den nennen wir Ihnen nach der Vorschau, bevor Sie sich entscheiden.</p></details>
-    <details><summary>Was kostet sie danach im Monat?</summary><p>Bei uns nichts. Sie zahlen nur Webspace und Internetadresse bei einem Anbieter Ihrer Wahl, meist wenige Euro im Monat.</p></details>
-    <details><summary>Kann ich später selbst etwas ändern?</summary><p>Ja: Öffnungszeiten, Feiertage, Urlaub, Speisekarte, Veranstaltungen und Bewertungen. <a href="beispiel/bearbeiten.html">Hier können Sie es ausprobieren.</a></p></details>
-    <details><summary>Gehört mir die Website?</summary><p>Sie bekommen alle Dateien und dürfen die Website unbegrenzt nutzen und ändern.</p></details>
-    <details><summary>Wie kommt die Website ins Internet?</summary><p>Sie bekommen von uns eine einfache Anleitung. Der Support Ihres Anbieters oder jemand mit IT-Kenntnissen kann die Dateien damit schnell hochladen.</p></details>
-  </div>
-</div></section>
-
-<section id="kontakt" class="contact"><div class="wrap">
-  <div>
+  </section>
+  <section class="tile half" id="kontakt">
     <h2>Schreiben Sie uns</h2>
-    <p>Name und Café genügen, dazu Telefon oder E-Mail. Wir melden uns persönlich bei Ihnen.</p>
+    <p>Wir melden uns persönlich bei Ihnen.</p>
     <a class="mail" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9">nicolas@polywerk-websites.de</a>
-    <div class="about" id="ueber-uns">
-      <h2>Über uns</h2>
-      <p>Hinter Polywerk steht Nicolas&nbsp;H. Wir machen Websites für Cafés. Von der ersten E-Mail bis zur Übergabe schreiben Sie direkt mit Nicolas.</p>
+    <!-- ohne JavaScript bleibt das Formular unsichtbar, die E-Mail-Adresse darüber genügt -->
+    <div class="panel" hidden>
+      <form class="c-form" novalidate>
+        <label>Ihr Name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Ihr Café<input name="cafe" autocomplete="organization" maxlength="100" required></label>
+        <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" maxlength="120" required></label>
+        <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" maxlength="1500"></textarea></label>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="c-err" role="alert" hidden></p>
+        <button class="btn c-send" type="submit">Absenden</button>
+        <p class="c-legal">Ihre Angaben gehen per E-Mail an Polywerk (über den Dienst FormSubmit) und werden nur für Ihre Anfrage genutzt. <a href="beispiel/datenschutz.html#kontaktformular" target="_blank" rel="noopener">Datenschutz</a></p>
+      </form>
+      <div class="c-done" tabindex="-1" hidden>
+        <h3>Nachricht ist angekommen</h3>
+        <p class="muted">Danke! Wir melden uns bald bei Ihnen.</p>
+      </div>
     </div>
-  </div>
-  <!-- ohne JavaScript bleibt das Formular unsichtbar, die E-Mail-Adresse links genügt -->
-  <div class="panel" hidden>
-    <form class="c-form" novalidate>
-      <label>Ihr Name<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Ihr Café<input name="cafe" autocomplete="organization" maxlength="100" required></label>
-      <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" maxlength="120" required></label>
-      <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" maxlength="1500"></textarea></label>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="c-err" role="alert" hidden></p>
-      <button class="btn c-send" type="submit">Absenden</button>
-      <p class="c-legal">Ihre Angaben gehen per E-Mail an Polywerk (über den Dienst FormSubmit) und werden nur für Ihre Anfrage genutzt. <a href="beispiel/datenschutz.html#kontaktformular" target="_blank" rel="noopener">Datenschutz</a></p>
-    </form>
-    <div class="c-done" tabindex="-1" hidden>
-      <h3>Nachricht ist angekommen</h3>
-      <p class="muted">Danke! Wir melden uns bald bei Ihnen.</p>
-    </div>
-  </div>
-</div></section>
+  </section>
+  <section class="tile half dark" id="ueber-uns">
+    <h2>Über uns</h2>
+    <p>Hinter Polywerk steht Nicolas&nbsp;H. Wir machen Websites für Cafés. Von der ersten E-Mail bis zur Übergabe schreiben Sie direkt mit Nicolas.</p>
+  </section>
+</div>
 </main>
 
 <footer><div class="wrap foot">
@@ -269,13 +233,22 @@
 </div></footer>
 
 <script>
-  (function () {
-    var halt = document.querySelector('.halt');
-    halt.hidden = false;
-    halt.addEventListener('click', function () {
-      halt.textContent = document.body.classList.toggle('pause') ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
-    });
-  })();
+  // Geräte: Beispielseite auf die Gerätebreite verkleinern
+  document.querySelectorAll('.screen').forEach(function (screen) {
+    var frame = screen.firstElementChild;
+    function passen() { screen.style.setProperty('--s', screen.clientWidth / frame.width); }
+    passen(); addEventListener('resize', passen);
+    function einrichten() {
+      var d = frame.contentDocument;
+      if (!d || !d.head || d.URL === 'about:blank') return;
+      var stil = d.createElement('style');
+      // ohne Hinweis-Pille; am Ende der Beispielseite scrollt die Startseite weiter
+      stil.textContent = 'html{overscroll-behavior:auto!important}.demo{display:none!important}.callbar{padding-right:0!important}' + (frame.width < 1000 ? 'html{scrollbar-width:none}.hero{min-height:calc(100svh - 64px)!important}' : '');
+      d.head.appendChild(stil);
+    }
+    frame.addEventListener('load', einrichten);
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') einrichten();  // war schneller fertig als dieses Script
+  });
 
   // Kontakt-Formular: gleiche Prüfung und gleicher Spam-Schutz wie im Kontakt-Fenster der Beispielseite (vorlage/index.html), Änderungen dort auch hier machen
   (function () {
