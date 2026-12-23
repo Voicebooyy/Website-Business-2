@@ -247,7 +247,22 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
       const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, klein: [...document.querySelectorAll('a:not(.skip)')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44).map(e => e.textContent), anker: [...document.querySelectorAll('a[href^="#"]')].filter(e => !document.querySelector(e.getAttribute('href'))).length }));
       chk(`Startseite ${w} px: nichts läuft über, Tippflächen, Anker, keine Fremd- oder Fehlanfragen`, r.sw <= r.iw && !r.klein.length && !r.anker && !fremd.length && !fehlt.length, JSON.stringify({ ...r, fremd, fehlt }));
       if (axe) { await p.addScriptTag({ content: axe.source }); const v = await p.evaluate(async () => (await axe.run()).violations.map(x => x.id)); chk(`Startseite ${w} px: axe-core`, v.length === 0, v.join(', ')); }
-      if (w === 1280) { await p.click('.hero .btn.cream'); await p.waitForLoadState(); chk('Startseite: Hauptknopf öffnet die Beispielseite', /Muster-Café/.test(await p.title()) && p.url() === ORIGIN + '/beispiel/', p.url()); }
+      if (w === 1280) {
+        const gesendet = []; await ctx.route('https://formsubmit.co/**', r => { gesendet.push(r.request().postData()); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+        const kb = await p.evaluate(() => performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation')).reduce((s, e) => s + e.transferSize, 0) / 1024);
+        chk('Startseite: höchstens 500 KB', kb > 0 && kb <= 500, kb);
+        await p.click('.halt'); chk('Startseite: Bewegung lässt sich anhalten', await p.$eval('.screen img', i => getComputedStyle(i).animationPlayState) === 'paused');
+        await p.click('.c-send'); chk('Startseite, Formular: leer → Fehlermeldung', await p.isVisible('.c-err') && !gesendet.length);
+        await p.fill('[name=name]', 'Anna'); await p.fill('[name=cafe]', 'Café Test'); await p.fill('[name=kontakt]', 'anna@@test'); await p.waitForTimeout(3200);
+        await p.click('.c-send'); chk('Startseite, Formular: ungültige E-Mail → Fehlermeldung', /gültige/.test(await p.textContent('.c-err')) && !gesendet.length);
+        await p.fill('[name=kontakt]', 'anna@test.de'); await p.click('.c-send'); await p.waitForSelector('.c-done', { state: 'visible' });
+        chk('Startseite, Formular: gültige Anfrage wird gesendet', gesendet.length === 1 && /Café Test/.test(gesendet[0]));
+        await p.reload(); await p.fill('[name=name]', 'Bot'); await p.fill('[name=cafe]', 'Bot'); await p.fill('[name=kontakt]', 'bot@test.de'); await p.click('.c-send');
+        chk('Startseite, Formular: unter 3 s abgewiesen', gesendet.length === 1 && /schnell/.test(await p.textContent('.c-err')));
+        await p.evaluate(() => { document.querySelector('[name=_honey]').value = 'x'; }); await p.click('.c-send');
+        chk('Startseite, Formular: Lockfeld wird still verworfen', gesendet.length === 1 && await p.isVisible('.c-done'));
+        await p.click('.hero .btn'); await p.waitForLoadState(); chk('Startseite: Hauptknopf öffnet die Beispielseite', /Muster-Café/.test(await p.title()) && p.url() === ORIGIN + '/beispiel/', p.url());
+      }
       await ctx.close();
     }
   } finally {

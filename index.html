@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polywerk – Websites für Cafés</title>
+<link rel="preload" href="schrift/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Wir gestalten Websites für Cafés, mit Speisekarte, Öffnungszeiten und Fotos. Sehen Sie sich unsere Beispielseite an.">
 <meta name="theme-color" content="#f6f1e9">
 <!-- Nicht bei Google zeigen (wie Demo und Vorschauen); für Google hier entfernen UND robots.txt anpassen -->
@@ -23,87 +24,135 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt). Farben, Radius und Abstände wie in vorlage/index.html */
+  /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt). Farben der Beispielseite, aber bewusst eigener Look: hell, viel Grün, eigene Überschriften-Schrift */
+  @font-face { font-family: "Familjen Grotesk"; src: url("schrift/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
   :root {
-    --sec: 96px;
-    --bg: #f6f1e9; --soft: #ede4d6; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9;
+    --sec: 112px;
+    --bg: #f6f1e9; --paper: #fbf7f1; --soft: #ede4d6; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9; --sage: #4d6647; --sage-soft: #e1e6d8;
     --radius: 6px;
     --shadow: 0 8px 24px rgba(42,29,21,.14);
     --gutter: max(24px, calc((100vw - 1152px) / 2));
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; background: var(--sage); overscroll-behavior-y: none; overflow-x: clip; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-  h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
+  h1, h2, h3, summary, .brand { font-family: "Familjen Grotesk", system-ui, sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  h3 { font-size: 1.5rem; }
   p { text-wrap: pretty; }
   a { color: inherit; text-underline-offset: 4px; }
-  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
-  .hero a:focus-visible, footer a:focus-visible { outline-color: var(--bg); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
+  .green a:focus-visible, footer a:focus-visible { outline-color: var(--bg); }
   img { display: block; width: 100%; height: auto; }
+  button { font: inherit; color: inherit; cursor: pointer; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  section { padding-top: var(--sec); scroll-margin-top: calc(88px - var(--sec)); }
+  section { padding: var(--sec) 0; scroll-margin-top: 72px; }
+  .muted { color: var(--muted); }
   .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: var(--radius); text-decoration: none; }
   .skip:focus { top: 12px; }
 
   .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand { padding-block: 12px; font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
+  .brand { padding-block: 12px; font-size: 1.5rem; color: var(--sage); text-decoration: none; }
   .top nav { display: flex; gap: 28px; }
-  .top nav a { padding: 12px 0; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
-  .top nav a:hover { color: var(--text); }
+  .top nav a { padding: 12px 0; font-weight: 500; text-decoration: none; }
+  .top nav a:hover { text-decoration: underline; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; transition: background-color .2s; }
-  .btn:hover { background: #4a3528; }
-  .btn.cream { background: var(--bg); color: var(--text); }
-  .btn.cream:hover { background: #fff; }
-  .btn.ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1.5px rgba(246,241,233,.6); }
-  .btn.ghost:hover { background: rgba(246,241,233,.14); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border: 0; border-radius: var(--radius); background: var(--sage); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s; }
+  .btn:hover { background: #3c5138; }
+  .btn.light { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+  .btn.light:hover { background: var(--soft); }
 
-  /* Startbereich: links der Satz, rechts ein Bild der Beispielseite */
-  .hero { background: var(--text); color: var(--bg); }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; min-height: min(calc(100vh - 72px), 760px); padding-block: 64px; }
-  .hero h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; }
-  .hero-sub { max-width: 46ch; margin-top: 24px; font-size: 1.25rem; color: rgba(246,241,233,.92); }
+  /* Startbereich: Satz links, Beispielseite auf Laptop und Handy rechts */
+  .hero { padding: 72px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.75rem, 5.2vw, 4.5rem); line-height: 1; letter-spacing: -.035em; }
+  .hero-sub { max-width: 42ch; margin-top: 24px; font-size: 1.25rem; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-  .shot { display: block; overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); }
+  .devices { position: relative; padding: 0 0 32px 5%; }
+  .laptop { overflow: hidden; border: 12px solid var(--text); border-radius: 12px 12px 0 0; background: var(--text); }
+  .screen { aspect-ratio: 16 / 10; overflow: hidden; }
+  .base { height: 16px; margin: 0 -2%; border-radius: 0 0 12px 12px; background: #c9b9a8; }
+  .phone { position: absolute; left: -2%; bottom: 0; width: 23%; overflow: hidden; border: 6px solid var(--text); border-radius: 20px; box-shadow: var(--shadow); }
+  /* Der eine Hingucker: die Beispielseite läuft im Laptop langsam durch. 83.3 % = (Bildhöhe 3611 − Bildschirm 600) / 3611 */
+  .screen img { animation: lauf 45s 1.5s ease-in-out infinite alternate; }
+  .pause .screen img { animation-play-state: paused; }
+  @keyframes lauf { to { transform: translateY(-83.3%); } }
+  .halt { display: block; min-height: 44px; margin: 8px 0 0 auto; padding: 0 4px; border: 0; background: none; font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 48px; list-style: none; }
-  .steps li { border-top: 1px solid var(--text); padding-top: 24px; }
-  .steps h3 { font-size: 1.5rem; margin-bottom: 16px; }
-  .steps p { color: var(--muted); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 56px; list-style: none; }
+  .three h3 { margin-bottom: 12px; }
+  .green { background: var(--sage); color: var(--bg); }
 
-  .soft { background: var(--soft); margin-top: var(--sec); padding: calc(var(--sec) * .75) 0; scroll-margin-top: 72px; }
-  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
-  .big { font-size: clamp(1.75rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.01em; }
-  .text { max-width: 520px; margin-top: 32px; color: var(--muted); font-size: 1.125rem; }
-  .soft + section { padding-top: calc(var(--sec) * .75); scroll-margin-top: 72px; }
-  #kontakt .btn { margin-top: 32px; }
+  .example { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+  .example h2 + p { margin: 20px 0 32px; }
+  .example .cut { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .example .cut img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22.5%; }
+  .label { display: inline-block; margin-bottom: 16px; padding: 4px 12px; border-radius: var(--radius); background: var(--sage-soft); color: var(--sage); font-size: .875rem; font-weight: 600; }
 
-  footer { margin-top: var(--sec); background: var(--text); color: #c9b9a8; padding: 56px 0 48px; font-size: .875rem; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .foot-name { color: var(--bg); font-size: 1.5rem; line-height: 1.1; }
-  .foot a { display: inline-block; padding: 12px 0; }
+  .steps { background: var(--soft); }
+  .steps h3 span { display: block; margin-bottom: 12px; color: var(--sage); font-size: 3rem; line-height: 1; }
+  .promise { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+  .promise p { padding: 24px; border-radius: var(--radius); background: var(--paper); }
+  .promise b { display: block; font-size: 1.25rem; }
+
+  .faq { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 1.25rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; color: var(--sage); }
+  details[open] summary::after { content: "\2212"; }
+  details p { max-width: 60ch; padding-bottom: 24px; color: var(--muted); }
+
+  .contact { background: var(--sage-soft); }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact h2 + p { margin-top: 20px; }
+  .about { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--sage); scroll-margin-top: 72px; }
+  .about h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  .mail { display: inline-block; padding: 12px 0; font-weight: 600; }
+  .panel { padding: 32px; border-radius: var(--radius); background: var(--paper); }
+  .c-form label { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: .875rem; font-weight: 500; }
+  .c-form label small { font-weight: 400; color: var(--muted); }
+  .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 16px; border: 1px solid #8f8175; border-radius: var(--radius); background: #fff; color: var(--text); resize: none; }
+  .c-form input:focus, .c-form textarea:focus { outline: 2px solid var(--text); outline-offset: 0; }
+  .c-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .c-err { margin-bottom: 16px; font-size: .875rem; font-weight: 500; color: #a3261b; }
+  .c-err a { display: inline-block; padding: 12px 0; color: inherit; font-weight: 600; }
+  .c-send { width: 100%; }
+  .c-send:disabled { opacity: .6; cursor: default; }
+  .c-legal { margin-top: 12px; font-size: .75rem; color: var(--muted); }
+  details a, .c-legal a { display: inline-block; padding: 12px 0; }  /* Tippfläche mindestens 44 px */
+  .c-legal a { padding: 14px 0; }
+  .c-done:focus { outline: none; }
+
+  footer { background: var(--sage); color: var(--bg); padding: 40px 0; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+  footer .brand { color: var(--bg); }
 
   @media (max-width: 999px) {
-    :root { --sec: 72px; }
-    .hero .wrap, .steps, .about { grid-template-columns: 1fr; }
-    .hero .wrap { gap: 48px; min-height: 0; }
-    .steps { gap: 40px; }
-    .about { gap: 24px; }
+    :root { --sec: 80px; }
+    .hero { padding: 48px 0 64px; }
+    .hero .wrap, .three, .example, .faq, .contact .wrap { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 48px; }
+    .three { gap: 40px; margin-top: 40px; }
+    .example, .faq, .contact .wrap { gap: 40px; }
+    .about { margin-top: 40px; }
   }
   @media (max-width: 760px) {
-    :root { --sec: 56px; }
+    :root { --sec: 64px; }
     .top { height: 64px; }
-    .brand { font-size: 1.25rem; }
     .top nav { gap: 20px; }
     .top nav a { font-size: .875rem; }
-    .hero .wrap { padding-block: 40px; gap: 40px; }
-    .hero-sub { font-size: 1rem; margin-top: 16px; }
-    .steps { margin-top: 28px; }
-    .text { margin-top: 20px; font-size: 1rem; }
+    .top nav .pc { display: none; }  /* sonst zu eng neben dem Namen */
+    .hero { padding-top: 40px; }
+    .hero-sub { font-size: 1.125rem; margin-top: 16px; }
+    .laptop { border-width: 8px; }
+    .phone { border-width: 4px; border-radius: 12px; }
+    .promise { grid-template-columns: 1fr; margin-top: 40px; }
+    .panel { padding: 24px 20px; }
   }
-  @media (max-width: 480px) { .top nav a[href="#ablauf"] { display: none; } }  /* sonst zu eng neben dem Namen */
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .top nav a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .screen img { animation: none; } .halt { display: none; } }
 </style>
 </head>
 <body>
@@ -113,8 +162,10 @@
 <header class="top">
   <a class="brand" href="#start">Polywerk</a>
   <nav aria-label="Hauptmenü">
-    <a href="#ablauf">Ablauf</a>
-    <a href="#ueber-uns">Über uns</a>
+    <a class="pc" href="#beispiel">Beispiel</a>
+    <a class="pc" href="#ablauf">Ablauf</a>
+    <a href="#fragen">Fragen</a>
+    <a class="pc" href="#ueber-uns">Über uns</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
 </header>
@@ -122,44 +173,157 @@
 <main>
 <div class="hero" id="start"><div class="wrap">
   <div>
-    <h1>Wir gestalten Websites für Cafés</h1>
-    <p class="hero-sub">Speisekarte, Öffnungszeiten und Fotos auf einer Seite, die auf dem Handy genauso gut aussieht wie am Computer.</p>
+    <h1>Ihr Café verdient eine gute Website</h1>
+    <p class="hero-sub">Wir gestalten Websites für Cafés: mit Speisekarte, Öffnungszeiten und Fotos, für Handy und Computer.</p>
     <div class="actions">
-      <a class="btn cream" href="beispiel/">Beispielseite ansehen</a>
-      <a class="btn ghost" href="#kontakt">Kontakt</a>
+      <a class="btn" href="beispiel/">Beispielseite ansehen</a>
+      <a class="btn light" href="#kontakt">Kontakt</a>
     </div>
   </div>
-  <a class="shot" href="beispiel/"><img src="bilder/beispielseite-1280.webp" srcset="bilder/beispielseite-640.webp 640w, bilder/beispielseite-1280.webp 1280w" sizes="(max-width: 999px) calc(100vw - 48px), 544px" width="1280" height="800" alt="Zur Beispielseite: Startbereich des Muster-Cafés mit Kaffee-Foto, Öffnungsstatus und Überschrift" fetchpriority="high"></a>
+  <div>
+    <div class="devices">
+      <div class="laptop"><div class="screen"><img src="bilder/beispielseite-lang.webp" width="960" height="3611" alt="Beispielseite Muster-Café auf dem Laptop, sie läuft langsam von oben nach unten durch" fetchpriority="high"></div></div>
+      <div class="base"></div>
+      <div class="phone"><img src="bilder/beispielseite-handy.webp" width="390" height="664" alt="Startbereich der Beispielseite auf dem Handy"></div>
+    </div>
+    <button class="halt" type="button" hidden>Bewegung anhalten</button>
+  </div>
 </div></div>
 
-<section id="ablauf"><div class="wrap">
-  <h2>So läuft es ab</h2>
-  <ol class="steps">
-    <li><h3>1. Vorschau</h3><p>Wir bauen eine kostenlose Vorschau mit den Texten und Fotos Ihres Cafés. Sie sagen uns, was anders sein soll.</p></li>
-    <li><h3>2. Fertige Website</h3><p>Gefällt Ihnen die Vorschau, machen wir Ihnen ein Angebot. Danach bekommen Sie alle Dateien mit einer Anleitung zum Veröffentlichen.</p></li>
-    <li><h3>3. Selbst ändern</h3><p>Öffnungszeiten, Urlaub, Speisekarte und Veranstaltungen ändern Sie jederzeit selbst, ohne Vorkenntnisse und ohne Abo bei uns.</p></li>
-  </ol>
+<section class="green"><div class="wrap">
+  <h2>Warum Google und Instagram allein nicht reichen</h2>
+  <ul class="three">
+    <li><h3>Ihre Karte, aktuell</h3><p>Bei Google stehen oft alte Fotos der Speisekarte. Auf Ihrer Website steht, was es wirklich gibt und was es kostet.</p></li>
+    <li><h3>Gleich sehen, ob offen ist</h3><p>Die Seite zeigt „Geöffnet“ oder „Geschlossen“ an. Feiertage und Urlaub tragen Sie einfach ein.</p></li>
+    <li><h3>Für alle Gäste</h3><p>Nicht jeder hat Instagram. Ihre Website öffnet sich ohne Konto und sieht so aus, wie Sie es möchten.</p></li>
+  </ul>
 </div></section>
 
-<section id="ueber-uns" class="soft"><div class="wrap about">
-  <h2>Über uns</h2>
+<section id="beispiel"><div class="wrap example">
+  <a class="cut" href="beispiel/"><img src="bilder/beispielseite-lang.webp" width="960" height="720" alt="Zur Beispielseite: Speisekarte des Muster-Cafés mit Gerichten und Preisen" loading="lazy"></a>
   <div>
-    <p class="big">Hinter Polywerk steht Nicolas&nbsp;H. Wir machen Websites für Cafés, die man auch selbst pflegen kann.</p>
-    <p class="text">Wer ein Café sucht, will wissen: Was gibt es, ist gerade offen und wie komme ich hin? Genau das zeigen unsere Seiten zuerst. Von der ersten E-Mail bis zur Übergabe schreiben Sie direkt mit Nicolas.</p>
+    <p class="label">Beispiel, kein echtes Café</p>
+    <h2>So kann Ihre Seite aussehen</h2>
+    <p class="muted">Das Muster-Café haben wir erfunden, die Website funktioniert wirklich. Klicken Sie sich durch Speisekarte, Veranstaltungen und Öffnungszeiten.</p>
+    <a class="btn light" href="beispiel/">Muster-Café öffnen</a>
   </div>
 </div></section>
 
-<section id="kontakt"><div class="wrap">
-  <h2>Kontakt</h2>
-  <p class="text">Schreiben Sie uns kurz, wie Ihr Café heißt. Wir melden uns per E-Mail bei Ihnen.</p>
-  <a class="btn" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9">E-Mail schreiben</a>
+<section id="ablauf" class="steps"><div class="wrap">
+  <h2>So läuft es ab</h2>
+  <ol class="three">
+    <li><h3><span>1</span>Vorschau</h3><p>Wir bauen eine kostenlose Vorschau mit den Texten und Fotos Ihres Cafés. Sie sagen uns, was anders sein soll.</p></li>
+    <li><h3><span>2</span>Fertige Website</h3><p>Gefällt Ihnen die Vorschau, machen wir Ihnen ein Angebot. Danach bekommen Sie alle Dateien mit einer Anleitung zum Veröffentlichen.</p></li>
+    <li><h3><span>3</span>Selbst ändern</h3><p>Öffnungszeiten, Urlaub, Speisekarte und Veranstaltungen ändern Sie jederzeit selbst, ohne Vorkenntnisse.</p></li>
+  </ol>
+  <div class="promise">
+    <p><b>Kein Abo</b>Sie zahlen einmal. Danach kostet die Website bei uns nichts mehr.</p>
+    <p><b>30 Tage Fehler-Garantie</b>Was nach der Übergabe nicht funktioniert, beheben wir kostenlos.</p>
+  </div>
+</div></section>
+
+<section id="fragen"><div class="wrap faq">
+  <h2>Häufige Fragen</h2>
+  <div>
+    <details><summary>Was kostet die Website?</summary><p>Sie zahlen einmal einen Festpreis. Den nennen wir Ihnen nach der Vorschau, bevor Sie sich entscheiden.</p></details>
+    <details><summary>Was kostet sie danach im Monat?</summary><p>Bei uns nichts. Sie zahlen nur Webspace und Internetadresse bei einem Anbieter Ihrer Wahl, meist wenige Euro im Monat.</p></details>
+    <details><summary>Kann ich später selbst etwas ändern?</summary><p>Ja: Öffnungszeiten, Feiertage, Urlaub, Speisekarte, Veranstaltungen und Bewertungen. <a href="beispiel/bearbeiten.html">Hier können Sie es ausprobieren.</a></p></details>
+    <details><summary>Gehört mir die Website?</summary><p>Sie bekommen alle Dateien und dürfen die Website unbegrenzt nutzen und ändern.</p></details>
+    <details><summary>Wie kommt die Website ins Internet?</summary><p>Sie bekommen von uns eine einfache Anleitung. Der Support Ihres Anbieters oder jemand mit IT-Kenntnissen kann die Dateien damit schnell hochladen.</p></details>
+  </div>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="wrap">
+  <div>
+    <h2>Schreiben Sie uns</h2>
+    <p>Name und Café genügen, dazu Telefon oder E-Mail. Wir melden uns persönlich bei Ihnen.</p>
+    <a class="mail" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9">nicolas@polywerk-websites.de</a>
+    <div class="about" id="ueber-uns">
+      <h2>Über uns</h2>
+      <p>Hinter Polywerk steht Nicolas&nbsp;H. Wir machen Websites für Cafés. Von der ersten E-Mail bis zur Übergabe schreiben Sie direkt mit Nicolas.</p>
+    </div>
+  </div>
+  <!-- ohne JavaScript bleibt das Formular unsichtbar, die E-Mail-Adresse links genügt -->
+  <div class="panel" hidden>
+    <form class="c-form" novalidate>
+      <label>Ihr Name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Ihr Café<input name="cafe" autocomplete="organization" maxlength="100" required></label>
+      <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" maxlength="120" required></label>
+      <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" maxlength="1500"></textarea></label>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="c-err" role="alert" hidden></p>
+      <button class="btn c-send" type="submit">Absenden</button>
+      <p class="c-legal">Ihre Angaben gehen per E-Mail an Polywerk (über den Dienst FormSubmit) und werden nur für Ihre Anfrage genutzt. <a href="beispiel/datenschutz.html#kontaktformular" target="_blank" rel="noopener">Datenschutz</a></p>
+    </form>
+    <div class="c-done" tabindex="-1" hidden>
+      <h3>Nachricht ist angekommen</h3>
+      <p class="muted">Danke! Wir melden uns bald bei Ihnen.</p>
+    </div>
+  </div>
 </div></section>
 </main>
 
 <footer><div class="wrap foot">
-  <p class="foot-name">Polywerk</p>
-  <a href="mailto:nicolas@polywerk-websites.de">nicolas@polywerk-websites.de</a>
+  <a class="brand" href="#start">Polywerk</a>
+  <a class="mail" href="mailto:nicolas@polywerk-websites.de">nicolas@polywerk-websites.de</a>
 </div></footer>
+
+<script>
+  (function () {
+    var halt = document.querySelector('.halt');
+    halt.hidden = false;
+    halt.addEventListener('click', function () {
+      halt.textContent = document.body.classList.toggle('pause') ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
+    });
+  })();
+
+  // Kontakt-Formular: gleiche Prüfung und gleicher Spam-Schutz wie im Kontakt-Fenster der Beispielseite (vorlage/index.html), Änderungen dort auch hier machen
+  (function () {
+    var form = document.querySelector('.c-form'), thanks = document.querySelector('.c-done');
+    var opened = 0, err = form.querySelector('.c-err'), send = form.querySelector('.c-send'), field = function (n) { return form.elements.namedItem(n); };
+    function fail(text) { err.textContent = text; err.hidden = false; }
+    document.querySelector('.panel').hidden = false;
+    form.addEventListener('focusin', function () { opened = opened || Date.now(); });  // Zeitfalle zählt ab dem ersten Feld
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Spam-Schutz: (1) das versteckte Feld füllt nur ein Bot aus → so tun, als wäre es angekommen, aber nichts senden;
+      // (2) Menschen brauchen mehr als 3 Sekunden zum Ausfüllen, Bots senden sofort.
+      if (field('_honey').value) { form.hidden = true; thanks.hidden = false; return; }
+      if (!opened || Date.now() - opened < 3000) { fail('Das ging sehr schnell. Bitte prüfen Sie Ihre Angaben und senden Sie dann noch einmal ab.'); return; }
+      var name = field('name').value.trim(), firma = field('cafe').value.trim(), kontakt = field('kontakt').value.trim();
+      var empty = [field('name'), field('cafe'), field('kontakt')].filter(function (f) { return !f.value.trim(); })[0];
+      if (empty) { fail('Bitte füllen Sie Name, Café und Telefon oder E-Mail aus.'); empty.focus(); return; }
+      var ungueltig = /@/.test(kontakt) ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt) : kontakt.replace(/\D/g, '').length < 6;
+      if (ungueltig) { fail('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.'); field('kontakt').focus(); return; }
+      err.hidden = true; send.disabled = true; send.textContent = 'Wird gesendet …';
+      // FormSubmit stellt die Mail sofort zu, antwortet dem Browser aber oft erst nach über einer Minute.
+      // Deshalb: nach 5 Sekunden ohne Fehler gilt die Nachricht als gesendet (Danke-Meldung). Kommt später doch eine Fehlerantwort, wird sie nachgereicht.
+      var gezeigt = false, ruhe = setTimeout(function () { gezeigt = true; form.hidden = true; thanks.hidden = false; thanks.focus(); send.disabled = false; send.textContent = 'Absenden'; }, 5000);
+      function misslungen(x) {
+        clearTimeout(ruhe);
+        if (gezeigt) { gezeigt = false; thanks.hidden = true; form.hidden = false; }
+        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach nicolas@polywerk-websites.de bestätigen.'); }
+        else {
+          // Der Formular-Dienst hakt (Fehler, Werbeblocker, kein Netz): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
+          fail('Das hat leider nicht geklappt. ');
+          var mail = document.createElement('a');
+          mail.href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
+          mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
+          err.appendChild(mail);
+        }
+        send.disabled = false; send.textContent = 'Absenden';
+      }
+      fetch('https://formsubmit.co/ajax/nicolas@polywerk-websites.de', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true,
+        body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim().slice(0, 1500), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (String(res.success) !== 'true') throw new Error(res.message || '');
+        clearTimeout(ruhe);
+        if (!gezeigt) { form.hidden = true; thanks.hidden = false; thanks.focus(); send.disabled = false; send.textContent = 'Absenden'; }
+      }).catch(misslungen);
+    });
+  })();
+</script>
 
 </body>
 </html>
