@@ -16,7 +16,7 @@ const box = (p, sel) => p.$eval(sel, e => { const r = e.getBoundingClientRect();
     if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
     const b = fs.readFileSync(p); r.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream', 'Content-Length': b.length }); r.end(b);
   }).listen(0, '127.0.0.1', () => res(s)); });
-  const URL = `http://127.0.0.1:${srv.address().port}/index.html`, b = await chromium.launch();
+  const URL = `http://127.0.0.1:${srv.address().port}/beispiel/index.html`, b = await chromium.launch();
 
   for (const [name, o] of [['iPhone 390×760', { ...devices['iPhone 13'], viewport: { width: 390, height: 760 } }], ['kleines Handy 360×700', { ...devices['Pixel 5'], viewport: { width: 360, height: 700 } }]]) {
     const ctx = await b.newContext(o), p = await ctx.newPage(), errs = [];

@@ -1,14 +1,17 @@
 # Café-Websites von Polywerk
 
 Eine Vorlage, ein Skript, eine Kundendatei: Aus den Daten eines Cafés entsteht die komplette Website.
-Die Demo (`index.html` im Hauptordner) wird mit demselben Skript aus der Vorlage erzeugt. Es gibt also nur **eine** Vorlage, die gepflegt wird.
+Die Demo (Ordner `beispiel/`) wird mit demselben Skript aus der Vorlage erzeugt. Es gibt also nur **eine** Vorlage, die gepflegt wird.
 
-- Demo: https://polywerk-websites.de/
+- Startseite von Polywerk: https://polywerk-websites.de/
+- Demo: https://polywerk-websites.de/beispiel/
 
 ## Ordner
 
 | Was | Wofür |
 |---|---|
+| `index.html`, `404.html` | Startseite von Polywerk und ihre Fehlerseite. Von Hand gepflegt, nicht vom Skript erzeugt. |
+| `beispiel/` | Die Demo (Muster-Café), vom Skript erzeugt. |
 | `vorlage/` | Die Vorlage (`index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `uebergabe.txt`) und das Bearbeitungs-Werkzeug `bearbeiten.html`. **Nur hier ändern**, nie die erzeugten Seiten. |
 | `neue-kundenseite.py` | Das Skript, das aus Vorlage + Kundendatei die Seite baut. |
 | `kunden-beispiel.json` | Die Daten des Muster-Cafés (daraus entsteht die Demo). |
@@ -91,7 +94,7 @@ Jede Seite (Demo, Vorschau, fertig) bekommt das Werkzeug `bearbeiten.html` mit. 
 
 Bedienung am Computer und am Handy: Die Bereichs-Leiste oben läuft mit, die Kategorien der Speisekarte sind zugeklappt (antippen klappt auf), mehrzeilige Felder wachsen mit dem Text, Fehler in der roten Liste springen per Klick ins Feld (auch in zugeklappte Kategorien).
 
-Das Werkzeug schickt nichts ins Internet und kann nichts auf dem Webspace verändern. Es prüft die Eingaben (z. B. „8-18“ wird zu „8:00 – 18:00“, „4,5“ zu „4,50 €“) und speichert nur, wenn alles stimmt. Ausprobieren an der Demo: https://polywerk-websites.de/bearbeiten.html
+Das Werkzeug schickt nichts ins Internet und kann nichts auf dem Webspace verändern. Es prüft die Eingaben (z. B. „8-18“ wird zu „8:00 – 18:00“, „4,5“ zu „4,50 €“) und speichert nur, wenn alles stimmt. Ausprobieren an der Demo: https://polywerk-websites.de/beispiel/bearbeiten.html
 
 Nicht im Werkzeug: Fotos, „Über uns“, Adresse, Telefon, Farben. Das bleibt Handarbeit (bzw. ein Auftrag für Polywerk).
 

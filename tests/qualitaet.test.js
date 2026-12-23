@@ -6,7 +6,7 @@
 const { chromium, devices } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..'), DEMO = path.join(ROOT, 'beispiel');
 let bad = 0, axe = null;
 try { axe = require('axe-core'); } catch (e) { /* optional */ }
 const chk = (n, ok, extra = '') => { console.log(ok ? 'OK  ' : 'FAIL', n, ok ? '' : extra); if (!ok) bad++; };
@@ -45,21 +45,21 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   const basis = JSON.parse(lies(ROOT, 'kunden-beispiel.json'));
   const gebaut = [];
   try {
-    // ================================================================ A. Demo (Hauptordner)
-    const demo = lies(ROOT, 'index.html');
+    // ================================================================ A. Demo (Ordner beispiel)
+    const demo = lies(DEMO, 'index.html');
     const titel = meta(demo, /<title>([^<]*)<\/title>/), beschr = meta(demo, /<meta name="description" content="([^"]*)"/);
     chk('Demo: Seitentitel 15–65 Zeichen', titel.length >= 15 && titel.length <= 65, titel);
     chk('Demo: Beschreibung 70–165 Zeichen', beschr.length >= 70 && beschr.length <= 165, beschr.length);
     chk('Demo: Teilen-Vorschau (og:title/description/image mit Größe + Alt-Text, twitter:card, site_name, url)',
       ['og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'og:site_name', 'og:url'].every(k => new RegExp(`<meta property="${k}" content="[^"]+"`).test(demo))
       && /<meta name="twitter:card" content="summary_large_image">/.test(demo) && /content="https:\/\/[^"]+bilder\/vorschau\.jpg"/.test(demo));
-    chk('Demo: Vorschaubild ist 1200×630', (() => { const j = fs.readFileSync(path.join(ROOT, 'bilder/vorschau.jpg')); let i = 2; while (i < j.length) { if (j[i] !== 0xFF) return false; const m = j[i + 1]; if (m >= 0xC0 && m <= 0xC2) return j.readUInt16BE(i + 7) === 1200 && j.readUInt16BE(i + 5) === 630; i += 2 + j.readUInt16BE(i + 2); } return false; })());
+    chk('Demo: Vorschaubild ist 1200×630', (() => { const j = fs.readFileSync(path.join(DEMO, 'bilder/vorschau.jpg')); let i = 2; while (i < j.length) { if (j[i] !== 0xFF) return false; const m = j[i + 1]; if (m >= 0xC0 && m <= 0xC2) return j.readUInt16BE(i + 7) === 1200 && j.readUInt16BE(i + 5) === 630; i += 2 + j.readUInt16BE(i + 2); } return false; })());
     chk('Demo: Favicon (ico, svg, Apple-Icon) verlinkt und vorhanden',
-      ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'].every(f => demo.includes(`href="${f}"`) && fs.existsSync(path.join(ROOT, f)))
-      && fs.readFileSync(path.join(ROOT, 'favicon.ico')).subarray(0, 4).equals(Buffer.from([0, 0, 1, 0])) && fs.readFileSync(path.join(ROOT, 'apple-touch-icon.png')).subarray(1, 4).toString() === 'PNG');
+      ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'].every(f => demo.includes(`href="${f}"`) && fs.existsSync(path.join(DEMO, f)))
+      && fs.readFileSync(path.join(DEMO, 'favicon.ico')).subarray(0, 4).equals(Buffer.from([0, 0, 1, 0])) && fs.readFileSync(path.join(DEMO, 'apple-touch-icon.png')).subarray(1, 4).toString() === 'PNG');
     chk('Demo: für Google gesperrt (noindex), kein canonical', /name="robots" content="noindex, nofollow"/.test(demo) && !/rel="canonical"/.test(demo));
     chk('Demo: lang, viewport, theme-color', /<html lang="de">/.test(demo) && /name="viewport" content="width=device-width, initial-scale=1"/.test(demo) && /name="theme-color"/.test(demo));
-    chk('Demo: 404.html vorhanden (noindex, Startseiten-Link)', /noindex/.test(lies(ROOT, '404.html')) && /href="index\.html"/.test(lies(ROOT, '404.html')));
+    chk('Demo: 404.html vorhanden (noindex, Startseiten-Link)', /noindex/.test(lies(DEMO, '404.html')) && /href="index\.html"/.test(lies(DEMO, '404.html')));
 
     // ================================================================ B. Fertige Kundenseite, erreichbar unter einer Unteradresse
     const kunde = { ...basis, name: 'Testcafé Qualität', webadresse: `${ORIGIN}/ausgabe/testcafe-qualitaet/` };
@@ -174,7 +174,7 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); p = await ctx.newPage();
     const gesendet = [];
     await ctx.route('https://formsubmit.co/**', r => { gesendet.push(r.request().postData()); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
-    await p.goto(ORIGIN + '/index.html'); await p.waitForTimeout(1200);
+    await p.goto(ORIGIN + '/beispiel/index.html'); await p.waitForTimeout(1200);
     await p.click('.demo-cta'); await p.waitForSelector('dialog.contact[open]');
     chk('Formular: Feldlängen begrenzt', await p.$$eval('.c-form input[name=name], .c-form input[name=cafe], .c-form input[name=kontakt], .c-form textarea', a => a.every(e => +e.maxLength > 0 && +e.maxLength <= 1500)));
     await p.click('.c-send');
@@ -236,6 +236,18 @@ const alleDateien = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
         const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } })).violations.map(x => x.id + ' ×' + x.nodes.length));
         chk(`axe-core (Kontrast, Alt-Texte, Beschriftungen, Bedienbarkeit): ${seite}`, v.length === 0, v.join(', '));
       }
+      await ctx.close();
+    }
+
+    // ================================================================ I. Startseite von Polywerk (Hauptordner)
+    for (const w of [320, 390, 768, 1280]) {
+      ctx = await b.newContext({ viewport: { width: w, height: 800 } }); p = await ctx.newPage();
+      const fremd = [], fehlt = []; p.on('request', r => { if (!r.url().startsWith(ORIGIN)) fremd.push(r.url()); }); p.on('response', r => { if (r.status() >= 400) fehlt.push(r.url()); });
+      await p.goto(ORIGIN + '/'); await p.waitForTimeout(300);
+      const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, klein: [...document.querySelectorAll('a:not(.skip)')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44).map(e => e.textContent), anker: [...document.querySelectorAll('a[href^="#"]')].filter(e => !document.querySelector(e.getAttribute('href'))).length }));
+      chk(`Startseite ${w} px: nichts läuft über, Tippflächen, Anker, keine Fremd- oder Fehlanfragen`, r.sw <= r.iw && !r.klein.length && !r.anker && !fremd.length && !fehlt.length, JSON.stringify({ ...r, fremd, fehlt }));
+      if (axe) { await p.addScriptTag({ content: axe.source }); const v = await p.evaluate(async () => (await axe.run()).violations.map(x => x.id)); chk(`Startseite ${w} px: axe-core`, v.length === 0, v.join(', ')); }
+      if (w === 1280) { await p.click('.hero .btn.cream'); await p.waitForLoadState(); chk('Startseite: Hauptknopf öffnet die Beispielseite', /Muster-Café/.test(await p.title()) && p.url() === ORIGIN + '/beispiel/', p.url()); }
       await ctx.close();
     }
   } finally {

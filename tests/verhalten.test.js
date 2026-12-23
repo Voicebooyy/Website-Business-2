@@ -1,7 +1,7 @@
 // Prüft Verhalten der Demo: Start oben beim Neuladen, Speisekarte, Reiterwechsel ohne Ruckeln,
 // Seite hinter dem Kontakt-Fenster ist gesperrt. Start: node tests/verhalten.test.js   (braucht Playwright)
 const { chromium, devices } = require('playwright');
-const U = 'file://' + require('path').join(__dirname, '../index.html');
+const U = 'file://' + require('path').join(__dirname, '../beispiel/index.html');
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   const chk = (n, ok, extra = '') => { console.log(ok ? 'OK  ' : 'FAIL', n, extra); if (!ok) bad++; };

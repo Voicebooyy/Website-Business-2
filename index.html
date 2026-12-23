@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muster-Café – Frühstück &amp; Kuchen in Musterstadt</title>
-<meta name="description" content="Muster-Café in Musterstadt: Frühstück bis 14 Uhr, jeden Morgen frisch gebackener Kuchen und richtig guter Kaffee.">
+<title>Polywerk – Websites für Cafés</title>
+<meta name="description" content="Wir gestalten Websites für Cafés, mit Speisekarte, Öffnungszeiten und Fotos. Sehen Sie sich unsere Beispielseite an.">
 <meta name="theme-color" content="#f6f1e9">
-<!-- Demo/Vorschau nicht bei Google zeigen -->
+<!-- Nicht bei Google zeigen (wie Demo und Vorschauen); für Google hier entfernen UND robots.txt anpassen -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta property="og:site_name" content="Muster-Café">
-<meta property="og:title" content="Muster-Café – Frühstück &amp; Kuchen in Musterstadt">
-<meta property="og:description" content="Frühstück bis 14 Uhr, jeden Morgen frisch gebackener Kuchen und richtig guter Kaffee.">
+<meta property="og:site_name" content="Polywerk">
+<meta property="og:title" content="Polywerk – Websites für Cafés">
+<meta property="og:description" content="Wir gestalten Websites für Cafés, mit Speisekarte, Öffnungszeiten und Fotos.">
 <meta property="og:url" content="https://polywerk-websites.de/">
 <meta property="og:image" content="https://polywerk-websites.de/bilder/vorschau.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,779 +22,144 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Daten für Google (Name, Adresse, Telefon). Die Öffnungszeiten trägt das Script unten aus der Tabelle ein -->
-<script type="application/ld+json" id="ld">
-{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Muster-Café", "telephone": "+4912345678", "email": "hallo@muster-cafe.example", "address": {"@type": "PostalAddress", "streetAddress": "Musterstraße 12", "postalCode": "12345", "addressLocality": "Musterstadt", "addressCountry": "DE"}, "servesCuisine": "Frühstück, Kuchen, Kaffee", "openingHoursSpecification": [], "url": "https://polywerk-websites.de/", "image": "https://polywerk-websites.de/bilder/vorschau.jpg"}
-</script>
-<!-- Merkt sich früh, dass JavaScript läuft: erst dann werden Einblend-Effekte und Reiter aktiv (ohne JS ist alles sichtbar) -->
-<script>
-  document.documentElement.classList.add('js');
-  // Neuladen startet immer oben (der Browser würde sich sonst die Scroll-Position merken)
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  addEventListener('pageshow', function () { scrollTo({ top: 0, behavior: 'instant' }); });
-</script>
 <style>
-  /* Schriften liegen lokal auf dem Server: kein Google-Fonts-Abruf = kein DSGVO-Problem */
-
-  /* Ordnung: Abstände nur in 4er/8er-Schritten, Schriftgrößen nur .75 / .875 / 1 / 1.125 / 1.25 / 1.5 / 2 rem (plus die fließenden Überschriften) */
-  /* Farben: in der Kundendatei unter „farben“ änderbar */
+  /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt). Farben, Radius und Abstände wie in vorlage/index.html */
   :root {
-    --sec: 96px;   /* Abstand zwischen Abschnitten (Tablet 72, Handy 56) */
-    --bg: #f6f1e9;       /* Creme */
-    --paper: #fbf7f1;    /* hellere Flächen */
-    --soft: #ede4d6;     /* dunklere Creme für Abschnitte */
-    --text: #2a1d15;     /* Espresso */
-    --muted: #6b5c50;
-    --line: #e2d7c9;
-    --sage: #4d6647;     /* Salbei: offen, Schilder, Akzente */
-    --sage-soft: #e1e6d8;
-    --serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --radius: 6px;   /* EIN Radius für Knöpfe, Felder, Bilder, Fenster (einzige Ausnahme: runde Punkte und das Schließen-Kreuz) */
-    --shadow: 0 8px 24px rgba(42,29,21,.14);  /* EIN Schatten für alles, was über der Seite schwebt */
-    --gutter: max(24px, calc((100vw - 1152px) / 2));  /* Leiste oben bündig mit dem Inhalt */
-    --ease: cubic-bezier(.2,.7,.2,1);
+    --sec: 96px;
+    --bg: #f6f1e9; --soft: #ede4d6; --text: #2a1d15; --muted: #6b5c50; --line: #e2d7c9;
+    --radius: 6px;
+    --shadow: 0 8px 24px rgba(42,29,21,.14);
+    --gutter: max(24px, calc((100vw - 1152px) / 2));
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }  /* Hintergrund wie der Fuß und kein Gummiband-Scrollen: unter dem Fuß erscheint nie ein heller Streifen */ /* nie seitlich scrollbar (clip statt hidden: das mitlaufende Menü oben funktioniert weiter) */
-  body { font-family: var(--sans); font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+  html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
   h2 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
-  h1, h2, h3 { text-wrap: balance; }  /* Überschriften gleichmäßig umbrechen */
-  p, blockquote { text-wrap: pretty; }          /* kein einzelnes Wort allein in der letzten Zeile */
+  p { text-wrap: pretty; }
   a { color: inherit; text-underline-offset: 4px; }
-  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
-  img { display: block; max-width: 100%; }
-  ul { list-style: none; }
-  button { font: inherit; color: inherit; cursor: pointer; }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
+  .hero a:focus-visible, footer a:focus-visible { outline-color: var(--bg); }
+  img { display: block; width: 100%; height: auto; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  section { padding: var(--sec) 0 0; scroll-margin-top: calc(88px - var(--sec)); }  /* Luft nur über dem Abschnitt, nie doppelt; die Überschrift landet beim Anspringen unter der Leiste */
-  .muted { color: var(--muted); }
-  .head { margin-bottom: 48px; }
-  /* Tastatur: direkt zum Inhalt springen */
+  section { padding-top: var(--sec); scroll-margin-top: calc(88px - var(--sec)); }
   .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: var(--radius); text-decoration: none; }
   .skip:focus { top: 12px; }
 
-  /* Leiste oben: Name links, Menü rechts, Hauptknopf erst nach dem Startbereich */
-  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand { padding-block: 12px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
-  .rail { display: flex; align-items: center; }
-  .rail ul { display: flex; gap: 28px; }
-  .rail li:first-child { display: none; }  /* „Start“: dafür ist der Name links da */
-  .rail a:not(.btn) { display: block; padding: 12px 0; font-size: 1rem; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
-  .rail a:not(.btn):hover, .rail a[aria-current] { color: var(--text); }
-  .rail a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
-  .rail .rail-btn { display: none; }
-  /* schmaler PC: Menü enger, langer Café-Name bricht in zwei Zeilen um statt zu überlappen */
-  .brand { min-width: 0; }
-  .rail { flex: none; }
-  @media (min-width: 1000px) { .rail { flex: 1; justify-content: space-between; margin-left: 40px; } }  /* Hauptlink links neben dem Namen, Menü rechts */
-  @media (max-width: 1279px) { .rail ul { gap: 20px; } .rail a:not(.btn) { font-size: .875rem; } }
-  /* nie zweimal „Route“ auf einen Blick: der Knopf schiebt sich erst rein, wenn der im Startbereich weggescrollt ist */
-  .rail-cta { max-width: 0; margin-left: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: max-width .45s var(--ease), margin .45s var(--ease), padding .45s var(--ease), opacity .3s, visibility .45s; }
-  .btn.rail-cta { order: -1; min-height: 44px; padding-block: 8px; border-radius: 0; background: none; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sage); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .btn.rail-cta::after { content: "\2197"; margin-left: 8px; }
-  .btn.rail-cta:hover { background: none; color: var(--sage); }
-  body.bar .rail-cta { max-width: 260px; opacity: 1; visibility: visible; }
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
+  .brand { padding-block: 12px; font-size: 1.5rem; line-height: 1.05; text-decoration: none; }
+  .top nav { display: flex; gap: 28px; }
+  .top nav a { padding: 12px 0; color: var(--muted); font-weight: 500; text-decoration: none; transition: color .2s; }
+  .top nav a:hover { color: var(--text); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; background: var(--text); color: var(--bg); padding: 16px 28px; border-radius: var(--radius); text-decoration: none; font-weight: 500; transition: background-color .2s, color .2s, box-shadow .2s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; transition: background-color .2s; }
   .btn:hover { background: #4a3528; }
-  .btn.small { padding: 12px 20px; font-size: .875rem; }
-  .btn.light { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
-  .btn.light:hover { background: var(--soft); }
   .btn.cream { background: var(--bg); color: var(--text); }
   .btn.cream:hover { background: #fff; }
   .btn.ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1.5px rgba(246,241,233,.6); }
   .btn.ghost:hover { background: rgba(246,241,233,.14); }
 
-  /* Startbereich: Foto, Öffnungsstatus, Überschrift, ein Satz, zwei Knöpfe */
-  .hero { position: relative; display: flex; align-items: flex-end; min-height: max(560px, min(calc(100vh - 72px), 860px)); overflow: hidden; background: #6b4f3c; color: var(--bg); }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  /* Verläufe von unten und von links: Schrift bleibt auf jedem Foto lesbar (Kontrast mind. 3:1, vom Bau-Skript geprüft: pruefe_titelbild_kontrast) */
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(30,20,13,.38) 0%, rgba(30,20,13,0) 62%), linear-gradient(to top, rgba(30,20,13,.84) 0%, rgba(30,20,13,.58) 34%, rgba(30,20,13,.18) 64%, rgba(30,20,13,0) 86%); }
-  .hero-content { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; }
-  .hero h1 { max-width: 17ch; font-size: clamp(3.2rem, 5.8vw, 5.8rem); line-height: .95; letter-spacing: -.02em; text-shadow: 0 1px 24px rgba(30,20,13,.35); }
-  .hero-sub { max-width: 46ch; margin-top: 24px; font-size: 1.25rem; color: rgba(246,241,233,.92); text-shadow: 0 1px 12px rgba(30,20,13,.5); }
+  /* Startbereich: links der Satz, rechts ein Bild der Beispielseite */
+  .hero { background: var(--text); color: var(--bg); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; min-height: min(calc(100vh - 72px), 760px); padding-block: 64px; }
+  .hero h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; }
+  .hero-sub { max-width: 46ch; margin-top: 24px; font-size: 1.25rem; color: rgba(246,241,233,.92); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .shot { display: block; overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); }
 
-  /* Öffnungsstatus: schlichte Zeile über der Überschrift, Text setzt das Script aus den Öffnungszeiten */
-  .sign { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; padding: 0 16px; border-radius: var(--radius); background: #2a1d15; color: var(--bg); text-decoration: none; font-size: .875rem; }
-  .board { display: inline-flex; align-items: center; gap: 8px; }
-  .board::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c9b9a8; }
-  .sign.open .board::before { background: #8fc79a; }
-  .sign.closed .board::before { background: #e0907f; }
-  .s1 { font-weight: 600; }
-  .s2::before { content: "·"; margin-right: 8px; }
-  .s2:empty { display: none; }
-  .sign:hover { background: #3a2a20; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 48px; list-style: none; }
+  .steps li { border-top: 1px solid var(--text); padding-top: 24px; }
+  .steps h3 { font-size: 1.5rem; margin-bottom: 16px; }
+  .steps p { color: var(--muted); }
 
-  /* Speisekarte: Reiter zum Wählen (Frühstück, Mittags, …); die gewählte Kategorie zeigt die Gerichte in zwei Spalten, mit Punktlinie zum Preis */
-  .tabs { display: none; }
-  .js .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; margin-bottom: 40px; }
-  .tabs button { flex: none; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; transition: color .2s, border-color .2s; }
-  .tabs button:hover { color: var(--text); }
-  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
-  #karte .head { display: block; text-align: center; text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.25rem); padding-bottom: 24px; border-bottom: 1px solid var(--text); margin-bottom: 48px; }
-  .panel + .panel { margin-top: 48px; }
-  .js .panel + .panel { margin-top: 0; }
-  .js .panel.show { animation: up .25s ease-out both; }
-  @keyframes up { from { opacity: 0; } }
-  .panel-title { margin-bottom: 8px; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); }
-  .panel-title small { font-size: .875rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 8px; }
-  /* mit JS übernehmen die Reiter die Überschrift – für Screenreader bleibt sie lesbar */
-  .js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .dishes { columns: 2; column-gap: 64px; }
-  .dishes li { break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 12px 0; }
-  .dishes li span { order: 1; font-size: 1.125rem; }
-  .dishes li::before { content: ""; order: 2; flex: 1; min-width: 16px; border-bottom: 2px dotted color-mix(in srgb, var(--text) 30%, transparent); transform: translateY(-4px); }
-  .dishes li b { order: 3; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dishes li small { order: 4; flex-basis: 100%; margin-top: 2px; color: var(--muted); font-size: .875rem; }
-  .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: .75rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); border-radius: var(--radius); padding: 4px 8px; margin-left: 8px; vertical-align: 3px; }
-
-  /* Bilder: drei Gerichte in einer geraden Reihe */
-  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  .gallery .frame { overflow: hidden; border-radius: var(--radius); background: var(--soft); }
-  .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
-
-  /* Über uns */
-  .soft { background: var(--soft); margin-top: var(--sec); padding: calc(var(--sec) * .75) 0; }
-  .soft + section { padding-top: calc(var(--sec) * .75); }
+  .soft { background: var(--soft); margin-top: var(--sec); padding: calc(var(--sec) * .75) 0; scroll-margin-top: 72px; }
   .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
-  .story .big { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.01em; }
-  .story .text { color: var(--muted); max-width: 520px; margin-top: 32px; font-size: 1.125rem; }
+  .big { font-size: clamp(1.75rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.01em; }
+  .text { max-width: 520px; margin-top: 32px; color: var(--muted); font-size: 1.125rem; }
+  .soft + section { padding-top: calc(var(--sec) * .75); scroll-margin-top: 72px; }
+  #kontakt .btn { margin-top: 32px; }
 
-  /* Besuch: drei Spalten mit feiner Linie statt Karten */
-  .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; }
-  .col { border-top: 1px solid var(--text); padding-top: 24px; }
-  .col h3 { font-size: 1.5rem; margin-bottom: 20px; }
-  .col p + p { margin-top: 16px; }
-  .col p a { display: block; width: fit-content; padding: 12px 0; }  /* Tippfläche mindestens 44 px */
-  .col p a + br { display: none; }
-  .foot-links a { padding: 12px 0; }
-  .hours { width: 100%; border-collapse: collapse; }
-  .hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .hours tr:last-child td { border-bottom: 0; }
-  .hours td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hours tr.today td { font-weight: 600; color: var(--sage); }
-  .hours tr.today td:first-child::after { content: "heute"; margin-left: 8px; font-size: .75rem; font-weight: 600; background: var(--sage-soft); border-radius: var(--radius); padding: 2px 8px; vertical-align: 2px; }
-  .notice { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--sage); background: var(--sage-soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: .875rem; }
-  @media (min-width: 1000px) and (max-width: 1299px) { .visit { grid-template-columns: 1fr 1fr; gap: 48px; } .visit .col:first-child { grid-row: span 2; } }
-
-  /* Bewertungen: große Note links, bis zu drei Karten darunter (ohne Bewertungen ist der Bereich unsichtbar).
-     Kommt direkt nach dem farbigen „Über uns“, braucht deshalb den vollen Abstand oben */
-  .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
-  .rating-num { font-family: var(--serif); font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: .9; }
-  .rating p { color: var(--muted); font-size: .875rem; }
-  .stars { color: var(--text); letter-spacing: 3px; line-height: 1.2; }
-  .stars .off { color: var(--line); }
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .reviews figure { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--text); }
-  .reviews blockquote { flex: 1; font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; }
-  .reviews figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; font-weight: 600; }
-  .reviews figcaption span { font-weight: 400; color: var(--muted); }
-  .reviews-more { display: inline-block; margin-top: 24px; padding: 12px 0; font-weight: 600; }
-  @media (max-width: 999px) { .reviews { grid-template-columns: 1fr; gap: 36px; } }
-
-  /* Events: Datum links, Titel in der Mitte, Hinweis rechts – als Liste mit feinen Linien (ohne Termine unsichtbar) */
-  .events { border-top: 1px solid var(--text); }
-  .events li { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
-  .ev-date { font-family: var(--serif); line-height: .9; }
-  .ev-date b { display: block; font-weight: 400; font-size: 3.5rem; letter-spacing: -.02em; }
-  .ev-date span { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
-  .events h3 { font-size: 2rem; margin-bottom: 8px; }
-  .ev-when { color: var(--muted); font-size: .875rem; }
-  .ev-text { margin-top: 8px; max-width: 540px; }
-  .events .tag { margin: 8px 0 0; white-space: nowrap; }
-  @media (max-width: 760px) { .events .tag { grid-column: 2; justify-self: start; } }
-
-  /* Fußbereich: dunkel und schlicht – Name, Adresse, Rechtliches */
-  footer { margin-top: var(--sec); background: var(--text); color: var(--bg); padding: 56px 0 48px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; color: #c9b9a8; font-size: .875rem; }
-  .foot-name { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--bg); }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer a:focus-visible, .hero a:focus-visible { outline-color: var(--bg); }
-
-  /* Handy: schwebende Leiste mit Anruf + Route – erscheint, sobald die Knöpfe oben aus dem Bild sind */
-  .callbar { display: none; }
-
-  /* Hinweis-Pille „Beispiel-Website von Polywerk“ + Kontakt-Fenster: nur in Demo und Vorschau, nicht auf fertigen Kunden-Seiten */
-  .demo { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 24px; transition: opacity .25s, visibility .25s; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .demo-label { font-size: .875rem; font-weight: 600; color: var(--sage); }
-  .demo .demo-label { font-size: .875rem; font-weight: 500; color: var(--text); white-space: nowrap; }
-  .demo-cta { padding: 12px 20px; font-size: .875rem; white-space: nowrap; }
-  .demo-cta .short { display: none; }
-  .demo-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
-  .demo-x:focus-visible { border-radius: 50%; outline-offset: 0; }  /* Tastatur: runder Rahmen statt Quadrat */
-  .demo-x:hover { background: var(--soft); color: var(--text); }
-  .demo .demo-x { position: static; flex: none; }
-  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: min(440px, calc(100vw - 32px)); padding: 12px 20px; background: #120b07; color: var(--bg); border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(246,241,233,.3), var(--shadow); font-size: .875rem; text-align: center; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .2s; }
-  .toast.show { opacity: 1; }
-  body.toast-an .demo { opacity: 0; pointer-events: none; }
-  @media (min-width: 1000px) { .demo.weg { opacity: 0; pointer-events: none; visibility: hidden; } }  /* am PC macht die Pille am Seitenende (Fuß) Platz; am Handy steckt sie in der Leiste */
-  /* Kontakt-Formular (öffnet sich über „Kontakt aufnehmen“) */
-  .contact { margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--radius); background: var(--paper); color: var(--text); box-shadow: var(--shadow); }
-  /* Kontakt-Fenster offen: Seite dahinter lässt sich nicht scrollen (scrollbar-gutter: kein Ruckeln durch die verschwindende Leiste) */
-  html.lock, html.lock body { overflow: hidden; }
-  html.lock { scrollbar-gutter: stable; }
-  .contact { overscroll-behavior: contain; }
-  .contact::backdrop { background: rgba(42,29,21,.5); }
-  .c-inner { position: relative; padding: 32px; }
-  .c-inner:focus { outline: none; }  /* hier landet der Fokus beim Öffnen, sonst springt er aufs Kreuz und zeigt dessen Rahmen */
-  .contact h2 { font-size: 2rem; margin: 8px 0 8px; }
-  .c-form label { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; font-size: .875rem; font-weight: 500; }
-  .c-form label small { font-weight: 400; color: var(--muted); }
-  .c-form input, .c-form textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--text); resize: none; }
-  .c-form input:focus, .c-form textarea:focus { outline: 2px solid var(--text); outline-offset: 0; border-color: var(--text); }
-  .c-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-  .c-err { margin-top: 16px; font-size: .875rem; font-weight: 500; color: #a3261b; }
-  .c-err a { display: inline-block; padding: 8px 0; color: inherit; font-weight: 600; }
-  .c-send { width: 100%; margin-top: 20px; }
-  .c-send:disabled { opacity: .6; cursor: default; }
-  .c-legal { margin-top: 12px; font-size: .75rem; color: var(--muted); }
-  .c-done .btn { margin-top: 24px; }
+  footer { margin-top: var(--sec); background: var(--text); color: #c9b9a8; padding: 56px 0 48px; font-size: .875rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .foot-name { color: var(--bg); font-size: 1.5rem; line-height: 1.1; }
+  .foot a { display: inline-block; padding: 12px 0; }
 
   @media (max-width: 999px) {
     :root { --sec: 72px; }
-    /* Tablet/Handy: Leiste oben mit Name + „Menü“-Knopf, Liste klappt auf */
-    .top { height: 64px; padding: 0 120px 0 20px; }
-    .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.25rem; }
-    .rail { position: absolute; top: 12px; right: 16px; left: auto; transform: none; display: flex; flex-direction: column; align-items: flex-end; }
-    .rail .rail-btn { display: inline-flex; }
-    .rail li:first-child { display: list-item; }
-    .rail a:not(.btn) { font-size: 1.125rem; }
-    .rail ul { display: none; flex-direction: column; gap: 4px; margin-top: 8px; min-width: 200px; padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .rail-cta { display: none; }
-    .rail.open ul { display: flex; }
-    .rail a[aria-current] { text-decoration: none; }
-    .hero { min-height: max(520px, calc(100svh - 110px)); }
-    footer { padding-bottom: 110px; }
-    .callbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; max-width: 480px; margin-inline: auto; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transform: translateY(calc(100% + 24px)); transition: transform .3s var(--ease); }
-    body.bar .callbar { transform: none; }
-    .callbar a { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; }
-    .callbar a + a { background: var(--paper); color: var(--text); }
-    .about, .visit { grid-template-columns: 1fr; }
+    .hero .wrap, .steps, .about { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 48px; min-height: 0; }
+    .steps { gap: 40px; }
     .about { gap: 24px; }
-    .visit { gap: 40px; }
-    /* Handy/Tablet: „Kontakt“ sitzt als dritter Teil in der Anruf-Leiste (kein zweites schwebendes Feld); wie die Leiste erst nach dem Startbereich da */
-    .demo { display: contents; visibility: hidden; }
-    body.bar .demo { visibility: visible; }
-    .demo .demo-label, .demo .demo-x { display: none; }
-    .demo .demo-cta .long { display: none; }
-    .demo .demo-cta .short { display: inline; }
-    .callbar { padding-right: calc(min(100vw - 24px, 480px) / 3); }
-    .callbar a { height: 56px; padding: 0 16px; }
-    .demo .demo-cta { position: fixed; z-index: 21; right: calc((100vw - min(100vw - 24px, 480px)) / 2); bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(min(100vw - 24px, 480px) / 3); height: 56px; min-height: 0; padding: 0 8px; border-radius: 0 var(--radius) var(--radius) 0; background: var(--sage); color: #fff; font-size: 1rem; box-shadow: var(--shadow); transform: translateY(calc(100% + 24px)); transition: transform .3s var(--ease), opacity .2s; }
-    body.bar .demo .demo-cta { transform: none; }
-    body.toast-an .demo .demo-cta { opacity: 0; pointer-events: none; }
-    /* Hinweis sitzt genau dort, wo sonst die Pille ist (die Pille blendet sich dafür kurz aus): ganz unten, nie mitten im Bild */
-    .toast { bottom: calc(12px + env(safe-area-inset-bottom)); }
-    body.bar .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
-    /* Kontakt-Formular kommt auf dem Handy von unten, als sauberes Blatt mit Abstand zum oberen Rand */
-    .contact { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--radius) var(--radius) 0 0; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
-    .c-inner { padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
-    .contact h2 { font-size: 2rem; }
-    .contact .demo-x { width: 44px; height: 44px; top: 8px; right: 8px; }
   }
   @media (max-width: 760px) {
-    html { overscroll-behavior-x: none; }
-    .demo .demo-label { display: none; }  /* Handy: nur der Knopf, die Pille bleibt klein */
     :root { --sec: 56px; }
-    .head { margin-bottom: 28px; }
-    #karte .head { font-size: 1.5rem; padding-bottom: 16px; margin-bottom: 24px; }
-    .js .tabs { gap: 0 20px; margin-bottom: 24px; }
-    .tabs button { font-size: .875rem; letter-spacing: .08em; }
-    .dishes li { padding: 12px 0; }
-    .dishes li span { font-size: 1.0625rem; }
-    .story .big { font-size: 1.75rem; }
-    .story .text { margin-top: 20px; font-size: 1rem; }
-    .events li { grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 20px 0; }
-    .ev-date b { font-size: 2rem; }
-    .events h3 { font-size: 1.5rem; }
-    .rating { margin-bottom: 24px; }
-    /* Bewertungen nebeneinander zum Wischen statt drei lange Zitate untereinander */
-    .reviews { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 24px; margin-inline: -24px; padding-inline: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .reviews figure { scroll-snap-align: start; }
-    .reviews blockquote { font-size: 1.25rem; }
-    .visit { gap: 32px; }
-    .col h3 { font-size: 1.25rem; margin-bottom: 12px; }
-    footer { padding: 40px 0 36px; }
-    .hero-content { padding: 0 24px 36px; }
-    .hero h1 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+    .top { height: 64px; }
+    .brand { font-size: 1.25rem; }
+    .top nav { gap: 20px; }
+    .top nav a { font-size: .875rem; }
+    .hero .wrap { padding-block: 40px; gap: 40px; }
     .hero-sub { font-size: 1rem; margin-top: 16px; }
-    .actions { margin-top: 24px; }
-    .sign { margin-bottom: 16px; }
-    .dishes { columns: 1; }
-    /* Bilder nebeneinander zum Wischen */
-    .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 270px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .gallery figure { scroll-snap-align: start; }
+    .steps { margin-top: 28px; }
+    .text { margin-top: 20px; font-size: 1rem; }
   }
-  /* Beim Ausdrucken alles zeigen */
-  @media print { .demo, .toast, .callbar, .rail, .sign { display: none; } }
-  /* Wer in den Systemeinstellungen „weniger Bewegung“ gewählt hat: nichts bewegt sich */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .rail-cta, .rail a:not(.btn), .callbar, .toast { transition: none; }
-  }
+  @media (max-width: 480px) { .top nav a[href="#ablauf"] { display: none; } }  /* sonst zu eng neben dem Namen */
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .top nav a { transition: none; } }
 </style>
 </head>
 <body>
 
 <a class="skip" href="#start">Zum Inhalt springen</a>
 
-<aside class="demo" aria-label="Hinweis zu dieser Beispiel-Website">
-  <p class="demo-label">Beispiel-Website von Polywerk</p>
-  <a class="btn demo-cta" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9"><span class="long">Kontakt aufnehmen</span><span class="short">Kontakt</span></a>
-  <button class="demo-x" type="button" aria-label="Hinweis schließen">×</button>
-</aside>
-<div class="toast" role="status" aria-live="polite"></div>
-
 <header class="top">
-  <a class="brand" href="#start">Muster-Café</a>
-  <nav class="rail" aria-label="Hauptmenü">
-    <button class="rail-btn btn small" type="button" aria-expanded="false">Menü</button>
-    <ul>
-      <li><a href="#start">Start</a></li>
-      <li><a href="#karte">Speisekarte</a></li>
-      <li><a href="#events">Veranstaltungen</a></li>
-      <li><a href="#ueber-uns">Über uns</a></li>
-      <li><a href="#bewertungen">Bewertungen</a></li>
-      <li><a href="#besuch">Öffnungszeiten</a></li>
-    </ul>
-    <a class="btn rail-cta" href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener">Route</a>
+  <a class="brand" href="#start">Polywerk</a>
+  <nav aria-label="Hauptmenü">
+    <a href="#ablauf">Ablauf</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#kontakt">Kontakt</a>
   </nav>
 </header>
 
 <main>
-<header class="hero" id="start">
-  <img class="hero-img" src="bilder/titelbild-1200.webp"
-    srcset="bilder/titelbild-800.webp 800w, bilder/titelbild-1200.webp 1200w, bilder/titelbild-1440.webp 1440w"
-    sizes="(min-width: 1000px) 100vw, max(100vw, 150vh)" width="1440" height="960"
-    alt="Drei Siebträger von oben: Bohnen, gemahlener Kaffee und ein Cappuccino mit Milchschaum-Blatt" fetchpriority="high">
-  <div class="hero-content">
-    <!-- Öffnungsstatus: Text und Farbe setzt das Script unten aus den Öffnungszeiten -->
-    <a class="sign" id="status" href="#besuch"><span class="board"><span class="s1">Öffnungszeiten</span><span class="s2">ansehen</span></span></a>
-    <h1>Frühstück und hausgemachter Kuchen in Musterstadt</h1>
-    <p class="hero-sub">Seit 2012 in der Musterstraße. Frühstück bis 14 Uhr, Kuchen jeden Morgen frisch aus dem Ofen.</p>
+<div class="hero" id="start"><div class="wrap">
+  <div>
+    <h1>Wir gestalten Websites für Cafés</h1>
+    <p class="hero-sub">Speisekarte, Öffnungszeiten und Fotos auf einer Seite, die auf dem Handy genauso gut aussieht wie am Computer.</p>
     <div class="actions">
-      <a class="btn cream" href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener">Route</a>
-      <a class="btn ghost" href="#karte">Speisekarte</a>
+      <a class="btn cream" href="beispiel/">Beispielseite ansehen</a>
+      <a class="btn ghost" href="#kontakt">Kontakt</a>
     </div>
   </div>
-</header>
+  <a class="shot" href="beispiel/"><img src="bilder/beispielseite-1280.webp" srcset="bilder/beispielseite-640.webp 640w, bilder/beispielseite-1280.webp 1280w" sizes="(max-width: 999px) calc(100vw - 48px), 544px" width="1280" height="800" alt="Zur Beispielseite: Startbereich des Muster-Cafés mit Kaffee-Foto, Öffnungsstatus und Überschrift" fetchpriority="high"></a>
+</div></div>
 
-<section id="karte"><div class="wrap">
-  <h2 class="head">Speisekarte</h2>
-  <div class="tabs" role="tablist" aria-label="Teile der Speisekarte">
-    <button type="button" role="tab" id="t-essen" aria-controls="p-essen">Essen</button>
-    <button type="button" role="tab" id="t-kuchen" aria-controls="p-kuchen">Kuchen</button>
-    <button type="button" role="tab" id="t-getraenke" aria-controls="p-getraenke">Getränke</button>
-  </div>
-  <div class="panels">
-  <div class="panel" id="p-essen" role="tabpanel" aria-labelledby="t-essen">
-    <h3 class="panel-title">Essen <small>Frühstück bis 14 Uhr, Mittags ab 12 Uhr</small></h3>
-    <ul class="dishes">
-      <li><span>Großes Frühstück<i class="tag">Beliebt</i></span><b>12,90 €</b><small>Brötchen, Käse, Aufschnitt, Ei, hausgemachte Marmelade</small></li>
-      <li><span>Avocado-Brot</span><b>10,50 €</b><small>Sauerteigbrot, pochiertes Ei, Kresse</small></li>
-      <li><span>Porridge<i class="tag">Vegan</i></span><b>7,90 €</b><small>Hafer mit Hafermilch, Apfel, Zimt, geröstete Nüsse</small></li>
-      <li><span>Rührei</span><b>8,40 €</b><small>drei Eier, Schnittlauch, Sauerteigbrot</small></li>
-      <li><span>Granola-Bowl</span><b>7,50 €</b><small>Joghurt, Beeren, Honig</small></li>
-      <li><span>Croissant</span><b>3,90 €</b><small>mit Butter und Marmelade</small></li>
-      <li><span>Quiche des Tages</span><b>9,80 €</b><small>mit kleinem Salat</small></li>
-      <li><span>Tomatensuppe<i class="tag">Vegan</i></span><b>6,90 €</b><small>mit Sauerteigbrot</small></li>
-      <li><span>Salat der Saison</span><b>8,90 €</b><small>mit Ziegenkäse oder Tofu</small></li>
-      <li><span>Bauernbrot</span><b>7,50 €</b><small>mit Käse oder Schinken, Gurke, Kresse</small></li>
-    </ul>
-  </div>
-  <div class="panel" id="p-kuchen" role="tabpanel" aria-labelledby="t-kuchen">
-    <h3 class="panel-title">Kuchen <small>jeden Morgen frisch</small></h3>
-    <ul class="dishes">
-      <li><span>Apfelstrudel</span><b>4,90 €</b><small>warm, mit Vanillesoße</small></li>
-      <li><span>Käsekuchen<i class="tag">Beliebt</i></span><b>4,50 €</b><small>nach Omas Rezept</small></li>
-      <li><span>Schokoladenkuchen</span><b>4,80 €</b><small>mit Schokoladencreme</small></li>
-      <li><span>Carrot Cake<i class="tag">Vegan</i></span><b>4,60 €</b><small>mit Walnüssen</small></li>
-      <li><span>Zimtschnecke</span><b>3,50 €</b><small>noch warm aus dem Ofen</small></li>
-      <li><span>Kuchen der Woche</span><b>4,70 €</b><small>wechselt jede Woche – frag uns an der Theke</small></li>
-    </ul>
-  </div>
-  <div class="panel" id="p-getraenke" role="tabpanel" aria-labelledby="t-getraenke">
-    <h3 class="panel-title">Getränke</h3>
-    <ul class="dishes">
-      <li><span>Espresso</span><b>2,40 €</b><small>klein und kräftig</small></li>
-      <li><span>Cappuccino</span><b>3,60 €</b><small>auch mit Hafermilch</small></li>
-      <li><span>Flat White</span><b>3,90 €</b><small>doppelter Espresso, wenig Milchschaum</small></li>
-      <li><span>Filterkaffee</span><b>2,90 €</b><small>frisch aufgebrüht, Nachschenken inklusive</small></li>
-      <li><span>Chai Latte</span><b>4,20 €</b><small>mit Zimt und Kardamom</small></li>
-      <li><span>Tee</span><b>3,20 €</b><small>Schwarz, Grün oder Kräuter</small></li>
-      <li><span>Limonade</span><b>4,20 €</b><small>selbst gemacht: Zitrone-Minze oder Holunder</small></li>
-      <li><span>Eiskaffee</span><b>4,50 €</b><small>mit Eiswürfeln und frischer Milch</small></li>
-      <li><span>Apfelschorle</span><b>3,40 €</b><small>0,4 l, Saft aus der Region</small></li>
-      <li><span>Wasser</span><b>2,60 €</b><small>0,5 l, still oder sprudelnd</small></li>
-    </ul>
-  </div>
-  </div>
-</div></section>
-
-<section class="gallery-sec"><div class="wrap gallery" role="region" aria-label="Bilder aus dem Café" tabindex="0">
-  <figure><div class="frame"><img src="bilder/galerie-1.webp" width="640" height="800" alt="Stück Schokoladenkuchen mit Schokoladencreme und Raspeln auf einem hellen Teller" loading="lazy"></div></figure>
-  <figure><div class="frame"><img src="bilder/galerie-2.webp" width="640" height="800" alt="Gedeckter Holztisch im Freien mit Spiegeleiern, Rührei, Brot, Cappuccino und Limonade" loading="lazy"></div></figure>
-  <figure><div class="frame"><img src="bilder/galerie-3.webp" width="640" height="800" alt="Hand hält ein Glas Eiskaffee, in das Milch gegossen wird" loading="lazy"></div></figure>
-</div></section>
-
-<section id="events"><div class="wrap">
-  <h2 class="head">Veranstaltungen</h2>
-  <ul class="events">
-    <li data-date="2026-12-06" data-time="10:00 – 14:00">
-      <time class="ev-date" datetime="2026-12-06"><b>06</b><span>Dez</span></time>
-      <div><h3>Adventsbrunch</h3><p class="ev-when">Sonntag, 10:00 – 14:00 Uhr</p><p class="ev-text">Buffet mit selbst gebackenem Stollen, Rührei und Kaffee ohne Ende. Bitte bis zum 4. Dezember anmelden.</p></div>
-      <i class="tag">Anmeldung nötig</i>
-    </li>
-    <li data-date="2026-12-13" data-time="14:00 – 17:00">
-      <time class="ev-date" datetime="2026-12-13"><b>13</b><span>Dez</span></time>
-      <div><h3>Backkurs: Zimtschnecken und Mürbeteig</h3><p class="ev-when">Sonntag, 14:00 – 17:00 Uhr</p><p class="ev-text">Anna zeigt ihre Rezepte, Zutaten und Schürze sind inklusive.</p></div>
-      <i class="tag">12 Plätze</i>
-    </li>
-    <li data-date="2026-12-31" data-time="9:00 – 13:00">
-      <time class="ev-date" datetime="2026-12-31"><b>31</b><span>Dez</span></time>
-      <div><h3>Silvester-Frühstück</h3><p class="ev-when">Donnerstag, 9:00 – 13:00 Uhr</p><p class="ev-text">Ein letztes Frühstück im alten Jahr, mit einem Glas Sekt zum Anstoßen.</p></div>
-    </li>
-    <li data-weekday="4" data-time="18:30 – 21:00">
-      <span class="ev-date"><b>Do</b><span>jeden</span></span>
-      <div><h3>Live-Musik am Donnerstag</h3><p class="ev-when">Jeden Donnerstag, 18:30 – 21:00 Uhr</p><p class="ev-text">Akustik-Abend mit Musikerinnen und Musikern aus der Umgebung, dazu Wein und Käseplatte.</p></div>
-      <i class="tag">Eintritt frei</i>
-    </li>
-  </ul>
+<section id="ablauf"><div class="wrap">
+  <h2>So läuft es ab</h2>
+  <ol class="steps">
+    <li><h3>1. Vorschau</h3><p>Wir bauen eine kostenlose Vorschau mit den Texten und Fotos Ihres Cafés. Sie sagen uns, was anders sein soll.</p></li>
+    <li><h3>2. Fertige Website</h3><p>Gefällt Ihnen die Vorschau, machen wir Ihnen ein Angebot. Danach bekommen Sie alle Dateien mit einer Anleitung zum Veröffentlichen.</p></li>
+    <li><h3>3. Selbst ändern</h3><p>Öffnungszeiten, Urlaub, Speisekarte und Veranstaltungen ändern Sie jederzeit selbst, ohne Vorkenntnisse und ohne Abo bei uns.</p></li>
+  </ol>
 </div></section>
 
 <section id="ueber-uns" class="soft"><div class="wrap about">
   <h2>Über uns</h2>
-  <div class="story">
-    <p class="big">Wir sind Anna und Jonas. Seit 2012 backen wir jeden Morgen frisch für dich.</p>
-    <p class="text">Mehl aus der Mühle im Nachbarort, Obst von Höfen aus der Umgebung, dazu Frühstück bis 14 Uhr und genug Zeit, um in Ruhe anzukommen.</p>
+  <div>
+    <p class="big">Hinter Polywerk steht Nicolas&nbsp;H. Wir machen Websites für Cafés, die man auch selbst pflegen kann.</p>
+    <p class="text">Wer ein Café sucht, will wissen: Was gibt es, ist gerade offen und wie komme ich hin? Genau das zeigen unsere Seiten zuerst. Von der ersten E-Mail bis zur Übergabe schreiben Sie direkt mit Nicolas.</p>
   </div>
-</div></section>
-<section id="bewertungen"><div class="wrap">
-  <h2 class="head">Bewertungen</h2>
-  <div class="rating"><span class="rating-num">4,8</span><div><div class="stars" role="img" aria-label="4,8 von 5 Sternen">★★★★★<span class="off"></span></div><p>214 Bewertungen auf Google</p></div></div>
-  <div class="reviews">
-    <figure>
-      <div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★<span class="off"></span></div>
-      <blockquote>„Bester Käsekuchen weit und breit! Wir kommen jedes Wochenende zum Frühstück und werden immer total herzlich empfangen.“</blockquote>
-      <figcaption>Lena M. <span>November 2026</span></figcaption>
-    </figure>
-    <figure>
-      <div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★<span class="off"></span></div>
-      <blockquote>„Gemütlich, hell und der Cappuccino ist richtig gut. Das große Frühstück reicht locker bis zum Nachmittag.“</blockquote>
-      <figcaption>Thomas K. <span>Oktober 2026</span></figcaption>
-    </figure>
-    <figure>
-      <div class="stars" role="img" aria-label="4 von 5 Sternen">★★★★<span class="off">★</span></div>
-      <blockquote>„Sehr leckere Kuchen und netter Service. Am Sonntag wird es voll, also lieber vorher anrufen und reservieren.“</blockquote>
-      <figcaption>Sabine W. <span>Oktober 2026</span></figcaption>
-    </figure>
-  </div>
-  <a class="reviews-more" href="https://www.google.com/maps/search/?api=1&amp;query=Muster-Caf%C3%A9+Musterstadt" target="_blank" rel="noopener">Alle Bewertungen auf Google →</a>
 </div></section>
 
-<section id="besuch"><div class="wrap">
-  <h2 class="head">Öffnungszeiten &amp; Anfahrt</h2>
-  <div class="visit">
-    <div class="col">
-      <h3>Öffnungszeiten</h3>
-      <!-- data-days: 0 = So, 1 = Mo … 6 = Sa. Format „8:00 – 18:00“, sonst gilt der Tag als geschlossen.
-           data-closed: zusätzliche Schließtage (Feiertage, Urlaub) als JJJJ-MM-TT -->
-      <table class="hours" data-closed="2026-12-24 2026-12-25 2026-12-26">
-        <tr data-days="1"><td>Mo</td><td>Ruhetag</td></tr>
-        <tr data-days="2 3 4 5"><td>Di – Fr</td><td>8:00 – 18:00</td></tr>
-        <tr data-days="6 0"><td>Sa &amp; So</td><td>9:00 – 18:00</td></tr>
-      </table>
-      <!-- Kurzer Hinweis (Urlaub, Aktion): verschwindet nach dem Datum in data-until von selbst -->
-      <p class="notice" data-until="2026-12-26">Vom 24. bis 26. Dezember haben wir geschlossen.</p>
-    </div>
-    <div class="col">
-      <h3>Adresse</h3>
-      <p>Musterstraße 12<br>12345 Musterstadt</p>
-      <!-- Link statt eingebetteter Karte: keine Cookies, kein Cookie-Banner nötig -->
-      <p><a href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener">Route</a></p>
-      <p><a href="https://g.page/r/DEIN-CODE/review" target="_blank" rel="noopener">Bei Google bewerten</a></p>
-    </div>
-    <div class="col">
-      <h3>Kontakt</h3>
-      <p>Du kommst mit einer größeren Gruppe, willst feiern oder Kuchen vorbestellen? Ruf kurz an oder schreib uns.</p>
-      <p><a href="tel:+4912345678">0123 / 45678</a><br><a href="mailto:hallo@muster-cafe.example">hallo@muster-cafe.example</a></p>
-    </div>
-  </div>
+<section id="kontakt"><div class="wrap">
+  <h2>Kontakt</h2>
+  <p class="text">Schreiben Sie uns kurz, wie Ihr Café heißt. Wir melden uns per E-Mail bei Ihnen.</p>
+  <a class="btn" href="mailto:nicolas@polywerk-websites.de?subject=Website%20f%C3%BCr%20mein%20Caf%C3%A9">E-Mail schreiben</a>
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="foot">
-    <p><span class="foot-name">Muster-Café</span>Musterstraße 12, 12345 Musterstadt</p>
-    <p class="foot-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:nicolas@polywerk-websites.de">Website von Polywerk</a></p>
-  </div>
+<footer><div class="wrap foot">
+  <p class="foot-name">Polywerk</p>
+  <a href="mailto:nicolas@polywerk-websites.de">nicolas@polywerk-websites.de</a>
 </div></footer>
-
-<nav class="callbar" aria-label="Schnellzugriff">
-  <a href="tel:+4912345678"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-  <a href="https://maps.google.com/?q=Musterstra%C3%9Fe+12+Musterstadt" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Route</a>
-</nav>
-
-<!-- Kontakt-Formular: schickt die Nachricht über FormSubmit an nicolas@polywerk-websites.de – funktioniert ohne E-Mail-Programm -->
-<dialog class="contact" aria-labelledby="c-title">
-  <div class="c-inner" tabindex="-1">
-    <button class="demo-x" type="button" data-close aria-label="Schließen">×</button>
-    <form class="c-form" novalidate>
-      <p class="demo-label">Polywerk</p>
-      <h2 id="c-title">Ihre eigene Website</h2>
-      <p class="muted">Hinterlassen Sie uns Ihre Kontaktdaten, wir melden uns persönlich bei Ihnen.</p>
-      <label>Ihr Name<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Ihr Café<input name="cafe" autocomplete="organization" maxlength="100" required></label>
-      <label>Telefon oder E-Mail<input name="kontakt" autocomplete="email" maxlength="120" required></label>
-      <label><span>Nachricht <small>(optional)</small></span><textarea name="nachricht" rows="3" maxlength="1500" placeholder="z. B. Was soll auf Ihre Website?"></textarea></label>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="c-err" role="alert" hidden></p>
-      <button class="btn c-send" type="submit">Absenden</button>
-      <p class="c-legal">Ihre Angaben gehen per E-Mail an Polywerk (über den Dienst FormSubmit) und werden nur für Ihre Anfrage genutzt. <a href="datenschutz.html#kontaktformular" target="_blank" rel="noopener">Datenschutz</a></p>
-    </form>
-    <div class="c-done" hidden>
-      <p class="demo-label">Danke!</p>
-      <h2>Nachricht ist angekommen</h2>
-      <p class="muted">Wir melden uns bald bei Ihnen.</p>
-      <button class="btn" type="button" data-close>Schließen</button>
-    </div>
-  </div>
-</dialog>
-
-<script>
-  // ===== Öffnungszeiten – einzige Quelle ist die Tabelle unter „Besuch“ =====
-  var table = document.querySelector('.hours');
-  var closedDays = (table.dataset.closed || '').split(/\s+/);
-  // „Jetzt“ in Deutschland, egal in welcher Zeitzone der Besucher gerade ist
-  // shortcut: Datum mit Ortszeit-Feldern aus Europe/Berlin gebaut, in der Stunde der Zeitumstellung kann das Türschild um 1 Stunde falsch liegen.
-  function berlinNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' })); }
-  // Datum als „2026-12-24“ in Ortszeit (toISOString würde nach UTC rechnen und kann einen Tag verrutschen)
-  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function hhmm(min) { return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
-  // Alle [von, bis] einer Tabellenzeile in Minuten („8:00 – 12:00, 14:00 – 18:00“ = zwei Blöcke); leer bei „Ruhetag“.
-  // Schließt das Café nach Mitternacht („17:00 – 1:00“), liegt „bis“ über 1440.
-  function rowHours(row) {
-    var out = [], m, re = /(\d{1,2}):(\d{2})\s*(?:–|-|bis)\s*(\d{1,2}):(\d{2})/g, txt = row ? row.cells[1].textContent : '';
-    while ((m = re.exec(txt))) { var von = m[1] * 60 + +m[2], bis = m[3] * 60 + +m[4]; out.push([von, bis <= von ? bis + 1440 : bis]); }
-    return out;
-  }
-  function hoursOn(d) {
-    return closedDays.indexOf(iso(d)) >= 0 ? [] : rowHours(table.querySelector('tr[data-days~="' + d.getDay() + '"]'));
-  }
-
-  // Türschild: „Geöffnet · bis 18:00“ bzw. „Geschlossen · morgen ab 8:00“
-  (function () {
-    var now = berlinNow(), mins = now.getHours() * 60 + now.getMinutes(), today = hoursOn(now);
-    var sign = document.getElementById('status'), s1 = sign.querySelector('.s1'), s2 = sign.querySelector('.s2');
-    var row = table.querySelector('tr[data-days~="' + now.getDay() + '"]');
-    if (row) row.classList.add('today');
-    function show(main, sub, open) { s1.textContent = main; s2.textContent = sub; sign.classList.toggle('open', !!open); sign.classList.toggle('closed', !open); }
-    // gestern bis nach Mitternacht geöffnet? Dann ist noch offen
-    var late = hoursOn(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)).filter(function (r) { return r[1] - 1440 > mins; })[0];
-    if (late) { show('Geöffnet', 'bis ' + hhmm(late[1] - 1440), true); return; }
-    var cur = today.filter(function (r) { return r[0] <= mins && mins < r[1]; })[0];
-    if (cur) { show('Geöffnet', 'bis ' + hhmm(cur[1] % 1440), true); return; }
-    var next = today.filter(function (r) { return mins < r[0]; })[0];
-    if (next) { show('Geschlossen', (today[0] === next ? 'öffnet heute um ' : 'öffnet wieder um ') + hhmm(next[0])); return; }
-    var sub = '';
-    for (var i = 1; i <= 14; i++) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), nx = hoursOn(d)[0];
-      if (!nx) continue;
-      var when = i === 1 ? 'morgen' : i < 7 ? d.toLocaleDateString('de-DE', { weekday: 'long' }) : 'am ' + d.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
-      sub = when + ' ab ' + hhmm(nx[0]);
-      break;
-    }
-    show('Geschlossen', sub);
-  })();
-
-  // Hinweise wie „Vom 24. bis 26. Dezember geschlossen“ verschwinden nach dem Datum in data-until von selbst
-  document.querySelectorAll('[data-until]').forEach(function (el) { if (iso(berlinNow()) > el.dataset.until) el.hidden = true; });
-
-  // Events: vergangene Termine verschwinden von selbst; sind alle weg, verschwindet der ganze Bereich samt Menüpunkt
-  (function () {
-    var heute = iso(berlinNow()), uebrig = 0;
-    document.querySelectorAll('.events li').forEach(function (li) { if (li.dataset.date && li.dataset.date < heute) li.hidden = true; else uebrig++; });
-    if (!uebrig) { document.getElementById('events').hidden = true; document.querySelector('.rail a[href="#events"]').parentNode.hidden = true; }
-  })();
-
-  // Daten für Google: Öffnungszeiten aus der Tabelle eintragen
-  (function () {
-    var el = document.getElementById('ld'), ld = JSON.parse(el.textContent);
-    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    ld.openingHoursSpecification = [].concat.apply([], [].map.call(table.rows, function (row) {
-      return rowHours(row).map(function (h) {
-        return { '@type': 'OpeningHoursSpecification', dayOfWeek: row.dataset.days.split(' ').map(function (d) { return names[d]; }),
-          opens: hhmm(h[0]).padStart(5, '0'), closes: hhmm(h[1] % 1440).padStart(5, '0') };
-      });
-    }));
-    el.textContent = JSON.stringify(ld);
-  })();
-
-  // Seitenmenü: Handy-Aufklappmenü, Scroll-Linie, Markierung des sichtbaren Abschnitts
-  (function () {
-    var rail = document.querySelector('.rail'), btn = rail.querySelector('.rail-btn'), ul = rail.querySelector('ul');
-    function setOpen(open, refocus) {
-      rail.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', open);
-      if (open) ul.querySelector('a').focus();
-      else if (refocus) btn.focus();
-    }
-    btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open'), true); });
-    document.addEventListener('click', function (e) { if (!rail.contains(e.target)) setOpen(false); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && rail.classList.contains('open')) setOpen(false, true); });
-
-    var links = {};
-    ul.querySelectorAll('a').forEach(function (a) {
-      links[a.hash.slice(1)] = a;
-      a.addEventListener('click', function () { setOpen(false); });
-    });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (x) {
-          if (!x.isIntersecting) return;
-          for (var id in links) {
-            if (id === x.target.id) links[id].setAttribute('aria-current', 'true');
-            else links[id].removeAttribute('aria-current');
-          }
-        });
-      }, { rootMargin: '-40% 0px -55% 0px' });
-      for (var id in links) io.observe(document.getElementById(id));
-    }
-
-  })();
-
-  // ===== Speisekarte: Reiter (Pfeiltasten wechseln); welcher Reiter zuerst offen ist, steht bei „select“ unten =====
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
-    // Der Wechsel passiert sofort (kein Gleiten der Höhe): so ruckelt nichts, wenn man beim Wechsel schon weiterscrollt
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        panel.hidden = !on;
-        panel.classList.toggle('show', on);
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t, false); });
-      t.addEventListener('keydown', function (e) {
-        var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
-      });
-    });
-    var now = berlinNow();
-    select(document.getElementById('t-essen') || tabs[0]);
-  })();
-
-  // Erst nach den Knöpfen oben: Handy zeigt die Anruf-Leiste, PC den Hauptknopf im Menü
-  (function () {
-    var actions = document.querySelector('.hero .actions');
-    if (!('IntersectionObserver' in window)) { document.body.classList.add('bar'); return; }
-    new IntersectionObserver(function (en) {
-      // schon sobald die Knöpfe oben angeschnitten sind, nicht erst ganz weg
-      document.body.classList.toggle('bar', en[0].intersectionRatio < 1 && en[0].boundingClientRect.top < innerHeight / 2);
-    }, { threshold: 1 }).observe(actions);
-  })();
-
-  // ===== Hinweis-Pille und Kontakt-Fenster (nur Demo/Vorschau) =====
-  (function () {
-    var demo = document.querySelector('.demo');
-    // Rückfall ohne JS-Formular (sehr alte Browser): fertige E-Mail an Polywerk
-    var body = 'Hallo Polywerk-Team,\r\n\r\nmir gefällt die Beispiel-Website. Ich interessiere mich für eine eigene Website für mein Café.\r\n\r\nSie erreichen mich unter: \r\n\r\nViele Grüße\r\n';
-    demo.querySelector('.demo-cta').href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website für mein Café') + '&body=' + encodeURIComponent(body);
-    demo.querySelector('.demo-x').addEventListener('click', function () { demo.hidden = true; });
-    // Schon etwa 200 px bevor der Seitenfuß (Impressum, Datenschutz) ins Bild kommt, blendet sich die Pille weich aus: nichts wird überdeckt, am Seitenende flackert nichts
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { demo.classList.toggle('weg', en[0].isIntersecting); }, { rootMargin: '0px 0px 200px 0px' }).observe(document.querySelector('footer'));
-
-    // „Kontakt aufnehmen“ öffnet das Formular; Absenden schickt es über FormSubmit an Polywerk
-    var dlg = document.querySelector('.contact'), form = dlg.querySelector('.c-form'), thanks = dlg.querySelector('.c-done');
-    var opened = 0, err = dlg.querySelector('.c-err'), send = dlg.querySelector('.c-send'), field = function (n) { return form.elements.namedItem(n); };
-    function fail(text) { err.textContent = text; err.hidden = false; }
-    if (typeof dlg.showModal === 'function') {
-      demo.querySelector('.demo-cta').addEventListener('click', function (e) {
-        e.preventDefault();
-        err.hidden = true;
-        dlg.showModal();
-        dlg.querySelector('.c-inner').focus({ preventScroll: true });
-        opened = Date.now();
-        document.documentElement.classList.add('lock');
-      });
-    }
-    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); }); // Klick daneben schließt
-    dlg.addEventListener('close', function () { document.documentElement.classList.remove('lock'); if (!thanks.hidden) { form.reset(); form.hidden = false; thanks.hidden = true; } });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      // Spam-Schutz: (1) das versteckte Feld füllt nur ein Bot aus → so tun, als wäre es angekommen, aber nichts senden;
-      // (2) Menschen brauchen mehr als 3 Sekunden zum Ausfüllen, Bots senden sofort.
-      if (field('_honey').value) { form.hidden = true; thanks.hidden = false; return; }
-      if (opened && Date.now() - opened < 3000) { fail('Das ging sehr schnell. Bitte prüfen Sie Ihre Angaben und senden Sie dann noch einmal ab.'); return; }
-      var name = field('name').value.trim(), firma = field('cafe').value.trim(), kontakt = field('kontakt').value.trim();
-      var empty = [field('name'), field('cafe'), field('kontakt')].filter(function (f) { return !f.value.trim(); })[0];
-      if (empty) { fail('Bitte füllen Sie Name, Café und Telefon oder E-Mail aus.'); empty.focus(); return; }
-      var ungueltig = /@/.test(kontakt) ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt) : kontakt.replace(/\D/g, '').length < 6;
-      if (ungueltig) { fail('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.'); field('kontakt').focus(); return; }
-      err.hidden = true; send.disabled = true; send.textContent = 'Wird gesendet …';
-      // FormSubmit stellt die Mail sofort zu, antwortet dem Browser aber oft erst nach über einer Minute.
-      // Deshalb: nach 5 Sekunden ohne Fehler gilt die Nachricht als gesendet (Danke-Meldung). Kommt später doch eine Fehlerantwort, wird sie nachgereicht.
-      var gezeigt = false, ruhe = setTimeout(function () { gezeigt = true; form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus(); send.disabled = false; send.textContent = 'Absenden'; }, 5000);
-      function misslungen(x) {
-        clearTimeout(ruhe);
-        if (gezeigt) { gezeigt = false; thanks.hidden = true; form.hidden = false; }
-        if (/activat/i.test(x.message)) { fail('Das Formular ist noch nicht aktiviert: Bitte die Aktivierungs-Mail im Postfach nicolas@polywerk-websites.de bestätigen.'); }
-        else {
-          // Der Formular-Dienst hakt (Fehler, Werbeblocker, kein Netz): Ihre Eingaben gehen nicht verloren, ein Klick öffnet eine fertige E-Mail
-          fail('Das hat leider nicht geklappt. ');
-          var mail = document.createElement('a');
-          mail.href = 'mailto:nicolas@polywerk-websites.de?subject=' + encodeURIComponent('Website-Anfrage: ' + firma) + '&body=' + encodeURIComponent('Name: ' + name + '\r\nCafé: ' + firma + '\r\nKontakt: ' + kontakt + '\r\n\r\n' + field('nachricht').value.trim().slice(0, 1500));
-          mail.textContent = 'Ihre Angaben jetzt per E-Mail senden';
-          err.appendChild(mail);
-        }
-        send.disabled = false; send.textContent = 'Absenden';
-      }
-      fetch('https://formsubmit.co/ajax/nicolas@polywerk-websites.de', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, keepalive: true,
-        body: JSON.stringify({ Name: name, Café: firma, Kontakt: kontakt, Nachricht: field('nachricht').value.trim().slice(0, 1500), _subject: 'Website-Anfrage: ' + firma, _template: 'table', _honey: field('_honey').value })
-      }).then(function (r) { return r.json(); }).then(function (res) {
-        if (String(res.success) !== 'true') throw new Error(res.message || '');
-        clearTimeout(ruhe);
-        if (!gezeigt) { form.hidden = true; thanks.hidden = false; thanks.querySelector('button').focus(); send.disabled = false; send.textContent = 'Absenden'; }
-      }).catch(misslungen);
-    });
-
-  })();
-  // ===== Klick-Hinweise (nur Demo): Anrufen, E-Mail, Route und Bewertung zeigen „Hier könnte … stehen“ statt etwas Echtes zu öffnen =====
-  (function () {
-    var toast = document.querySelector('.toast'), timer;
-    var hints = [
-      [/^tel:/, 'Hier könnte Ihre Telefonnummer stehen.'],
-      [/^mailto:/, 'Hier könnte Ihre E-Mail-Adresse stehen.'],
-      [/g\.page\//, 'Hier könnte Ihre Google-Bewertung stehen.'],
-      [/google\.com\/maps\/search/, 'Hier könnte man Ihr Café auf Google Maps mit allen Bewertungen sehen.'],
-      [/maps\.google\./, 'Hier könnte der Weg zu Ihrem Café stehen.']
-    ];
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href]');
-      if (!a || a.closest('.demo') || /polywerk/i.test(a.href)) return;
-      for (var i = 0; i < hints.length; i++) {
-        if (!hints[i][0].test(a.getAttribute('href'))) continue;
-        e.preventDefault();
-        toast.textContent = hints[i][1];
-        toast.classList.add('show');
-        document.body.classList.add('toast-an');
-        clearTimeout(timer);
-        timer = setTimeout(function () { toast.classList.remove('show'); document.body.classList.remove('toast-an'); }, 3500);
-        return;
-      }
-    });
-  })();
-</script>
 
 </body>
 </html>

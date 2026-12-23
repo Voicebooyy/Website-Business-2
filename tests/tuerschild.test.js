@@ -2,7 +2,7 @@
 // Start im Ordner dieses Repos: node tests/tuerschild.test.js   (braucht Playwright)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const src = fs.readFileSync(path.join(__dirname, '../beispiel/index.html'), 'utf8');
 const MITTAG = [['<td>8:00 – 18:00</td>', '<td>8:00 – 12:00, 14:00 – 18:00</td>']];
 const NACHT = [['<td>9:00 – 18:00</td>', '<td>17:00 – 1:00</td>']];
 // [UTC-Zeit, Ersetzungen, Schild, sichtbare Events, Hinweis sichtbar]

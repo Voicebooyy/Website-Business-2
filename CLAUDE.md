@@ -4,6 +4,7 @@ Gilt für die Demo hier und für **jede** neue Kundenseite. Antworten an den Inh
 
 ## So ist das Projekt aufgebaut
 - **Nur `vorlage/` ändern**, nie die erzeugten Seiten. Danach immer neu bauen: `python3 neue-kundenseite.py kunden-beispiel.json --modus demo`. Sonst zeigt die Demo den alten Stand.
+- **Startseite von Polywerk** = `index.html` und `404.html` im Hauptordner, von Hand gepflegt, Sie-Form, kein Preis. Die Demo liegt in `beispiel/` (erzeugt). Das Bild der Demo auf der Startseite (`bilder/beispielseite-*.webp`) ist ein Bildschirmfoto (1280×800, ohne Hinweis-Pille): nach sichtbaren Änderungen am Startbereich der Demo neu aufnehmen.
 - Eine Seite = Vorlage + Kundendatei (JSON) + Skript. Kundendaten und Fotos gehören nur ins **private** Repo `Website-Business`, nie hierher.
 - Ab der Übergabe ist die `index.html` des Kunden die aktuelle Fassung (er ändert selbst mit `bearbeiten.html`). Für spätere Aufträge nie aus der alten Kundendatei neu bauen, sondern von seiner aktuellen `index.html` ausgehen.
 - Auf `main` pushen ist für dieses Repo erlaubt (der Inhaber hat es ausdrücklich erlaubt). Keinen Pull Request anlegen, wenn nicht verlangt.
@@ -20,7 +21,7 @@ Jeder Punkt ist umgesetzt, der Prüfweg steht dahinter. **Bei jeder Änderung un
 | 4 | Meta-Titel und -Beschreibung | Aus der Kundendatei gebaut (`titel_zusatz`, `beschreibung`), das Skript warnt außerhalb 15–65 / 70–165 Zeichen. Auch Impressum, Datenschutz, 404 haben Titel/Beschreibung. |
 | 5 | Vorschaubild beim Teilen | `bilder/vorschau.jpg` (1200×630) plus `og:`-Tags mit Größe, Alt-Text, `og:url`, `twitter:card`. Braucht `webadresse` (sonst Warnung im Bau). |
 | 6 | Favicon | `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png`, automatisch aus Name und Farben der Seite. |
-| 7 | sitemap.xml und robots.txt | Nur fertige Seite (mit `webadresse`). Demo/Vorschau sind per `noindex` gesperrt (Demo auf polywerk-websites.de, Vorschauen unter /vorschau/). |
+| 7 | sitemap.xml und robots.txt | Nur fertige Seite (mit `webadresse`). Demo/Vorschau sind per `noindex` gesperrt (Demo auf polywerk-websites.de/beispiel/, auch die Startseite ist noch gesperrt, Vorschauen unter /vorschau/). |
 | 8 | Alt-Texte | Pflichtfelder `bilder.titelbild.alt` und `galerie[].alt`; das Skript warnt bei leer, Dateiname oder zu knapp. Test + axe prüfen jedes `<img>`. |
 | 9 | Bilder komprimieren | Automatisch WebP (Qualität 82/86), Titelbild in 3 Größen, Galerie 4:5 auf 640 px. Warnung ab 200 KB, Test mit Grenze. |
 | 10 | Ladezeit | Gemessen (Handy, „Slow 4G“, CPU 4× langsamer): erste Anzeige 0,5 s, größtes Element 2,2 s, keine Layout-Sprünge, 8 Anfragen, 423 KB. Test hält Budget (≤ 12 Anfragen, ≤ 500 KB, CLS < 0,1). `.htaccess` komprimiert und speichert Bilder/Schriften zwischen, die Seite selbst nicht. Alles inline, keine externen Skripte. |
@@ -63,6 +64,6 @@ node tests/bearbeiten.test.js     # Bearbeiten-Werkzeug wie ein Kunde
 
 ## Bewusst offen / nicht geprüft
 - Safari und echtes iPhone (getestet wurde in Chromium), Scroll-Sperre per Finger-Wischen.
-- Die Demo liegt auf https://polywerk-websites.de (GitHub Pages, eigene Domain bei Squarespace). Sie kann in dieser Umgebung nicht abgerufen werden.
+- Startseite und Demo liegen auf https://polywerk-websites.de und /beispiel/ (GitHub Pages, eigene Domain bei Squarespace). Sie kann in dieser Umgebung nicht abgerufen werden.
 - E-Mails immer in der Wir-Form („wir gestalten“, „bei uns“), weil wir von Polywerk sind. Nie „ich/mein/mir“.
 - Rechtliches über Polywerk/den Inhaber wird nicht erwähnt oder abgefragt (Anweisung des Inhabers). Rechtliches für die Kunden (Impressum/Datenschutz der Café-Seite, Fragebogen Punkt 7) bleibt. E-Mails enden nur mit „Nicolas H.“.

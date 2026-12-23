@@ -66,10 +66,10 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
 
 (async () => {
   const srv = await server(), URL = `http://127.0.0.1:${srv.address().port}`, b = await chromium.launch();
-  const orig = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const orig = fs.readFileSync(path.join(ROOT, 'beispiel/index.html'), 'utf8');
 
   // ---------------------------------------------------------------- 1. online laden + Speichern ohne Änderung
-  let { p, ctx, errs } = await editor(b, `${URL}/bearbeiten.html`);
+  let { p, ctx, errs } = await editor(b, `${URL}/beispiel/bearbeiten.html`);
   await p.waitForSelector('#editor:not([hidden])');
   chk('online: aktuelle Website automatisch geladen', /aktuelle Website/.test(await p.textContent('#source-text')));
   chk('Café-Name erkannt', (await p.textContent('#cafe')) === 'Muster-Café');
@@ -163,7 +163,7 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   await w.ctx.close();
 
   // ---------------------------------------------------------------- 3. Fehlerprüfung
-  ({ p, ctx, errs } = await editor(b, `${URL}/bearbeiten.html`));
+  ({ p, ctx, errs } = await editor(b, `${URL}/beispiel/bearbeiten.html`));
   await p.waitForSelector('#editor:not([hidden])');
   await p.fill('[data-k="hours.0.times"]', '9 Uhr');
   await alleAuf(p);
@@ -184,9 +184,9 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   await ctx.close();
 
   // ---------------------------------------------------------------- 4. lokal per Doppelklick (ohne Webspace) + Vorschau
-  ({ p, ctx, errs } = await editor(b, 'file://' + path.join(ROOT, 'bearbeiten.html')));
+  ({ p, ctx, errs } = await editor(b, 'file://' + path.join(ROOT, 'beispiel/bearbeiten.html')));
   chk('lokal: fragt nach der Datei', await p.isVisible('#open'));
-  await p.setInputFiles('#file', path.join(ROOT, 'index.html'));
+  await p.setInputFiles('#file', path.join(ROOT, 'beispiel/index.html'));
   await p.waitForSelector('#editor:not([hidden])');
   chk('lokal: Datei geladen', /„index\.html“ von Ihrem Computer/.test(await p.textContent('#source-text')));
   await p.click('#preview');
@@ -200,14 +200,14 @@ const alleAuf = p => p.$$eval('#menu-list > details:not([open]) > summary', s =>
   chk('Vorschau schließt', !(await p.isVisible('#pv')));
   await p.click('#other');
   chk('„Andere Datei öffnen“ zeigt die Auswahl', await p.isVisible('#open'));
-  await p.setInputFiles('#file', path.join(ROOT, 'impressum.html'));
+  await p.setInputFiles('#file', path.join(ROOT, 'beispiel/impressum.html'));
   await p.waitForSelector('#open-err:not([hidden])');   // die Datei wird asynchron gelesen
   chk('falsche Datei wird erkannt', /keine Website-Datei/.test(await p.textContent('#open-err')));
   chk('lokal ohne Fehler', !errs.length, errs.join(' | '));
   await ctx.close();
 
   // ---------------------------------------------------------------- 5. „Speichern unter“ (Chrome/Edge) statt Download
-  ({ p, ctx, errs } = await editor(b, `${URL}/bearbeiten.html`, { picker: () => {
+  ({ p, ctx, errs } = await editor(b, `${URL}/beispiel/bearbeiten.html`, { picker: () => {
     window.showSaveFilePicker = async o => { window.__name = o.suggestedName; return { createWritable: async () => ({ write: async blob => { window.__inhalt = await blob.text(); }, close: async () => {} }) }; };
   } }));
   await p.waitForSelector('#editor:not([hidden])');

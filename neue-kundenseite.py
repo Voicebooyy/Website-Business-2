@@ -4,7 +4,7 @@
 Aufruf (im Ordner dieser Datei):
 
   python3 neue-kundenseite.py kunden-beispiel.json --modus demo
-      Baut die Demo neu (schreibt index.html, impressum.html, datenschutz.html in diesen Ordner).
+      Baut die Demo neu (schreibt sie in den Ordner beispiel/).
 
   python3 neue-kundenseite.py pfad/zum-cafe.json --modus vorschau
       Baut eine Vorschau für das Café nach vorschau/<name>-<zufall>/ (mit Hinweis-Pille, nicht bei Google).
@@ -705,7 +705,7 @@ def hauptknopf(c, maps, tel):
 def baue(c, modus, json_ordner, ausgabe):
     behalte = {"demo": {"PILLE", "DEMO"}, "vorschau": {"PILLE"}, "fertig": set()}[modus]
     meldungen = []
-    info = verarbeite_fotos(c, json_ordner, ausgabe / "bilder" if modus != "demo" else HIER / "bilder", meldungen)
+    info = verarbeite_fotos(c, json_ordner, ausgabe / "bilder", meldungen)
 
     farben = {**STANDARD_FARBEN, **c.get("farben", {})}
     karte_html, karte_js = baue_karte(c)
@@ -847,7 +847,7 @@ def main():
     c = json.loads(pfad.read_text(encoding="utf-8"))
     pruefe_daten(c, args.modus)
     if args.modus == "demo":
-        ausgabe = HIER
+        ausgabe = HIER / "beispiel"
     elif args.modus == "vorschau":
         vorhanden = [x.name for x in (HIER / "vorschau").iterdir()] if (HIER / "vorschau").is_dir() else []
         passend = [x for x in vorhanden if re.fullmatch(re.escape(slug(c["name"])) + "-[0-9a-f]{6}", x)]
@@ -857,7 +857,7 @@ def main():
         if ausgabe.exists():
             shutil.rmtree(ausgabe)
     meldungen = baue(c, args.modus, pfad.parent, ausgabe) + sammle_warnungen(c, args.modus)
-    print(f"Fertig ({args.modus}): {ausgabe.relative_to(HIER) if ausgabe != HIER else '.'}")
+    print(f"Fertig ({args.modus}): {ausgabe.relative_to(HIER)}")
     if args.modus == "vorschau":
         print("Link, sobald hochgeladen: " + DEMO_URL + f"vorschau/{ausgabe.name}/")
     if args.modus == "fertig":
