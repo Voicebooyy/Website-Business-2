@@ -29,6 +29,8 @@
 <!-- Merkt sich früh, dass JavaScript läuft: erst dann werden Einblend-Effekte und Reiter aktiv (ohne JS ist alles sichtbar) -->
 <script>
   document.documentElement.classList.add('js');
+  // Adresse ohne „index.html“ anzeigen (kommt von den Zurück-Links in Impressum/Datenschutz); lokal per Doppelklick bleibt sie
+  if (location.protocol !== 'file:' && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
   // Neuladen startet immer oben (der Browser würde sich sonst die Scroll-Position merken)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
