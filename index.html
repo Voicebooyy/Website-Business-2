@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polywerk – Websites für Cafés</title>
-<link rel="preload" href="schrift/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Wir gestalten Websites für Cafés, mit Speisekarte, Öffnungszeiten und Fotos. Sehen Sie sich unsere Beispielseite an.">
 <meta name="theme-color" content="#f6f1e9">
 <!-- Nicht bei Google zeigen (wie Demo und Vorschauen); für Google hier entfernen UND robots.txt anpassen -->
@@ -25,20 +24,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   /* Startseite von Polywerk: von Hand gepflegt (nicht vom Bau-Skript erzeugt).
-     Einheitlich: eine Schrift, jeder Abschnitt gleich aufgebaut (Überschrift, darunter drei gleiche Spalten), überall derselbe Abstand, Hintergrund abwechselnd hell und dunkler */
-  @font-face { font-family: "Familjen Grotesk"; src: url("schrift/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+     Normaler Aufbau: Text und Foto oben, dann Beispielseite, Vorteile, Ablauf, Fragen, Über uns, Kontakt. Überall derselbe Abstand */
   :root { --bg: #f6f1e9; --soft: #ede4d6; --text: #2a1d15; --muted: #5f5146; --line: #e2d7c9; --radius: 6px; --shadow: 0 8px 24px rgba(42,29,21,.14); --sec: 88px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; background: var(--text); overscroll-behavior-y: none; overflow-x: clip; }
-  body { font-family: "Familjen Grotesk", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.55; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
   h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; }
   h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
   h3 { font-size: 1.25rem; }
   p { text-wrap: pretty; }
   a { color: inherit; text-underline-offset: 4px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius); }
   footer a:focus-visible { outline-color: var(--bg); }
   button { font: inherit; color: inherit; cursor: pointer; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
@@ -57,7 +55,6 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border: 0; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; transition: background-color .2s; }
   .btn:hover { background: #4a3528; }
 
-  /* Raster: überall drei gleiche Spalten, auch im Startbereich und beim Kontakt (dort 1 + 2) */
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
   .two { grid-column: span 2; }
   h2 + .cols { margin-top: 40px; }
@@ -67,11 +64,19 @@
   .cols > h2 + p { margin-top: 0; }
   .link { display: inline-block; padding: 12px 0; font-weight: 600; }
 
-  .hero { align-items: end; }
-  .hero .btn { margin-top: 24px; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .hero p { max-width: 40ch; margin: 20px 0 32px; font-size: 1.25rem; color: var(--muted); }
+  .hero img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 70%; border-radius: var(--radius); }
+
+  details { border-bottom: 1px solid #cdbfae; }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; }
+  details[open] summary::after { content: "\2212"; }
+  details p { max-width: 64ch; padding-bottom: 20px; }
 
   /* Laptop und Handy zeigen die echte Beispielseite, verkleinert auf die Gerätebreite (--s setzt das Script unten) */
-  .devices { display: grid; grid-template-columns: 853fr 259fr; gap: 40px; align-items: end; margin-top: 56px; }
+  .devices { display: grid; grid-template-columns: 853fr 259fr; gap: 40px; align-items: end; margin-top: 40px; }
   .screen { box-sizing: content-box; position: relative; overflow: hidden; background: var(--text); }
   .laptop .screen { margin: 0 2%; aspect-ratio: 1280 / 800; border: 12px solid var(--text); border-bottom-width: 16px; border-radius: 12px 12px 0 0; }
   .base { height: 16px; border-radius: 0 0 12px 12px; background: #c9b9a8; }
@@ -79,7 +84,6 @@
   .screen iframe { position: absolute; top: 0; left: 0; border: 0; background: var(--bg); transform-origin: 0 0; transform: scale(var(--s, 1)); }
   .laptop iframe { width: 1280px; height: 800px; }
   .phone iframe { width: 390px; height: 844px; }
-  .hint { margin-top: 24px; font-size: 1rem; color: var(--muted); }
 
   .c-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
   .c-form > * { grid-column: span 2; }
@@ -104,12 +108,12 @@
     :root { --sec: 64px; }
     .cols { grid-template-columns: 1fr; gap: 32px; }
     .two { grid-column: auto; }
-    .hero { gap: 16px; }
-    .devices { margin-top: 40px; gap: 24px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .devices { gap: 24px; }
   }
   @media (max-width: 760px) {
     :root { --sec: 56px; }
-    body { font-size: 1.0625rem; }
+    body { font-size: 1rem; }
     .top .wrap { height: 64px; }
     .top nav { gap: 20px; }
     .top nav .pc { display: none; }  /* sonst zu eng neben dem Namen; alle Links stehen auch im Fuß */
@@ -128,29 +132,31 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="#start">Polywerk</a>
   <nav aria-label="Hauptmenü">
-    <a class="pc" href="#warum">Warum</a>
+    <a href="#beispiel">Beispiel</a>
     <a class="pc" href="#ablauf">Ablauf</a>
-    <a class="pc" href="#kosten">Kosten</a>
-    <a href="#fragen">Fragen</a>
+    <a class="pc" href="#fragen">Fragen</a>
     <a class="pc" href="#ueber-uns">Über uns</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
 </div></header>
 
 <main>
-<section id="start"><div class="wrap">
-  <div class="cols hero">
-    <h1 class="two">Wir machen Websites für Cafés</h1>
-    <div>
-      <p>Mit Speisekarte, Öffnungszeiten und Fotos, für Handy und Computer.</p>
-      <a class="btn" href="beispiel/">Beispielseite ansehen</a>
-    </div>
+<section id="start"><div class="wrap hero">
+  <div>
+    <h1>Wir machen Websites für Cafés</h1>
+    <p>Mit Speisekarte, Öffnungszeiten und Fotos, für Handy und Computer. Die Vorschau ist kostenlos.</p>
+    <a class="btn" href="beispiel/">Beispielseite ansehen</a>
   </div>
+  <img src="bilder/galerie-2.webp" width="640" height="800" alt="Gedeckter Holztisch im Freien mit Spiegeleiern, Rührei, Brot, Cappuccino und Limonade" fetchpriority="high">
+</div></section>
+
+<section id="beispiel"><div class="wrap">
+  <h2>So kann Ihre Website aussehen</h2>
+  <p>Das Muster-Café ist erfunden. Sie können darin scrollen und klicken.</p>
   <div class="devices">
     <div class="laptop"><div class="screen"><iframe src="beispiel/" width="1280" height="800" title="Beispielseite Muster-Café am Laptop" loading="lazy"></iframe></div><div class="base"></div></div>
     <div class="phone"><div class="screen"><iframe src="beispiel/" width="390" height="844" title="Beispielseite Muster-Café am Handy" loading="lazy"></iframe></div></div>
   </div>
-  <p class="hint">Unsere Beispielseite: ein erfundenes Café, in dem Sie scrollen und klicken können.</p>
 </div></section>
 
 <section id="warum"><div class="wrap">
@@ -171,22 +177,15 @@
   </ul>
 </div></section>
 
-<section id="kosten"><div class="wrap">
-  <h2>Was es kostet</h2>
-  <ul class="cols">
-    <li><h3>Vorschau kostenlos</h3><p>Sie entscheiden erst, wenn Sie Ihre Seite gesehen haben.</p></li>
-    <li><h3>Einmaliger Festpreis</h3><p>Kein Abo. Den Preis nennen wir Ihnen nach der Vorschau, bevor Sie sich entscheiden.</p></li>
-    <li><h3>30 Tage Fehler-Garantie</h3><p>Was nach der Übergabe nicht funktioniert, beheben wir in dieser Zeit kostenlos.</p></li>
-  </ul>
-</div></section>
-
-<section id="fragen"><div class="wrap">
+<section id="fragen"><div class="wrap cols">
   <h2>Häufige Fragen</h2>
-  <ul class="cols">
-    <li><h3>Gibt es laufende Kosten?</h3><p>Bei uns keine. Webspace und Internetadresse zahlen Sie direkt beim Anbieter, meist wenige Euro im Monat.</p></li>
-    <li><h3>Gehört mir die Website?</h3><p>Sie bekommen alle Dateien und dürfen die Website unbegrenzt nutzen und ändern.</p></li>
-    <li><h3>Ist das Ändern schwer?</h3><p>Nein. Sie füllen ein einfaches Formular aus und laden eine Datei hoch.<br><a class="link" href="beispiel/bearbeiten.html">Selbst ausprobieren</a></p></li>
-  </ul>
+  <div class="two">
+    <details><summary>Was kostet die Website?</summary><p>Die Vorschau ist kostenlos. Für die fertige Website zahlen Sie einmal einen Festpreis, den nennen wir Ihnen nach der Vorschau.</p></details>
+    <details><summary>Gibt es laufende Kosten?</summary><p>Bei uns keine, es gibt kein Abo. Webspace und Internetadresse zahlen Sie direkt beim Anbieter, meist wenige Euro im Monat.</p></details>
+    <details><summary>Was ist, wenn etwas nicht funktioniert?</summary><p>Fehler beheben wir 30 Tage lang nach der Übergabe kostenlos.</p></details>
+    <details><summary>Gehört mir die Website?</summary><p>Sie bekommen alle Dateien und dürfen die Website unbegrenzt nutzen und ändern.</p></details>
+    <details><summary>Ist das Ändern schwer?</summary><p>Nein. Sie füllen ein einfaches Formular aus und laden eine Datei hoch.<br><a class="link" href="beispiel/bearbeiten.html">Selbst ausprobieren</a></p></details>
+  </div>
 </div></section>
 
 <section id="ueber-uns"><div class="wrap cols">
@@ -223,9 +222,8 @@
 <footer><div class="wrap">
   <a class="brand" href="#start">Polywerk</a>
   <nav aria-label="Fußmenü">
-    <a href="#warum">Warum</a>
+    <a href="#beispiel">Beispiel</a>
     <a href="#ablauf">Ablauf</a>
-    <a href="#kosten">Kosten</a>
     <a href="#fragen">Fragen</a>
     <a href="#ueber-uns">Über uns</a>
     <a href="#kontakt">Kontakt</a>
